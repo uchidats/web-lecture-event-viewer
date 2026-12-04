@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": "2026-12-01T09:55:39.143Z",
+  "lastRun": "2026-12-04T10:38:57.173Z",
   "sources": {
     "oph-001": {
       "url": "https://convention.jtbcom.co.jp/80ringan/index.html",
@@ -68,22 +68,22 @@
     },
     "conf-jp-jrvs-2026": {
       "url": "https://convention.jtbcom.co.jp/65moumaku/index.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "363167766fe2650052a0c16dfa07f46bac0a8e0e394303256abddcaf264eae71",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-int-arc-2026": {
       "url": "https://convention.jtbcom.co.jp/arc2026/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "52d6db9167534cf6b65eb052606e0e5301cb0d4541f859d75c10351b2cdfdf93",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": [
         {
           "url": "https://convention.jtbcom.co.jp/arc2026/registration/index.html",
@@ -102,92 +102,92 @@
     },
     "conf-jp-surgery-2027": {
       "url": "https://50.jsos.jp/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "ae134b2c92480ad5cf9c4871fcde79fc4c7992306c913cf32c623c778f22d0d0",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-jp-cornea-2027": {
       "url": "https://www.okinawa-congre.co.jp/cornea2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "4f98888ce44e8086ca44bb5fe812293e2d575477ed0e215eafccd255f547d59e",
+      "normalizedHash": "d086ce841a51222ce9825201f85e6846ef382a62b56d93e5cbd51cfb7e186d2b",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-jp-eyelid-2027": {
       "url": "https://convention.jtbcom.co.jp/gigan38/index.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "c74a4a116425302d4af65b9d896bfafe3c8262c811bebeef611cf3844687ac21",
       "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-jp-diabetic-2027": {
       "url": "https://convention.jtbcom.co.jp/jsod33/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "b35f1bb1fab12c15f614517e3801d51dfe39e88680fed946339c4e8e0166adf9",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-jp-iscev-2027": {
       "url": "https://www.congre.co.jp/73jscev/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "1264d1af8b1908287afea064144ed1f8432b516737b66592643be41414e1f384",
+      "normalizedHash": "bbb78b2716073ebd5a9051776f4e5826ac2e7409d64ad842de408648f4cbb345",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-int-apao-2027": {
       "url": "https://2027.apaophth.org/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "ecf9ace99f33b6061183a0499f67872cb03d420e4a925d0814f43b831b4c8877",
-      "lastGeminiDecision": "no_change",
+      "normalizedHash": "c36f635adcfdbaf7c97ac8d988d594ea6eb5bc8e80ec80d55ffcfd55d6eb7ca0",
+      "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-int-fujiretina-2027": {
       "url": "https://convention.jtbcom.co.jp/fujiretina/index.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "6c2fa77cb9faa2d0ee0ea74b16d510c94189936f961942dc88d2b683de6dc35f",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "oph-011": {
       "url": "https://convention.jtbcom.co.jp/131jos/index.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "247270a5027d177884c98975f0a6c060324ffaa23bb56547a7ae10034d91ed4b",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "oph-014": {
       "url": "https://site2.convention.co.jp/jgs2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "b9d15892ab2fbef3512c45006bcba3ca64f97c698ef5d3973ed1ca8e8f29fc5e",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": [
         {
           "url": "https://site2.convention.co.jp/jgs2027/endai/",
@@ -199,12 +199,12 @@
     },
     "conf-int-wgc-2027": {
       "url": "https://worldglaucomacongress.org/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "688ecdd71830ae64b5e4808949e932acc85eb862a56836304625a9f61adc62c7",
+      "normalizedHash": "36517678b8a38488d22e6b1c4a33c488d0a1b861b3056adf4f53739e02c9414e",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": []
     },
     "conf-jp-lowvision-2027": {
@@ -245,12 +245,12 @@
     },
     "conf-int-apacrs-2027": {
       "url": "https://apacrs2027.org/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "d00a702e2836a5e226a6dcde71ed41f987213d3aef216479b42fe59b84d44ead",
+      "normalizedHash": "72f064db58cbd8eb61bde9871cac04a51f588a0b84309db1d6bbfb131bff47d4",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://apacrs2027.org/registration/",
@@ -263,12 +263,12 @@
     },
     "conf-jp-perimetry-2027": {
       "url": "https://www.ganki.jp/jips2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "f36045d083fd8f7236f93c608132b347d3be6821d4901b4894d91fc9674da62e",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.ganki.jp/jips2027/participants.html",
@@ -281,12 +281,12 @@
     },
     "conf-jp-jsoprs-2027": {
       "url": "https://orbit-cs.net/jsoprs2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "6168b204e3a390d04c614502863c6e6f774c1b8fa0f1a140458d425b83480997",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://orbit-cs.net/jsoprs2027/registration.html",
@@ -300,42 +300,42 @@
     },
     "conf-jp-pediatric-2027": {
       "url": "https://jasa-japo2027.jp/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "37a685d0aadf68c0bb52e05855de63a6a664962b70388d783e5d55bdbbe1ced2",
+      "normalizedHash": "b7b30ed106bd36f00c266eb76152527cc39185ec7b05226687c6682e02be4188",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": []
     },
     "conf-int-soe-2027": {
       "url": "https://soe2027.soevision.org/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "1293232b9a3fe178caf54aeea71895c5ace7615b08db12284c7208f81c84f3d0",
-      "lastGeminiDecision": "safe_auto_update",
+      "normalizedHash": "dedb2ab5749f28e2ed0b8ddd9e5f5826f5a6d66ecec85fc7a7606bf626f66546",
+      "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": []
     },
     "oph-013": {
       "url": "https://www.kwcs.jp/42jscrs/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "a7974d414070502bb3ac9937d33dab8c740bd3f8bdaed011e19e896a5ee38ce3",
-      "lastGeminiDecision": "needs_review",
-      "lastGeminiConfidence": 0.9,
-      "nextCheckDate": "2026-12-04",
+      "normalizedHash": "667ff599a87dc8f8af87b3124c1af8751117edb1a4b583e614ef3c69c8b4e891",
+      "lastGeminiDecision": "safe_auto_update",
+      "lastGeminiConfidence": 0.95,
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": []
     },
     "conf-jp-myopia-2027": {
       "url": "https://www.ganki.jp/myopia2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "514dd155687d6a4ce8beced2ec5894015bdb15db761485bf734cfee2a73eaa2c",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.ganki.jp/myopia2027/registration.html",
@@ -355,12 +355,12 @@
     },
     "conf-int-iois-2027": {
       "url": "https://www.iois.info/page.php?edi_id=1697",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "5a5e2c453290ca12926370f6d7a9ad419dd2ce8d6da4a123138a921ad1abd86e",
       "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.7,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.iois.info/page.php?edi_id=1699",
@@ -379,12 +379,12 @@
     },
     "conf-jp-inflammation-2027": {
       "url": "https://www.congre.co.jp/oiw2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "5fd5bf764de585b5957289766d76af468efedc5fea0d32743a0553dbf4111aa3",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.8,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.congre.co.jp/oiw2027/",
@@ -402,12 +402,12 @@
     },
     "conf-jp-circulation-2027": {
       "url": "https://convention.jtbcom.co.jp/43jsoc/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "7a00ed93609828023dc3275a74a3d62eb71cc324376a0337d5c5d19eb54a151f",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.9,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://convention.jtbcom.co.jp/43jsoc/",
@@ -425,12 +425,12 @@
     },
     "conf-jp-cl-2027": {
       "url": "https://www.congre.co.jp/jcls2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "b499247fd0db5e5681f0aa9aeceb444ca750c73fd8b825f2b65a7653d0bc0af5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.9,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.congre.co.jp/jcls2027/",
@@ -448,12 +448,12 @@
     },
     "conf-jp-optics-2027": {
       "url": "https://www.jsoo-ws.com/63jsoo",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "b4a2d049cc3a2ed37d6b49e4d1d8381fb8d2dcd59d986bc760df45c409717b6c",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.jsoo-ws.com/63jsoo",
@@ -471,46 +471,60 @@
     },
     "conf-jp-cataract-2027": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-pharmacology-2027": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-int-euretina-2027": {
       "url": "https://euretina.org/copenhagen-27/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "dedbdc90b72ecd3e7c772e7a68a5dd29d0898d1485ddd381d5806701fa0af01f",
+      "normalizedHash": "17a5900f9b94b58e54a321e9d423c92e02c956633d72882d80dd5e67894b3b4e",
       "lastGeminiDecision": "no_change",
-      "lastGeminiConfidence": 0.9,
-      "nextCheckDate": "2026-12-04",
+      "lastGeminiConfidence": 0.85,
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://euretina.org/copenhagen-27/",
@@ -528,12 +542,12 @@
     },
     "conf-jp-oncology-2027": {
       "url": "https://www.ganki.jp/jsoo2027/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "4af6848d41f3fe36e091fe5b56283c207d64a82e7498753697ef952888445b39",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.ganki.jp/jsoo2027/registration.html",
@@ -553,12 +567,12 @@
     },
     "conf-int-escrs-2027": {
       "url": "https://www.escrs.org/escrs-annual-events/45th-congress-of-the-escrs",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "48c7341c98665aa195a07eedc560e5d448d4553f80acf67a6cf8818821f11ab9",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.escrs.org/escrs-annual-events/45th-congress-of-the-escrs",
@@ -576,51 +590,64 @@
     },
     "conf-jp-ringan-2027": {
       "url": "https://www.congre.co.jp/81ringan/",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "f9ddb3ae514532021d911268edebab3c26da5872e3c14eff3e86f8761da4a60c",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "lastUrlDiscoveryDiagnostics": [
         {
           "query": "第81回 日本臨床眼科学会 2027",
           "webSearchQueries": [
-            "第81回 日本臨床眼科学会",
             "第81回 日本臨床眼科学会 2027",
-            "site:congre.co.jp \"81ringan\" OR \"第81回日本臨床眼科学会\""
+            "site:congre.co.jp 81ringan"
           ],
           "groundingUrls": [
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGMZJgpHMZi10XPre7wFmuAAMehrNSVrKolvTAwf6kwVwc3Y-euiBhvFmZUn5tIg1h0O7ogvqA62yQRz8mQ2L6Z34mft_4d3BK58Hlu3t8_U8Iiwk8eeEBj",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHBTLPEDCwZoq42iKo86N9M2vqGCnmzzWFwXwWKMvCbOFcZ1P_9DUw5eZt_fY7Y7mSHKE00AOL7NCzNPGuixO6MsS_uAxlsj445Spcyo1xjZM3EK44pmT3n46VltxGyz0Ma8ILA3MEOKWnRniay",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEXRO7E-iX9CQRXNvNh4n7cQIYc9-MAXqIu0HqsqX7vufdtfDs9LhIs1MKeSedsn06ZelXDOvCl-sbNHeIn4jGy9SIspvNG34_TQrTw5CRyVibyGraDJJppKccbZjBjHEKT7vj3sVBciBfG8LAL",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH82MBJyAWm8c8hVjP_JWsY3Eg1kro630FxAdmGBFhz7tg6kglzd7QGtRBNpuyU_XSwY-JrFpgKGu6eBADwjYxv3A1PqgOCpavMP8S41AAd008VeEWjmZg-",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGckz0iPNGGIYJQmjCjhwBxj132-ytWbeJtG0FTTAamTWANR_sgbFAOC1Afel0F6QeIz_hFtKUpfn5Q3kwve5XAhslqhTx7MXNSZEfB49LssxX2uQp24nEFGmCLX84wd5xf0UI9U-yKi5wvl-qz",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEuVjsE-IBn0qhhupJjS1_gCguQiZ3j82WZ_ZdRkY5HYgCh2X6tqOf9zAwLh2maY-koXqk3XKyEDaggIEDk6KI7_7nTpBNirqZ_IBlauOdc3JYAWalLgrvd5sJ2nlDErXnDSLKVVABSn69MYrJ3",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEjtQ9N7QRM-pw_lIXO4gTP2fgyoclpX9y9zL5q5-JcXygQwWLJGi40NwII1ysDipl5WUQaXwB3HcBbyjhwf5LuE4-PuFHesRDpBFTjmGaZevace_bImpMSPBfEak0tWNWdEMJuObv1KhoAv2wcHw==",
             "https://www.congre.co.jp/81ringan/`",
-            "https://www.congre.co.jp/81ringan/outline/`"
+            "https://www.congre.co.jp/81ringan/outline/`",
+            "https://www.congre.co.jp/81ringan/greeting/`"
           ],
           "candidates": [
             {
               "rank": 1,
               "url": "https://www.congre.co.jp/81ringan/",
               "title": "congre.co.jp",
-              "snippet": "**URL:** `https://www.congre.co.jp/81ringan/`\n**Title:** 第81回日本臨床眼科学会\n**Conference Year / Dates:** 2027年10月21日（木）～24日（日）\n**Venue:** 東京国際フォーラム、JPタワーホール＆カンファレンス\n**President / Host:** 学会長：根岸 一乃（慶應義塾大学医学部 眼科学教室）\n**Secretariat Contact:** 株式会社コングレ (`81ringan@m.congre.co.jp`)"
+              "snippet": "**URL:** `https://www.congre.co.jp/81ringan/`\n**Title:** 第81回日本臨床眼科学会\n**Numbered Edition:** \"第81回日本臨床眼科学会\" / \"The 81st Annual Congress of Japan Clinical Ophthalmology\"\n**Conference Year / Dates:** 2027年10月21日（木）～24日（日）\n**Details:** 學会長: 根岸 一乃, 会場: 東京国際フォーラム、JPタワーホール＆カンファレンス, テーマ: \"Passion for Vision ～みえる未来をきり拓く～\"\n**Details:** 運営事務局: 株式会社コングレ (E-mail: `81ringan@m.congre.co.jp`), 主管校: 慶應義塾大学医学部 眼科学教室"
             },
             {
               "rank": 2,
               "url": "https://www.congre.co.jp/81ringan/contents/outline.html",
               "title": "congre.co.jp",
-              "snippet": "**Numbered Edition:** 第81回日本臨床眼科学会 (*The 81st Annual Congress of Japan Clinical Ophthalmology*)\n**Numbered Edition:** 第81回日本臨床眼科学会 (*The 81st Annual Congress of Japan Clinical Ophthalmology*)"
+              "snippet": "**URL:** `https://www.congre.co.jp/81ringan/outline/`\n**Title:** 開催概要 | 第81回日本臨床眼科学会 - コングレ\n**Numbered Edition:** \"第81回日本臨床眼科学会\"\n**Conference Year / Dates:** 会期: 2027年10月21日（木）～10月24日（日）\n**Details:** 運営事務局: 株式会社コングレ (E-mail: `81ringan@m.congre.co.jp`), 主管校: 慶應義塾大学医学部 眼科学教室"
             },
             {
               "rank": 3,
+              "url": "https://www.congre.co.jp/81ringan/contents/greeting.html",
+              "title": "congre.co.jp",
+              "snippet": "**URL:** `https://www.congre.co.jp/81ringan/greeting/`\n**Title:** 会長挨拶 | 第81回日本臨床眼科学会 - コングレ\n**Numbered Edition:** \"第81回日本臨床眼科学会\"\n**Conference Year / Dates:** \"このたび、2027年（令和9年）10月21日（木）から10月24日（日）までの4日間、東京国際フォーラムおよびJPタワー ホール＆カンファレンスにおきまして、第81回日本臨床眼科学会を開催させていただくこととなりました。\""
+            },
+            {
+              "rank": 4,
               "url": "https://www.congre.co.jp/81ringan/`",
               "title": "",
               "snippet": "* **URL:** `https://www.congre.co.jp/81ringan/`"
             },
             {
-              "rank": 4,
+              "rank": 5,
               "url": "https://www.congre.co.jp/81ringan/outline/`",
               "title": "",
               "snippet": "* **URL:** `https://www.congre.co.jp/81ringan/outline/`"
+            },
+            {
+              "rank": 6,
+              "url": "https://www.congre.co.jp/81ringan/greeting/`",
+              "title": "",
+              "snippet": "* **URL:** `https://www.congre.co.jp/81ringan/greeting/`"
             }
           ],
           "finishReason": "STOP"
@@ -639,8 +666,8 @@
             "is_official_domain": true,
             "isThirdParty": false,
             "is_third_party": false,
-            "confidence": 0.98,
-            "reason": "The URL is the official conference website hosted by the official secretariat/PCO (Congres Inc.), perfectly matching the 81st edition, year 2027, dates, and venue.",
+            "confidence": 0.99,
+            "reason": "Official website hosted by the congress secretariat (Congrès Inc.) matching the 81st edition, year 2027, dates, and venue exactly.",
             "recommended_action": "adopt_official_url"
           },
           "accepted": true
@@ -664,13 +691,13 @@
       ]
     },
     "conf-int-aao-2027": {
-      "url": "https://www.aao.org/annual-meeting/lasvegas",
-      "lastChecked": "2026-12-01",
+      "url": "https://www.aao.org/annual-meeting",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "02f429a91f7f570d6558789c58470118247b61ea47142edd90a6045b3c5b8b98",
-      "lastGeminiDecision": "safe_auto_update",
-      "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-04",
+      "normalizedHash": "fd92114b92089767fc1507870f66e8c945f5799ecd31d585801e26e451e08987",
+      "lastGeminiDecision": "needs_review",
+      "lastGeminiConfidence": 0.85,
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
           "url": "https://www.aao.org/annual-meeting/exhibitor/registration",
@@ -680,7 +707,7 @@
           "category": "extraction-failed"
         },
         {
-          "url": "https://www.aao.org/annual-meeting/lasvegas",
+          "url": "https://www.aao.org/annual-meeting",
           "reason": "abstract-link-not-found",
           "field": "abstractSubmission",
           "category": "link-not-found"
@@ -690,92 +717,96 @@
         {
           "query": "AAO Annual Meeting 2027",
           "webSearchQueries": [
-            "\"American Academy of Ophthalmology\" \"annual meeting\" \"2027\" \"131st\" OR \"132nd\" OR \"130th\"",
-            "AAO Annual Meeting 2027 official website",
-            "\"Annual Session\" \"American Association of Orthodontists\" \"126th\" OR \"127th\" OR \"125th\" OR \"124th\""
+            "future AAO annual meeting dates 2027",
+            "\"131st\" \"AAO\" 2027",
+            "AAO Annual Meeting 2027",
+            "American Academy of Ophthalmology Annual Meeting 2027",
+            "\"annual session\" \"2027\" site:aaoinfo.org",
+            "\"Annual Session\" \"127th\" \"American Association of Orthodontists\" 2027"
           ],
           "groundingUrls": [
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHgp1shwKVHHA2t6p001SGAlPJpLI-5eF_Rlt9B6iA8xrXan-5mnnRphk-kB0ntdZeSb-FI38z_DyN4FyLVGEqr5UUJOiE93SFTMzE2gCtaZzouZ63CoIxNxJ8M6Z-72IQ=",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGzSqB0vf_TqjOgFmLlSuQ3DhdgIsW-AZJ8pMKqoYlVYrRXHDFkHJExkUUXF4KwUBiV26cvBeCmIjc_8yU4r4_cLlI5xeOEyy956KmesQiGUtli15LxOC4pSqp3g2ShfE0Mf6aaZW4YJEK_4HpGTgvtMAEvlX6rDgwi-_P3kzkJqsol9xZbsoP60zO2BQXu0VJj2_kBmXwsZe2ScGxSZf8uOVQ=",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE7NpUqYPxAv_4qRWVoOBnFaw7nEJ2SEKz44LhUAHnIKyQbe_KiEsa4ctcWZXQ5muVD3fTMKgnnAEPcPt6ur-PWBtujJfwNOyrcVFWMHaznOBqJ_anasPbyIhTY19PTco9YFvDdVgNqQ2e5cJSejEqHhME=",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEtwbG3OLiNdIMksIfeSgY26oTMXQp9s8Q46F2bHpCkjORQzn4Lv79awCtYX5QvTz09NHpYYSgOcsT18LA45XJP3_U6TV5DtB-Egc_CySp6Gofi7LGOtVcwXTwrboRhP_9IFW9jdF1ngknAJMFDKjlG",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFqKys20zZ9a0hLJhhCUsXscn1YdbjIcmNQEKNsGWR4NGchEHRwz4HhHGaYRcpraGU86LZfD9zS6p0uMCK_oDAuaiDlbxf7FmWt-eesrlGwQr_PqEgP29k=",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHJ2LB3pyWvvP7GD4sbVnk9jIh_LSIL-3H8OaIXDEdd1Dy9GB7poFApMNCpwMXI6aHuCeRq4fQuIVvemUftKyt-kLvyzGyRUvSIs-nmXOJFwinMGYTiEWg5DBWQTLKnunmrH9OvcQ==",
-            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHstd7j28SeuHRE2fmuevZFwNzSIOQM2flp0BkYWsWiSn62r7q4AC5nQRnWuwiHgPhd9FxSO2tCQQi-2RaDZgl8Bb1BI3qJ14-cjUUfLgRaEUzD7UWK8zu9p0rlDJ5K3et_aSngowlqX6FnxoEZvUidvKcnIjpQfNMp44z7j4tRZ8ZVSguVBp0GYQ==",
-            "https://www.aao.org/annual-meeting/las-vegas`",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFhlvMzgeJmNLvYy-2cXvPuTHAHtDKsmYj8Tq7Vr-XUeLijQCqAxJZBYFRA7ujkxsbM-tIqlB1KzrtgfiVI2Ec5NaBPhOP-VUJ3d5Rkl3lZqoswm0LbvpIghOE4lacgeJmyD_DcAJjtr4O5CeIqBeb4Lg==",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGcGM9nLjGgETJezIuEEU_dpqDB5ljC9PSTdcU0BOZH5LVAqhmTlusgmQzN60yJjGs7aMr27dPNUOLwS0FFeGCz1Q0c8wTLOQYKeyQF87zNacgCpSkbiKbsksZL0DuWSMP90PgbGZKp5R9fxj0=",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEaRWZlodUs6yR2C0-EK6pjOVeAtLmkZUvZNsZJLsb_8GWPPvtAVTx8ytjDaUllh_RpQjfe97-28DlDqzsE4CRI-NMljhUA9wy4HlzbdH4TbVuXOmC5Yjn2LAP_a_8Bgd0=",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHxrdNywzAtMw6jOcBYOhc12VIIcmHacAeT_eZmEa-U1Dp-BRTGPY1eeaN5H11N6_Vh5w4BStPV_uUmhz8gtTCdRYMVp05wCOPDCn5UnHwfosfdR0C4FkWL5jS6LlOz6aDsgtWeIAhCMISWpyCt_9pVZjlj-dk=",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEVbxwcg2TmkDkvkNDzO_Gkq7jHdpV7FiLpdJfA_0I00uQHNWjzl9Koifn5FEvTCavAegPKkliiZCbuVrK2MSBcQSZR7IdelRjqOLejuhw2mrVPOl5FDVaylNpv_4o-xQzJ",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHOtirg44ZFQZtFcPQffqkv0P82BZSHo6fEBk88SETDYXIyc8NH-29qH1ZzejAOK15VEvRBcg29GnN3YpXqb4l2bHvHL689Rky6kohWFy8KZRbAs5BRNKTq",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQELxYnC1keLV8yFGe2gC4YOJ_TN0TBC91Gcv4K5NsJbK0sSPzWpZ_iJvfHFFkLHR0AxM2W-9wURnTw1FUvYmHMKP0obZHcdsiaF7pCMVumm_Qx8mmPrIcC-",
+            "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH6GEw59LsvEIKgDbtqwAmRGhPbsBdeQ-HiBDz46-52xJoNyLA7m86lojLdghE_1i2QHNTwkKk8lAj3aXENrbzuK7pIn51cu8B8FLpGjoWEFkJHWI3RDgv7bhznitmm35qtotFOSFNyrjaYjaTV4cGc",
             "https://www.aao.org/annual-meeting/past-and-future-meetings`",
+            "https://www.aao.org/annual-meeting`",
             "https://annualsession.aaoinfo.org/`"
           ],
           "candidates": [
             {
               "rank": 1,
-              "url": "https://www.aao.org/annual-meeting/lasvegas",
+              "url": "https://www.aao.org/annual-meeting/past-and-future-meetings",
               "title": "aao.org",
-              "snippet": "**Official URL:** `https://www.aao.org/annual-meeting/las-vegas`\n**Page Title:** Las Vegas - American Academy of Ophthalmology\n**Conference Year & Evidence:** **2027** (Dates: November 12–15, 2027, held at the Venetian Expo & Hotel in Las Vegas, Nevada)"
+              "snippet": "**Destination URL:** `https://www.aao.org/annual-meeting/past-and-future-meetings`\n**Title:** Past and Future Meetings - American Academy of Ophthalmology\n**Year:** Explicitly details **AAO 2027**, scheduled for **November 12–15, 2027** at the Venetian Expo & Hotel in Las Vegas, Nevada (with the AAO 2027 Expo from Nov. 13–15 and Subspecialty Day 2027 from Nov. 12–13)\n**Title:** Annual Meeting - American Academy of Ophthalmology"
             },
             {
               "rank": 2,
-              "url": "https://theophthalmologist.com/issues/2026/articles/october/aao-2026-honors-ophthalmology-s-leading-figures/",
-              "title": "theophthalmologist.com",
-              "snippet": "**Numbered Edition:** **131st Annual Meeting** (The Academy designated the preceding 2026 meeting in New Orleans as its 130th annual meeting"
+              "url": "https://www.aao.org/annual-meeting/meeting-information",
+              "title": "aao.org",
+              "snippet": "**Edition:** Because the 2026 conference marked the Academy's 130th meeting, AAO 2027 represents the **131st Annual Meeting**"
             },
             {
               "rank": 3,
-              "url": "https://expoleads.io/aao-annual-meeting-2026-attendees-list/",
-              "title": "expoleads.io",
-              "snippet": "**Numbered Edition:** **131st Annual Meeting** (The Academy designated the preceding 2026 meeting in New Orleans as its 130th annual meeting"
+              "url": "http://www.lingyuint.com/meetings/aao.html",
+              "title": "lingyuint.com",
+              "snippet": "**Edition:** Because the 2026 conference marked the Academy's 130th meeting, AAO 2027 represents the **131st Annual Meeting**\n**Year & Edition:** Serves as the dedicated official annual meeting portal where details, schedules, and abstract deadlines for **AAO 2027** (the 131st annual gathering of ophthalmology professionals) are published and hosted"
             },
             {
               "rank": 4,
-              "url": "https://www.aao.org/annual-meeting/past-and-future-meetings",
-              "title": "aao.org",
-              "snippet": "**Official Future Schedule URL:** `https://www.aao.org/annual-meeting/past-and-future-meetings`\n**Page Title:** Past and Future Meetings - American Academy of Ophthalmology\n**Conference Year & Evidence:** Confirms dates for **AAO 2027** in Las Vegas (Nov. 12–15: AAO 2027; Nov. 13–15: Expo; Nov. 12–13: Subspecialty Day)"
+              "url": "https://www.eyenews.uk.com/events/event/aao-2027-annual-meeting",
+              "title": "uk.com",
+              "snippet": "**Destination URL:** `https://www.aao.org/annual-meeting`"
             },
             {
               "rank": 5,
-              "url": "https://annualsession.aaoinfo.org/",
-              "title": "aaoinfo.org",
-              "snippet": "**Official URL:** `https://annualsession.aaoinfo.org/`\n**Page Title:** AAO Annual Session 2027: Annual Session\n**Conference Year & Evidence:** **2027** (Dates: June 4–6, 2027, taking place at the Vancouver Convention Centre in Vancouver, BC, Canada)"
+              "url": "https://www.aao.org/annual-meeting/lasvegas",
+              "title": "aao.org",
+              "snippet": "**Year & Edition:** Serves as the dedicated official annual meeting portal where details, schedules, and abstract deadlines for **AAO 2027** (the 131st annual gathering of ophthalmology professionals) are published and hosted"
             },
             {
               "rank": 6,
-              "url": "http://www.maxflexaligner.com/news_68/1997.html",
-              "title": "maxflexaligner.com",
-              "snippet": "**Numbered Edition:** **127th Annual Session** (Follows the 125th Annual Session held in 2025 in Philadelphia and the 126th Annual Session held in 2026 in Orlando"
+              "url": "https://annualsession.aaoinfo.org/",
+              "title": "aaoinfo.org",
+              "snippet": "**Destination URL:** `https://annualsession.aaoinfo.org/`\n**Title:** AAO Annual Session 2027: Annual Session"
             },
             {
               "rank": 7,
-              "url": "https://neso.org/looking-back-leading-forward-a-conversation-with-dr-john-callahan/",
-              "title": "neso.org",
-              "snippet": "**Numbered Edition:** **127th Annual Session** (Follows the 125th Annual Session held in 2025 in Philadelphia and the 126th Annual Session held in 2026 in Orlando"
+              "url": "https://www.lingyuint.com/2027/2027_aao_orthodontists.html",
+              "title": "lingyuint.com",
+              "snippet": "**Edition:** Represents the **127th Annual Session** (following the 126th session in 2026)"
             },
             {
               "rank": 8,
-              "url": "https://www.aao.org/annual-meeting/las-vegas`",
+              "url": "https://www.aao.org/annual-meeting/past-and-future-meetings`",
               "title": "",
-              "snippet": "* **Official URL:** `https://www.aao.org/annual-meeting/las-vegas`"
+              "snippet": "* **Destination URL:** `https://www.aao.org/annual-meeting/past-and-future-meetings`"
             },
             {
               "rank": 9,
-              "url": "https://www.aao.org/annual-meeting/past-and-future-meetings`",
+              "url": "https://www.aao.org/annual-meeting`",
               "title": "",
-              "snippet": "* **Official Future Schedule URL:** `https://www.aao.org/annual-meeting/past-and-future-meetings`"
+              "snippet": "* **Destination URL:** `https://www.aao.org/annual-meeting`"
             },
             {
               "rank": 10,
               "url": "https://annualsession.aaoinfo.org/`",
               "title": "",
-              "snippet": "* **Official URL:** `https://annualsession.aaoinfo.org/`"
+              "snippet": "* **Destination URL:** `https://annualsession.aaoinfo.org/`"
             }
           ],
           "finishReason": "STOP"
         },
         {
           "query": "AAO Annual Meeting 2027",
-          "candidateUrl": "https://www.aao.org/annual-meeting/lasvegas",
+          "candidateUrl": "https://www.aao.org/annual-meeting/past-and-future-meetings",
           "verification": {
-            "isOfficialEventPage": true,
-            "is_official_page": true,
+            "isOfficialEventPage": false,
+            "is_official_page": false,
             "yearMatches": true,
             "year_matches": true,
             "editionMatches": true,
@@ -784,228 +815,352 @@
             "is_official_domain": true,
             "isThirdParty": false,
             "is_third_party": false,
+            "confidence": 0.65,
+            "reason": "The URL is on the official American Academy of Ophthalmology domain, but it is an overview page for past and future meetings rather than a dedicated event page for the 2027 conference.",
+            "recommended_action": "reject_and_continue"
+          },
+          "accepted": false
+        },
+        {
+          "query": "AAO Annual Meeting 2027",
+          "candidateUrl": "https://www.aao.org/annual-meeting/meeting-information",
+          "verification": {
+            "isOfficialEventPage": false,
+            "is_official_page": false,
+            "yearMatches": true,
+            "year_matches": true,
+            "editionMatches": true,
+            "edition_matches": true,
+            "isOfficialDomain": true,
+            "is_official_domain": true,
+            "isThirdParty": false,
+            "is_third_party": false,
+            "confidence": 0.4,
+            "reason": "The URL is on the official American Academy of Ophthalmology domain (aao.org), but it points to a general annual meeting information page rather than a dedicated event page specific to the 2027 meeting.",
+            "recommended_action": "reject_and_continue"
+          },
+          "accepted": false
+        },
+        {
+          "query": "AAO Annual Meeting 2027",
+          "candidateUrl": "http://www.lingyuint.com/meetings/aao.html",
+          "verification": {
+            "isOfficialEventPage": false,
+            "is_official_page": false,
+            "yearMatches": true,
+            "year_matches": true,
+            "editionMatches": true,
+            "edition_matches": true,
+            "isOfficialDomain": false,
+            "is_official_domain": false,
+            "isThirdParty": true,
+            "is_third_party": true,
             "confidence": 0.95,
-            "reason": "The URL is on the official American Academy of Ophthalmology domain (aao.org) and specifically designates the 2027 Annual Meeting in Las Vegas.",
+            "reason": "lingyuint.com is a third-party agency/portal website and not the official domain of the American Academy of Ophthalmology (aao.org).",
             "recommended_action": "adopt_official_url"
           },
-          "accepted": true
+          "accepted": false
         }
       ],
       "urlDiscoveryStatus": "official_url_not_found",
-      "lastUrlDiscoveryDate": "2026-11-27"
+      "lastUrlDiscoveryDate": "2026-12-04"
     },
     "conf-jp-neuro-2027": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-int-asnos-2027": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "6ce74279741500cc79dfad906a1f3c0e2b85e3d56fe52bc875c2a108c3a599c2",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-ai-2027": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-08",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-jrvs-2027": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-presbyopia-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-surgery-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-cornea-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-eyelid-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-iscev-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-diabetic-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-int-ips-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "6ce74279741500cc79dfad906a1f3c0e2b85e3d56fe52bc875c2a108c3a599c2",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-perimetry-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-int-apao-2028": {
       "url": "https://apaophth.org/",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "02d1672a71782b543d3440cb28e7641714f519f81e5a622151f32902bf44b4bd",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.3,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
           "url": "https://apaophth.org/",
@@ -1023,216 +1178,300 @@
     },
     "conf-int-fujiretina-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "6ce74279741500cc79dfad906a1f3c0e2b85e3d56fe52bc875c2a108c3a599c2",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-jos-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.2,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-myopia-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-lowvision-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-pediatric-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-optics-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-jscrs-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-inflammation-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-cl-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-cataract-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.1,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-oncology-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-jp-ringan-2028": {
       "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "normalizedHash": "e369c776b03aeffa7d91361805bf52d89299daf807edc61aa43b1abb2ec958a5",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
-          "category": "unavailable",
-          "reason": "http-503",
-          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html"
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "registration-link-not-found",
+          "field": "registration",
+          "category": "link-not-found"
+        },
+        {
+          "url": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
+          "reason": "abstract-link-not-found",
+          "field": "abstractSubmission",
+          "category": "link-not-found"
         }
       ],
       "lastError": "http-503"
     },
     "conf-int-escrs-2028": {
       "url": "https://www.escrs.org/escrs-annual-events/46th-congress-of-the-escrs",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
       "normalizedHash": "d9a373bf3ff1232fa3ac1fb8bfef9a3eb7e5e0e4caff83b6f209269413e9c282",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
           "url": "https://www.escrs.org/escrs-annual-events/46th-congress-of-the-escrs",
@@ -1250,12 +1489,12 @@
     },
     "conf-int-aao-2028": {
       "url": "https://www.aao.org/annual-meeting",
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "19764cef2807c396bcb11b71c47d953e43493bb923d2b501d714cb8d4ba4bb79",
+      "normalizedHash": "f17879c467efc04f68a317050e5c4f1776f67089ba011288cdc350e5e0cf3d19",
       "lastGeminiDecision": "needs_review",
-      "lastGeminiConfidence": 0.2,
-      "nextCheckDate": "2026-12-04",
+      "lastGeminiConfidence": 0.85,
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
           "url": "https://www.aao.org/annual-meeting",
@@ -1346,10 +1585,10 @@
       "nextCheckDate": "2026-10-12"
     },
     "conf-int-ascrs-2027": {
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "lastError": "bot-protected",
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1359,10 +1598,10 @@
       ]
     },
     "oph-012": {
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "lastError": "bot-protected",
-      "nextCheckDate": "2026-12-02",
+      "nextCheckDate": "2026-12-05",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1372,10 +1611,10 @@
       ]
     },
     "conf-int-ascrs-2028": {
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "lastError": "untrusted-domain",
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1385,10 +1624,10 @@
       ]
     },
     "conf-int-arvo-2028": {
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "lastError": "bot-protected",
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1398,10 +1637,10 @@
       ]
     },
     "conf-jp-jsoprs-2028": {
-      "lastChecked": "2026-11-27",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 0,
       "lastError": "untrusted-domain",
-      "nextCheckDate": "2026-12-04",
+      "nextCheckDate": "2026-12-11",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1447,12 +1686,12 @@
         }
       ],
       "url": "https://www.rousi.jp/jps5",
-      "lastChecked": "2026-12-01",
+      "lastChecked": "2026-12-04",
       "lastHttpStatus": 200,
-      "normalizedHash": "191b9e2da24573fc004a499ba157b4981a8d5b38ced84dd9353a0aad424bce4f",
-      "lastGeminiDecision": "safe_auto_update",
+      "normalizedHash": "d72efa31b0c5bc0d7f285648c0aa34655bc435f11d0bee004fb157a0bab9f84d",
+      "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-02"
+      "nextCheckDate": "2026-12-05"
     }
   }
 }
