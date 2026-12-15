@@ -1,7 +1,326 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T11:07:06.621Z",
+  "updatedAt": "2026-12-15T15:31:41.641Z",
   "snapshots": [
+    {
+      "id": "rb-conf-jp-ringan-2027-2026-12-15T15-28-13-743Z",
+      "eventId": "conf-jp-ringan-2027",
+      "eventName": "第81回 日本臨床眼科学会",
+      "timestamp": "2026-12-15T15:28:13.743Z",
+      "status": "applied",
+      "beforeValues": {
+        "eventOfficialUrl": ""
+      },
+      "afterValues": {
+        "eventOfficialUrl": "https://www.congre.co.jp/81ringan/"
+      },
+      "fieldChanges": [
+        {
+          "field": "eventOfficialUrl",
+          "before": "",
+          "after": "https://www.congre.co.jp/81ringan/"
+        }
+      ],
+      "evidence": {
+        "url": "https://www.congre.co.jp/81ringan/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.95,
+        "reason": "The URL is the dedicated official conference website for the 81st edition in 2027, hosted directly by the official conference secretariat/PCO (Congrès Inc.)."
+      }
+    },
+    {
+      "id": "rb-conf-int-soe-2027-2026-12-15T15-26-51-664Z",
+      "eventId": "conf-int-soe-2027",
+      "eventName": "SOE 2027 (European Society of Ophthalmology Congress)",
+      "timestamp": "2026-12-15T15:26:51.664Z",
+      "status": "applied",
+      "beforeValues": {
+        "cityCountry": "アテネ / ギリシャ",
+        "title": "SOE 2027 (European Society of Ophthalmology Congress)"
+      },
+      "afterValues": {
+        "cityCountry": "Athens",
+        "title": "SOE 2027"
+      },
+      "fieldChanges": [
+        {
+          "field": "cityCountry",
+          "before": "アテネ / ギリシャ",
+          "after": "Athens",
+          "severity": "medium"
+        },
+        {
+          "field": "title",
+          "before": "SOE 2027 (European Society of Ophthalmology Congress)",
+          "after": "SOE 2027",
+          "severity": "low"
+        }
+      ],
+      "evidence": {
+        "url": "https://soe2027.soevision.org/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official event page confirms SOE 2027 in Athens at Megaron Athens International Conference Centre, June 18-20, 2027, with an abstract submission deadline of January 19, 2027 (23:59 GMT). All details match the database."
+      }
+    },
+    {
+      "id": "rb-conf-jp-perimetry-2027-2026-12-15T15-26-16-875Z",
+      "eventId": "conf-jp-perimetry-2027",
+      "eventName": "第16回日本視野画像学会学術集会",
+      "timestamp": "2026-12-15T15:26:16.875Z",
+      "status": "applied",
+      "beforeValues": {
+        "abstractSubmission.startDate": null,
+        "abstractSubmission.deadline": null,
+        "abstractSubmission.url": null,
+        "abstractSubmission.timeZone": null,
+        "abstractSubmission.status": "unknown"
+      },
+      "afterValues": {
+        "abstractSubmission.startDate": "2026-11-25",
+        "abstractSubmission.deadline": "2027-02-10",
+        "abstractSubmission.url": "https://www.ganki.jp/jips2027/abstracts.html",
+        "abstractSubmission.timeZone": "Asia/Tokyo",
+        "abstractSubmission.status": "open"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2026-11-25",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-02-10",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://www.ganki.jp/jips2027/abstracts.html",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "open",
+          "severity": "medium"
+        }
+      ],
+      "evidence": {
+        "url": "https://www.ganki.jp/jips2027/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official conference website confirms the 16th edition of the meeting taking place in 2027 (day 1 on 2027-06-05). It provides the general abstract submission deadline as 2027-02-10."
+      }
+    },
+    {
+      "id": "rb-conf-int-apacrs-2027-2026-12-15T15-25-53-292Z",
+      "eventId": "conf-int-apacrs-2027",
+      "eventName": "APACRS 2027 Annual Meeting",
+      "timestamp": "2026-12-15T15:25:53.292Z",
+      "status": "applied",
+      "beforeValues": {
+        "title": "APACRS 2027 Annual Meeting"
+      },
+      "afterValues": {
+        "title": "39th APACRS Annual Meeting"
+      },
+      "fieldChanges": [
+        {
+          "field": "title",
+          "before": "APACRS 2027 Annual Meeting",
+          "after": "39th APACRS Annual Meeting",
+          "severity": "high"
+        }
+      ],
+      "evidence": {
+        "url": "https://apacrs2027.org/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official conference website confirms the 39th APACRS Annual Meeting scheduled for 3-5 June 2027, with the abstract submission deadline on 5 January 2027. All details fully match and confirm the database record."
+      }
+    },
+    {
+      "id": "rb-conf-int-wgc-2027-2026-12-15T15-25-44-727Z",
+      "eventId": "conf-int-wgc-2027",
+      "eventName": "World Glaucoma Congress 2027 (WGC 2027)",
+      "timestamp": "2026-12-15T15:25:44.727Z",
+      "status": "applied",
+      "beforeValues": {
+        "registration": null,
+        "title": "World Glaucoma Congress 2027 (WGC 2027)"
+      },
+      "afterValues": {
+        "registration": {
+          "version": 2,
+          "type": "international",
+          "timeZone": "Etc/GMT-2",
+          "periods": [
+            {
+              "label": "Early bird fee",
+              "deadline": "2027-01-18",
+              "category": "early",
+              "advanceEligible": true,
+              "sourceUrl": "https://worldglaucomacongress.org/registration/"
+            },
+            {
+              "label": "Regular fee",
+              "start": "2027-01-19",
+              "deadline": "2027-03-15",
+              "category": "regular",
+              "advanceEligible": true,
+              "sourceUrl": "https://worldglaucomacongress.org/registration/"
+            },
+            {
+              "label": "Late fee",
+              "start": "2027-03-16",
+              "category": "regular",
+              "advanceEligible": null,
+              "sourceUrl": "https://worldglaucomacongress.org/registration/"
+            }
+          ]
+        },
+        "title": "12th World Glaucoma Congress"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": {
+            "version": 2,
+            "type": "international",
+            "timeZone": "Etc/GMT-2",
+            "periods": [
+              {
+                "label": "Early bird fee",
+                "deadline": "2027-01-18",
+                "category": "early",
+                "advanceEligible": true,
+                "sourceUrl": "https://worldglaucomacongress.org/registration/"
+              },
+              {
+                "label": "Regular fee",
+                "start": "2027-01-19",
+                "deadline": "2027-03-15",
+                "category": "regular",
+                "advanceEligible": true,
+                "sourceUrl": "https://worldglaucomacongress.org/registration/"
+              },
+              {
+                "label": "Late fee",
+                "start": "2027-03-16",
+                "category": "regular",
+                "advanceEligible": null,
+                "sourceUrl": "https://worldglaucomacongress.org/registration/"
+              }
+            ]
+          },
+          "severity": "medium"
+        },
+        {
+          "field": "title",
+          "before": "World Glaucoma Congress 2027 (WGC 2027)",
+          "after": "12th World Glaucoma Congress",
+          "severity": "high"
+        }
+      ],
+      "evidence": {
+        "url": "https://worldglaucomacongress.org/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official event page confirms the 12th World Glaucoma Congress (WGC 2027) taking place in Kyoto, Japan, matching the 2027 conference identity. Confirms edition 12 and an early bird registration deadline of January 18, 2027."
+      }
+    },
+    {
+      "id": "rb-oph-011-2026-12-15T15-25-32-547Z",
+      "eventId": "oph-011",
+      "eventName": "第131回 日本眼科学会総会",
+      "timestamp": "2026-12-15T15:25:32.547Z",
+      "status": "applied",
+      "beforeValues": {
+        "abstractSubmission.status": "open"
+      },
+      "afterValues": {
+        "abstractSubmission.status": "closed"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.status",
+          "before": "open",
+          "after": "closed",
+          "severity": "medium"
+        }
+      ],
+      "evidence": {
+        "url": "https://convention.jtbcom.co.jp/131jos/index.html",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official conference website confirms the 131st Annual Meeting of the Japanese Ophthalmological Society (第131回日本眼科学会総会) for 2027, starting on April 15, 2027, with the abstract deadline confirmed as 2026-11-05 13:00 and advance registration deadline of 2027-02-12."
+      }
+    },
+    {
+      "id": "rb-conf-int-apao-2027-2026-12-15T15-25-15-513Z",
+      "eventId": "conf-int-apao-2027",
+      "eventName": "APAO 2027 (42nd Asia-Pacific Academy of Ophthalmology Congress)",
+      "timestamp": "2026-12-15T15:25:15.513Z",
+      "status": "applied",
+      "beforeValues": {
+        "title": "APAO 2027 (42nd Asia-Pacific Academy of Ophthalmology Congress)"
+      },
+      "afterValues": {
+        "title": "The 42nd Asia-Pacific Academy of Ophthalmology Congress"
+      },
+      "fieldChanges": [
+        {
+          "field": "title",
+          "before": "APAO 2027 (42nd Asia-Pacific Academy of Ophthalmology Congress)",
+          "after": "The 42nd Asia-Pacific Academy of Ophthalmology Congress",
+          "severity": "low"
+        }
+      ],
+      "evidence": {
+        "url": "https://2027.apaophth.org/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official website confirms APAO 2027 (The 42nd Asia-Pacific Academy of Ophthalmology Congress) with matching abstract deadline of September 23, 2026 (23:59) and congress dates concluding March 21, 2027 in Singapore. All details match current database values."
+      }
+    },
+    {
+      "id": "rb-conf-jp-cornea-2027-2026-12-15T15-25-05-963Z",
+      "eventId": "conf-jp-cornea-2027",
+      "eventName": "角膜カンファランス2027",
+      "timestamp": "2026-12-15T15:25:05.963Z",
+      "status": "applied",
+      "beforeValues": {
+        "abstractSubmission.status": "open"
+      },
+      "afterValues": {
+        "abstractSubmission.status": "closed"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.status",
+          "before": "open",
+          "after": "closed",
+          "severity": "medium"
+        }
+      ],
+      "evidence": {
+        "url": "https://www.okinawa-congre.co.jp/cornea2027/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The page is the official website for 角膜カンファランス2027. It confirms the abstract submission deadline was extended to 2026-11-10T17:00 and provides registration deadlines."
+      }
+    },
     {
       "id": "rb-conf-int-aao-2027-2026-12-11T11-00-38-396Z",
       "eventId": "conf-int-aao-2027",
