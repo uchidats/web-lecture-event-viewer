@@ -52,7 +52,8 @@ async function runTests() {
   // A.3: Capped at 5 items even if input contains more
   const reportMany = {
     date: '2026-10-10',
-    wouldAutoUpdateCount: 1,
+    metrics: { autoAppliedCount: 1 },
+    wouldAutoUpdateCount: 4,
     adminVisibleItems: [1, 2, 3, 4, 5, 6, 7].map(n => ({
       eventId: `ev-${n}`,
       eventName: `第${n}回 テスト学会`,
@@ -66,6 +67,7 @@ async function runTests() {
   assert.ok(emailMany.body.includes('第5回 テスト学会'));
   assert.ok(!emailMany.body.includes('第6回 テスト学会'), 'Must only include top 5 items in email body');
   assert.ok(!emailMany.body.includes('第7回 テスト学会'), 'Must only include top 5 items in email body');
+  assert.ok(emailMany.body.includes('未反映の自動更新候補：3件'), 'Proposals that were not saved are not counted as updates');
   console.log('PASS: A.3 Over 5 items capped strictly at top 5 in email body');
 
   // A.4: No API keys, prompt text, or internal logs leaked in email

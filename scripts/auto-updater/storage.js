@@ -80,7 +80,8 @@ const checks = [
     'scripts/gemini-monitor/extractor.js', 'scripts/gemini-monitor/gemini-analyzer.js', 'scripts/gemini-monitor/classifier.js',
     'scripts/gemini-monitor/rollback-manager.js', 'scripts/gemini-monitor/notifier.js', 'scripts/gemini-monitor/firestore-client.js',
     'scripts/gemini-monitor/applier.js', 'scripts/gemini-monitor/monitor.js', 'scripts/run-gemini-monitor.js',
-    'scripts/gemini-monitor/google-url-discoverer.js', 'scripts/send-gemini-monitor-notification.js'].map(file => ['--check', file]),
+    'scripts/gemini-monitor/google-url-discoverer.js', 'scripts/gemini-monitor/change-filter.js', 'scripts/gemini-monitor/safety-gate.js',
+    'scripts/gemini-monitor/notification-policy.js', 'scripts/send-gemini-monitor-notification.js'].map(file => ['--check', file]),
   ['scratch/test_deadline_review_policy.js'], ['scratch/test_ended_conferences.js'], ['scratch/test_calendar_ended_visibility.js'], ['scratch/test_conference_history.js'], ['scratch/test_domestic_conference_chairs.js'],
   ['scratch/test_venue_master.js'], ['scratch/test_multiple_venues.js'], ['scratch/test_multiple_venues_updater.js'], ['scratch/test_comprehensive_regression.js'],
   ['scratch/test_abstract_submission.js'], ['scratch/test_abstract_deadline_boundaries.js'], ['scratch/test_auto_updater.js'],
@@ -97,7 +98,7 @@ const checks = [
   ['scratch/test_multiple_specialties.js'],
   ['scratch/test_pediatric_2026_identity.js'], ['scratch/test_ringan_titles.js'], ['scratch/test_international_venue_display.js'], ['scratch/test_registration_display.js'],
   ['scratch/test_attendance_registration.js'], ['scratch/test_conference_region_labels.js'], ['scratch/test_conference_card_tags.js'], ['scratch/test_card_deadline_labels.js'], ['scratch/test_monitor_zero_update_delivery.js'],
-  ['scratch/test_gemini_notification_policy.js'], ['scratch/test_analytics.js']
+  ['scratch/test_gemini_notification_policy.js'], ['scratch/test_monitor_mail_reduction.js'], ['scratch/test_analytics.js']
 ];
 function runChecks(root) {
   const results = [];

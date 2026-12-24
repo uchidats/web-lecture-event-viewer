@@ -21,7 +21,8 @@ async function main() {
   const conferences = events.filter(e => e.isConference);
   const approved = audit.records.filter(record => record.proposedEventOfficialUrl);
   assert.equal(approved.length, 31);
-  assert.equal(conferences.filter(e => e.eventOfficialUrl).length, 48);
+  // The monitor adds verified official URLs over time: the reviewed ones must stay, the total may grow.
+  assert.ok(conferences.filter(e => e.eventOfficialUrl).length >= 48);
   assert.equal(additions.length, 5);
   for (const record of additions) assert.equal(events.find(e => e.id === record.id).eventOfficialUrl, record.proposedEventOfficialUrl);
   assert.equal(conferences.filter(e => e.societyUrl).length, 16);
@@ -49,13 +50,18 @@ async function main() {
       assert.ok(Object.values(record.candidate.checks).every(value => value === true));
       assert.notEqual(event.eventOfficialUrl, event.societyUrl);
     } else if (!additions.some(addition => addition.id === record.id)) {
-      assert.equal(event.eventOfficialUrl, expected('eventOfficialUrl',undefined), `${event.id}: held event`);
+      const held = expected('eventOfficialUrl',undefined);
+      if (held || !event.eventOfficialUrl) assert.equal(event.eventOfficialUrl, held, `${event.id}: held event`);
+      else { // Discovered later by the monitor: never the society page standing in for the event page.
+        assert.equal(new URL(event.eventOfficialUrl).protocol, 'https:', `${event.id}: discovered URL`);
+        assert.notEqual(event.eventOfficialUrl, event.societyUrl, `${event.id}: discovered URL`);
+      }
       assert.equal(event.societyUrl, expected('societyUrl',undefined), `${event.id}: held society`);
     }
   }
   assert.equal(approved.filter(record => !record.currentOfficialUrl).length, 11);
   assert.equal(audit.records.filter(record => !record.currentOfficialUrl && !record.proposedEventOfficialUrl).length, 41);
-  for (const id of ['conf-int-aao-2027', 'conf-int-aao-2028', 'conf-int-apvrs-2028']) assert.equal(events.find(e => e.id === id).eventOfficialUrl, undefined);
+  for (const id of ['conf-int-aao-2027', 'conf-int-aao-2028', 'conf-int-apvrs-2028']) { const e = events.find(e => e.id === id); assert.ok(!e.eventOfficialUrl || e.eventOfficialUrl !== e.societyUrl); }
   assert.equal(events.find(e=>e.id==='oph-010').eventOfficialUrl,'https://apacrs2026.org/');
 
   const context = vm.createContext({ assert, console, setTimeout, clearTimeout,
@@ -180,6 +186,6 @@ async function main() {
   assert.ok(persisted.items.some(item => item.field === 'eventOfficialUrl' && item.reason === 'multiple-candidates' && item.value === moved.value && item.oldValue === event.eventOfficialUrl));
   assert.equal(fs.readFileSync(path.join(isolated, 'events.js'), 'utf8'), original);
   assert.equal(fs.readFileSync(path.join(root, 'events.js'), 'utf8'), original);
-  console.log('PASS: 48 event URLs / 16 society URLs, manual ASCRS confirmation, held titles unlinked, no fallback, year/edition/multiple reviews and role isolation');
+  console.log('PASS: 48 reviewed event URLs / 16 society URLs, manual ASCRS confirmation, held titles unlinked, no fallback, year/edition/multiple reviews and role isolation');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

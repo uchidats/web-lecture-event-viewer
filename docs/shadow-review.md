@@ -3,6 +3,8 @@
 現行の自動更新・要確認判定とは独立に、新しい正規化・分類ルールを適用した場合の結果だけを記録する。
 **本番動作には一切影響しない**（events.js、Firestoreのstatus、review状態、承認履歴、自動適用件数は変更しない）。
 
+ただし都市名の対応表 `places.js` と比較用の `normalize.js` は、本番の監視（`scripts/gemini-monitor/change-filter.js`）も表記揺れの除外に使う。この2ファイルを変更すると本番の判定も変わる。
+
 ## 実行
 
 ```

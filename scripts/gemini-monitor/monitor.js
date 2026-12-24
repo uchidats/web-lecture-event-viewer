@@ -10,6 +10,8 @@ const { loadRollbackHistory, saveRollbackHistory, recordSnapshot, executeRollbac
 const { sendDailyMonitorNotification } = require('./notifier');
 const { getPendingActionsFromFirestore, saveRemoteState } = require('./firestore-client');
 const { applyBatchUpdates, checkMassChangeSafeguard } = require('./applier');
+const { isolateFailingUpdates } = require('./safety-gate');
+const { splitUnresolved } = require('./change-filter');
 const { RECOMMENDED_ACTIONS, THRESHOLDS, IDEMPOTENCY_STATUS, SEVERITY, SOURCE_QUALITY } = require('./constants');
 const { discoverOfficialUrlWithGoogle, getDiscoveryWindowStatus } = require('./google-url-discoverer');
 
@@ -27,6 +29,8 @@ const { discoverOfficialUrlWithGoogle, getDiscoveryWindowStatus } = require('./g
  * @param {Function} [options.mockAnalyzer] - Custom mock semantic analyzer (for testing)
  * @param {boolean} [options.forceAll=false] - Force check all events ignoring schedule
  * @param {string} [options.singleEventId] - Filter check to single event
+ * @param {boolean|Function} [options.verifyUpdates=false] - In apply mode, run the regression suite on the result and
+ *   restore only the events that break it. A function replaces the suite (for testing).
  */
 async function runGeminiMonitor(options = {}) {
   const root = options.root || path.resolve(__dirname, '../..');
@@ -104,6 +108,7 @@ async function runGeminiMonitor(options = {}) {
 
   const reviewPool = [];
   const autoApplyPool = [];
+  const runSnapshots = [];
 
   // 3. Process each selected event
   for (const item of selected) {
@@ -159,7 +164,7 @@ async function runGeminiMonitor(options = {}) {
           };
           autoApplyPool.push(adoptedItem);
 
-          recordSnapshot(rollbackHistory, {
+          runSnapshots.push(recordSnapshot(rollbackHistory, {
             eventId: event.id,
             eventName: event.title,
             beforeValues: { eventOfficialUrl: '' },
@@ -173,7 +178,7 @@ async function runGeminiMonitor(options = {}) {
             },
             isShadow: !isApplyMode,
             status: isApplyMode ? IDEMPOTENCY_STATUS.APPLIED : IDEMPOTENCY_STATUS.DETECTED
-          });
+          }));
 
           event.eventOfficialUrl = discoveryResult.adoptedUrl;
           adoptedUrlVerification = { url: discoveryResult.adoptedUrl, ...discoveryResult.verification };
@@ -251,7 +256,12 @@ async function runGeminiMonitor(options = {}) {
     for(const observation of deadlineObservations)metrics.deadlineStatuses[observation.category]=(metrics.deadlineStatuses[observation.category]||0)+1;
 
     // 5. Hash unchanged check -> skip Gemini! (Requirement 9)
-    if (fetchResult.unchanged && item.lastHash) {
+    // A verified update that never reached events.js (halted batch, failed check) is evaluated again:
+    // the unchanged page would otherwise hide it for good. Older state entries have no lastUpdateOutcome.
+    const previous = state.sources[event.id];
+    const updatePending = isApplyMode && previous.lastGeminiDecision === RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE &&
+      previous.lastUpdateOutcome !== 'applied';
+    if (fetchResult.unchanged && item.lastHash && !updatePending) {
       metrics.hashUnchangedSkipped++;
       if (!autoApplyPool.some(a => a.eventId === event.id)) {
         metrics.noChange++;
@@ -323,13 +333,13 @@ async function runGeminiMonitor(options = {}) {
       timestamp: now.toISOString()
     };
 
-    const supplementalReview=[...(classification.registrationReviewChanges||[]),...(classification.abstractReviewChanges||[])];
+    const supplementalReview=[...(classification.registrationReviewChanges||[]),...(classification.abstractReviewChanges||[]),...(classification.guardedReviewChanges||[])];
     if (supplementalReview.length && !classification.fieldChanges.some(change=>change.validationReason)) {
       metrics.needsReview++;
       reviewPool.push({...evaluatedItem,action:RECOMMENDED_ACTIONS.NEEDS_REVIEW,
         fieldChanges:supplementalReview,
         reason:supplementalReview.map(change=>change.validationReason).join('; '),
-        structuredReason:{code:classification.abstractReviewChanges?.length?'unconfirmed_abstract_change':'invalid_registration_change',detail:'Unconfirmed field withheld; other safe fields may continue.'}});
+        structuredReason:{code:classification.abstractReviewChanges?.length?'unconfirmed_abstract_change':classification.registrationReviewChanges?.length?'invalid_registration_change':'guarded_change',detail:'Unconfirmed field withheld; other safe fields may continue.'}});
     }
 
     if (classification.action === RECOMMENDED_ACTIONS.NO_CHANGE) {
@@ -339,7 +349,7 @@ async function runGeminiMonitor(options = {}) {
       autoApplyPool.push(evaluatedItem);
 
       // Record snapshot in history
-      recordSnapshot(rollbackHistory, {
+      runSnapshots.push(recordSnapshot(rollbackHistory, {
         eventId: event.id,
         eventName: event.title,
         beforeValues: classification.fieldChanges.reduce((acc, c) => ({ ...acc, [c.field]: c.before }), {}),
@@ -353,7 +363,7 @@ async function runGeminiMonitor(options = {}) {
         },
         isShadow: !isApplyMode,
         status: isApplyMode ? IDEMPOTENCY_STATUS.APPLIED : IDEMPOTENCY_STATUS.DETECTED
-      });
+      }));
     } else if (classification.action === RECOMMENDED_ACTIONS.NEEDS_REVIEW) {
       metrics.needsReview++;
       reviewPool.push(evaluatedItem);
@@ -415,6 +425,26 @@ async function runGeminiMonitor(options = {}) {
       dryRun: !isApplyMode
     });
 
+    // Run the regression suite here, before counts, Firestore status and history are derived from the result.
+    if (isApplyMode && options.verifyUpdates && batchApplyResult.appliedEvents.length) {
+      const { held } = isolateFailingUpdates(root, dataset.original,
+        typeof options.verifyUpdates === 'function' ? { check: options.verifyUpdates } : {});
+      const failedChecks = new Map(held.map(h => [h.eventId, h.failedCheck]));
+      batchApplyResult.heldEvents = batchApplyResult.appliedEvents.filter(item => failedChecks.has(item.eventId))
+        .map(item => ({ ...item, failedCheck: failedChecks.get(item.eventId) }));
+      batchApplyResult.appliedEvents = batchApplyResult.appliedEvents.filter(item => !failedChecks.has(item.eventId));
+      batchApplyResult.appliedCount = batchApplyResult.appliedEvents.length;
+      for (const item of batchApplyResult.heldEvents) {
+        console.warn(`[SafetyGate] ${item.eventId} was not applied: ${item.failedCheck}`);
+        const origin = autoApplyPool.find(a => a.eventId === item.eventId);
+        reviewPool.push({ eventId: item.eventId, eventName: origin?.eventName || item.eventName, action: RECOMMENDED_ACTIONS.NEEDS_REVIEW,
+          severity: SEVERITY.MEDIUM, confidence: origin?.confidence ?? 1, sourceUrl: origin?.sourceUrl || '', fieldChanges: item.fieldChanges,
+          priorityScore: 350, reason: `回帰テストに合格しないため反映を保留しました（${item.failedCheck}）`,
+          structuredReason: { code: 'safety_check_failed', detail: item.failedCheck }, timestamp: now.toISOString() });
+        metrics.needsReview++;
+      }
+    }
+
     for (const item of batchApplyResult.reviewItems || []) { reviewPool.push(item);metrics.needsReview++; }
 
     if (batchApplyResult.success) {
@@ -441,8 +471,19 @@ async function runGeminiMonitor(options = {}) {
     }
   }
 
+  // Record what really happened to each verified update, for the next run and for the rollback history.
+  if (isApplyMode) {
+    const applied = new Set(batchApplyResult.appliedEvents.map(item => item.eventId));
+    const stopped = new Set(batchApplyResult.success ? (batchApplyResult.heldEvents || []).map(item => item.eventId) : autoApplyPool.map(item => item.eventId));
+    for (const { eventId } of autoApplyPool) if (state.sources[eventId]) state.sources[eventId].lastUpdateOutcome = stopped.has(eventId) ? 'held' : 'applied';
+    for (const snapshot of runSnapshots) if (!applied.has(snapshot.eventId)) snapshot.status = IDEMPOTENCY_STATUS.DETECTED;
+  }
+
   // 11. Format daily report
-  const {visible:adminVisibleItems,deferred:deferredReviewItems}=prioritizeAdminReviewItems(reviewPool,THRESHOLDS.MAX_ADMIN_REVIEW_ITEMS);
+  // Findings without a proposed value stay in the report but are not presented as a decision to make.
+  const { actionable, unresolved: unresolvedItems } = splitUnresolved(reviewPool);
+  metrics.unresolvedCount = unresolvedItems.length;
+  const {visible:adminVisibleItems,deferred:deferredReviewItems}=prioritizeAdminReviewItems(actionable,THRESHOLDS.MAX_ADMIN_REVIEW_ITEMS);
   metrics.adminVisibleCount=adminVisibleItems.length;
   const dailyReport = {
     date: todayStr,
@@ -459,6 +500,7 @@ async function runGeminiMonitor(options = {}) {
     })),
     deferredReviewCount: deferredReviewItems.length,
     deferredReviewItems,
+    unresolvedItems,
     wouldAutoUpdateCount: autoApplyPool.length,
     wouldAutoUpdateSummary: autoApplyPool.map(item => ({
       eventId: item.eventId,
