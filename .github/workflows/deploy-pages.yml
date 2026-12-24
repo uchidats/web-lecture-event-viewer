@@ -5,7 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: [Conference Auto Updater v1]
+    # Commits pushed with GITHUB_TOKEN do not trigger the push event, so both updaters are listed here.
+    workflows: ['Conference Auto Updater v1', 'Gemini Conference Monitor (Staged Auto-Updater)']
     types: [completed]
     branches: [main]
 

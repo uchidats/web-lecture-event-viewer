@@ -16,4 +16,28 @@ function isFormatOnlyTitleChange(before, after) {
   const original = key(before);
   return !!original && original === key(after);
 }
-module.exports = { normalizeConferenceTitle, isFormatOnlyTitleChange };
+const TITLE_YEAR = /(?<!\d)20\d{2}(?!\d)/g;
+const TITLE_EDITION = /第\s*(\d+)\s*回|(?<!\d)(\d+)(?:st|nd|rd|th)\b/gi;
+function titleFacts(title) {
+  const text = title.normalize('NFKC');
+  const editions = [...text.matchAll(TITLE_EDITION)].map(m => Number(m[1] || m[2])).sort((a, b) => a - b);
+  const years = [...new Set([...text.matchAll(TITLE_YEAR)].map(m => Number(m[0])))];
+  // Main name, bracketed aliases and explicit subtitles are compared as separate names.
+  const names = text.split(/[()]|\s[-\u2013\u2014]\s|:\s/u).map(part => part.replace(TITLE_EDITION, ' ').replace(TITLE_YEAR, ' ')
+    .replace(/^\s*The\s+/iu, '').replace(/(\S.*?)\s+Annual Meeting\s*$/iu, '$1')
+    .replace(/[\p{White_Space}\p{Punctuation}]/gu, '').toLowerCase()).filter(Boolean);
+  return { editions, years, names };
+}
+// True when a proposal only reorders, drops or re-spells what the curated title already says:
+// "第5回 日本老視学会学術総会" / "日本老視学会第5回学術総会", "World Glaucoma Congress 2027 (WGC 2027)" / "12th World Glaucoma Congress".
+// A different edition, a year other than the event's own, or any new name is a real change.
+function isNotationOnlyTitleChange(before, after, eventYear) {
+  if (typeof before !== 'string' || typeof after !== 'string' || before === after) return false;
+  const current = titleFacts(before), proposed = titleFacts(after);
+  if (!current.names.length || !proposed.names.length) return false;
+  if (current.editions.length && proposed.editions.length && String(current.editions) !== String(proposed.editions)) return false;
+  const knownYears = current.years.length ? current.years : [Number(eventYear)];
+  if (proposed.years.some(year => !knownYears.includes(year))) return false;
+  return proposed.names.every(name => current.names.includes(name));
+}
+module.exports = { normalizeConferenceTitle, isFormatOnlyTitleChange, isNotationOnlyTitleChange };

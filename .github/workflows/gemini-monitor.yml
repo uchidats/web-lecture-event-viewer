@@ -21,7 +21,7 @@ on:
         type: boolean
         default: false
       send_notification:
-        description: 'Send one summary email after this run (disabled for single_event_id)'
+        description: 'Always send one full summary email after this run (disabled for single_event_id)'
         required: false
         type: boolean
         default: false
@@ -93,6 +93,7 @@ jobs:
           fi
 
       - name: Commit updates and monitoring reports
+        id: commit_updates
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -125,6 +126,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
+      # Scheduled runs email only new review items and the first failure (docs/gemini-notifications.md).
       - name: Send one final monitoring summary
         if: ${{ always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send_notification == true && inputs.single_event_id == '')) }}
         env:
@@ -134,5 +136,21 @@ jobs:
           SEND_NOTIFICATION: ${{ inputs.send_notification }}
           SINGLE_EVENT_ID: ${{ inputs.single_event_id }}
           MONITOR_REPORT_PATH: ${{ runner.temp }}/gemini-monitor-${{ github.run_id }}-${{ github.run_attempt }}.json
+          NOTIFICATION_MEMORY_PATH: reports/gemini-monitor-notified.json
+          COMMIT_OUTCOME: ${{ steps.commit_updates.outcome }}
           WORKFLOW_STATUS: ${{ job.status }}
         run: node scripts/send-gemini-monitor-notification.js
+
+      # Saved after delivery so that an undelivered email is announced again by the next run.
+      # A failure here only repeats an announcement, so it must not fail the job (GitHub would send another email).
+      - name: Remember announced items
+        if: ${{ always() && github.event_name == 'schedule' && steps.commit_updates.outcome != 'failure' }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ ! -f reports/gemini-monitor-notified.json ]; then exit 0; fi
+          git add reports/gemini-monitor-notified.json
+          if git diff --cached --quiet -- reports/gemini-monitor-notified.json; then exit 0; fi
+          git commit -m "chore: record announced monitor items" -- reports/gemini-monitor-notified.json
+          git push origin HEAD:main || { git pull --rebase --autostash origin main && git push origin HEAD:main; } ||
+            echo "::warning::Announced items were not saved; the next run may repeat this email."

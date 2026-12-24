@@ -69,6 +69,7 @@ Options:
     singleEventId,
     offline,
     apply: applyMode,
+    verifyUpdates: applyMode,
     notify: args.includes('--notify')
   });
   const outputIndex = args.indexOf('--report-output');
@@ -94,10 +95,12 @@ Options:
   console.log(`  No Change:                  ${result.metrics.noChange}`);
   console.log(`  Would Auto-Update:          ${result.metrics.wouldAutoUpdate}`);
   console.log(`  Auto-Applied:               ${result.metrics.autoAppliedCount}`);
+  console.log(`  Held by Safety Check:       ${result.batchApplyResult?.heldEvents?.length || 0}`);
   console.log(`  Admin Acknowledged Applied: ${result.metrics.adminAppliedCount}`);
   console.log(`  Rollbacks:                  ${result.metrics.rollbackCount}`);
   console.log(`  Needs Review:               ${result.metrics.needsReview}`);
   console.log(`  Acquisition States (not review): ${JSON.stringify(result.metrics.deadlineStatuses || {})}`);
+  console.log(`  Unresolved (no proposal):   ${result.metrics.unresolvedCount}`);
   console.log(`  Insufficient Evidence:      ${result.metrics.insufficientEvidence}`);
   console.log(`  Admin Visible Items:        ${result.metrics.adminVisibleCount} (Max 5)`);
 

@@ -35,7 +35,10 @@ vm.runInContext(`
  const snapshot=JSON.stringify(event);getRegistrationState(event,'2027-04-01');assert.equal(JSON.stringify(event),snapshot);
 `,context);
 const stored=JSON.parse(vm.runInContext('JSON.stringify(sampleEvents.find(e=>e.id==="conf-jp-jrvs-2026"))',context));
-assert.equal(vm.runInContext('sampleEvents.filter(e=>e.registration?.version===2).length',context),10,'Existing three plus seven officially verified H1 deadline audit registrations');
+// The monitor adds verified registrations over time, so guard the audited ones instead of pinning the total.
+const verifiedRegistrations=['conf-jp-jrvs-2026','conf-jp-surgery-2027','conf-jp-cornea-2027','conf-jp-eyelid-2027','conf-jp-diabetic-2027','conf-int-apao-2027','conf-int-fujiretina-2027','oph-011','oph-014','conf-jp-pediatric-2027'];
+const structuredIds=JSON.parse(vm.runInContext('JSON.stringify(sampleEvents.filter(e=>e.registration?.version===2).map(e=>e.id))',context));
+for(const id of verifiedRegistrations)assert.ok(structuredIds.includes(id),`Officially verified registration must be kept: ${id}`);
 assert.ok(validRegistration(stored.registration));
 const source=config.sources.find(s=>s.id===stored.id),url=source.pages.find(p=>p.role==='registration').url;
 for(const [field,value] of [['category','early'],['advanceEligible',false]]){

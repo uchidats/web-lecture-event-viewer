@@ -25,12 +25,18 @@ function composeEmail(report) {
   const formattedDate = formatJapaneseDate(dateStr);
 
   const metrics = report.metrics || {};
-  const autoAppliedCount = Number(report.autoAppliedCount || metrics.autoAppliedCount || report.wouldAutoUpdateCount || 0);
-  const adminAppliedCount = Number(report.adminAppliedCount || metrics.adminAppliedCount || 0);
+  // Count only updates that were really saved: proposals of a halted batch or of a failed run are reported separately.
+  const saved = !report.workflowStatus || report.workflowStatus === 'success' || report.commitOutcome === 'success';
+  const autoAppliedCount = saved ? Number(report.autoAppliedCount || metrics.autoAppliedCount || 0) : 0;
+  const adminAppliedCount = saved ? Number(report.adminAppliedCount || metrics.adminAppliedCount || 0) : 0;
+  const notAppliedCount = Math.max(0, Number(report.wouldAutoUpdateCount || 0) - autoAppliedCount);
   const rollbackCount = Number(report.rollbackCount || metrics.rollbackCount || 0);
 
-  const visibleItems = Array.isArray(report.adminVisibleItems) ? report.adminVisibleItems : [];
+  // Scheduled runs pass a plan and list only items that were never announced; other callers list everything.
+  const plan = report.notification || null;
+  const visibleItems = plan ? plan.newItems : Array.isArray(report.adminVisibleItems) ? report.adminVisibleItems : [];
   const needsReviewCount = visibleItems.length;
+  const reviewLabel = plan ? '新しい要確認' : '要確認';
 
   const totalUpdates = autoAppliedCount + adminAppliedCount;
 
@@ -42,10 +48,11 @@ function composeEmail(report) {
     const parts = [];
     if (totalUpdates > 0) parts.push(`自動更新${totalUpdates}件`);
     if (rollbackCount > 0) parts.push(`ロールバック${rollbackCount}件`);
-    parts.push(`要確認${needsReviewCount}件`);
+    if (!plan || needsReviewCount > 0) parts.push(`${reviewLabel}${needsReviewCount}件`);
     subject = `【OphthalConf】${parts.join('／')}`;
   }
   if (report.monitorIncomplete) subject = '【OphthalConf】監視処理が完了していません';
+  else if (plan?.failureStarted) subject = `【OphthalConf】監視の実行に失敗しました${needsReviewCount > 0 ? `／${reviewLabel}${needsReviewCount}件` : ''}`;
   else if (report.workflowStatus && report.workflowStatus !== 'success') subject = `【OphthalConf】実行結果 ${report.workflowStatus}／${subject.replace('【OphthalConf】', '')}`;
 
   // 2. Email Body (Requirement 21)
@@ -54,16 +61,20 @@ function composeEmail(report) {
   lines.push(formattedDate);
   if (report.workflowStatus) lines.push(`実行結果：${report.workflowStatus}`);
   if (report.monitorIncomplete) lines.push('監視処理が完了していません。更新結果は未集計です。');
+  if (plan?.failureStarted) lines.push('失敗が続いている間、この監視からの失敗のお知らせは再送しません。');
   if (report.runUrl) lines.push(`実行記録：${report.runUrl}`);
   lines.push('');
   lines.push(`高信頼自動更新：${autoAppliedCount}件`);
   lines.push(`管理者確認済み反映：${adminAppliedCount}件`);
   lines.push(`ロールバック：${rollbackCount}件`);
-  lines.push(`要確認：${needsReviewCount}件`);
+  if (notAppliedCount > 0) lines.push(`未反映の自動更新候補：${notAppliedCount}件`);
+  lines.push(`${reviewLabel}：${needsReviewCount}件`);
+  if (plan?.remainingNew > 0) lines.push(`次回以降にお知らせする要確認：${plan.remainingNew}件`);
+  if (plan?.knownCount > 0) lines.push(`お知らせ済みで未対応の要確認：${plan.knownCount}件`);
   lines.push('');
 
   if (needsReviewCount > 0) {
-    lines.push('■ 要確認');
+    lines.push(`■ ${reviewLabel}`);
     // Display up to 5 items max (Requirement 4, 21)
     for (const item of visibleItems.slice(0, 5)) {
       lines.push(item.eventName || item.eventId || '学会名未設定');

@@ -3,6 +3,7 @@ const { diffDays } = require('./scheduler');
 const { normalizeConferenceTitle, isFormatOnlyTitleChange } = require('../auto-updater/titles');
 const {validVenues,venueKey}=require('../auto-updater/venues');
 const {checkRegistrationChange}=require('./registration-changes');
+const { filterFieldChanges } = require('./change-filter');
 
 /**
  * Compare proposed changes against current event and classify into:
@@ -143,23 +144,28 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
     if (validation?.reason) registrationReviewChanges.unshift({...fieldChanges.splice(index,1)[0],validationReason:validation.reason});
   }
 
+  // 7b. Drop notation-only proposals and hold back changes that must not be applied without a human.
+  const isSuppressed = c => suppressions.some(s =>
+    s.eventId === currentEvent.id &&
+    s.field === c.field &&
+    String(s.suppressedValue) === String(c.after)
+  );
+  const filtered = filterFieldChanges(currentEvent, fieldChanges, todayStr);
+  fieldChanges.splice(0, fieldChanges.length, ...filtered.changes);
+  const guardedReviewChanges = filtered.guarded.filter(c => !isSuppressed(c));
+
   // 8. Filter against suppression registry (changes rolled back previously)
   const suppressedChanges = [];
   const activeChanges = [];
   for (const c of fieldChanges) {
-    const matched = suppressions.find(s =>
-      s.eventId === currentEvent.id &&
-      s.field === c.field &&
-      String(s.suppressedValue) === String(c.after)
-    );
-    if (matched) {
+    if (isSuppressed(c)) {
       suppressedChanges.push(c);
     } else {
       activeChanges.push(c);
     }
   }
 
-  if (fieldChanges.length > 0 && activeChanges.length === 0) {
+  if (fieldChanges.length > 0 && activeChanges.length === 0 && !guardedReviewChanges.length) {
     return {
       status: 'suppressed',
       action: RECOMMENDED_ACTIONS.NO_CHANGE,
@@ -169,6 +175,7 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
       fieldChanges: [],
       registrationReviewChanges,
       abstractReviewChanges,
+      guardedReviewChanges,
       priorityScore: 0,
       daysUntil: diffDays(currentEvent.date || currentEvent.endDate, todayStr),
       isAutoApplicable: false
@@ -270,11 +277,11 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
   const urgencyWeight = Math.max(0, 100 - Math.min(100, daysUntil));
   const priorityScore = severityWeight + confidenceWeight + urgencyWeight;
 
-  const supplementalReview=[...registrationReviewChanges,...abstractReviewChanges];
+  const supplementalReview=[...registrationReviewChanges,...abstractReviewChanges,...guardedReviewChanges];
   const registrationOnlyReview=!activeChanges.length&&supplementalReview.length>0;
   if (registrationOnlyReview) {
     finalAction=RECOMMENDED_ACTIONS.NEEDS_REVIEW;
-    structuredReason={code:abstractReviewChanges.length?'unconfirmed_abstract_change':'invalid_registration_change',detail:supplementalReview.map(c=>c.validationReason).join('; ')};
+    structuredReason={code:abstractReviewChanges.length?'unconfirmed_abstract_change':registrationReviewChanges.length?'invalid_registration_change':'guarded_change',detail:supplementalReview.map(c=>c.validationReason).join('; ')};
   }
 
   return {
@@ -287,6 +294,7 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
     fieldChanges: registrationOnlyReview?supplementalReview:activeChanges,
     registrationReviewChanges,
     abstractReviewChanges,
+    guardedReviewChanges,
     priorityScore,
     daysUntil,
     isAutoApplicable: finalAction === RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE
