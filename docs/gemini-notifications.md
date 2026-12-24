@@ -45,6 +45,8 @@ A verified update that was not applied (failed check, or a batch above `MAX_AUTO
 date even if the page did not change (`lastUpdateOutcome: "held"` in the state file). The batch limit itself is unchanged.
 The subject counts only updates that were saved; the rest is shown as 未反映の自動更新候補.
 
+Commits pushed by the workflow do not trigger the push event, so `deploy-pages.yml` also runs after this monitor succeeds.
+
 ## Delivery
 
 `runGeminiMonitor()` and `sendDailyMonitorNotification()` default to notifications disabled.

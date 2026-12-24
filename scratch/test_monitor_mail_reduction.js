@@ -172,6 +172,8 @@ function testWorkflows() {
   const monitor = read('gemini-monitor.yml');
   assert.ok(monitor.indexOf('- name: Remember announced items') > monitor.indexOf('- name: Send one final monitoring summary'));
   assert.ok(monitor.includes('NOTIFICATION_MEMORY_PATH: reports/gemini-monitor-notified.json'));
+  const name = /^name: (.+?)\r?$/m.exec(monitor)[1];
+  assert.ok(read('deploy-pages.yml').includes(`'${name}'`), 'Saved updates are deployed after the monitor run');
 }
 
 (async () => {
