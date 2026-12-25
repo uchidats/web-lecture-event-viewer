@@ -101,6 +101,7 @@ Options:
   console.log(`  Needs Review:               ${result.metrics.needsReview}`);
   console.log(`  Acquisition States (not review): ${JSON.stringify(result.metrics.deadlineStatuses || {})}`);
   console.log(`  Unresolved (no proposal):   ${result.metrics.unresolvedCount}`);
+  console.log(`  Re-checked:                 ${result.metrics.recheckedCount}`);
   console.log(`  Insufficient Evidence:      ${result.metrics.insufficientEvidence}`);
   console.log(`  Admin Visible Items:        ${result.metrics.adminVisibleCount} (Max 5)`);
 

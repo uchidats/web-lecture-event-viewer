@@ -127,7 +127,7 @@ async function testAll() {
     eventOfficialUrl: 'https://ophth-forum.jp/50/'
   };
 
-  // Case 1: Major schedule shift + year shift, but verified on official event HP with high confidence -> SAFE_AUTO_UPDATE!
+  // Case 1: Major schedule shift + year shift, but on the official event HP with high confidence -> registered values are never rewritten unattended
   const majorDateChange = classifyDecision(baseEvent, {
     same_event: true,
     confidence: 0.98,
@@ -142,11 +142,12 @@ async function testAll() {
     recommended_action: RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE,
     reason: 'Official site confirmed venue moved to Pacifico Yokohama and dates shifted to June.'
   });
-  assert.strictEqual(majorDateChange.action, RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE);
-  assert.strictEqual(majorDateChange.isAutoApplicable, true);
-  console.log('PASS: Major date + venue change on verified official HP is safe_auto_update (evidence prioritized over magnitude)');
+  assert.strictEqual(majorDateChange.action, RECOMMENDED_ACTIONS.NEEDS_REVIEW);
+  assert.strictEqual(majorDateChange.isAutoApplicable, false);
+  assert.deepStrictEqual(majorDateChange.fieldChanges.map(c => c.field), ['date', 'endDate', 'venue']);
+  console.log('PASS: Rewriting registered dates and venue needs a human regardless of confidence');
 
-  // Case 2: City change + edition correction, high confidence official announcement -> SAFE_AUTO_UPDATE!
+  // Case 2: City change + edition correction, high confidence official announcement -> also a rewrite
   const cityEditionChange = classifyDecision(baseEvent, {
     same_event: true,
     confidence: 0.97,
@@ -161,8 +162,8 @@ async function testAll() {
     recommended_action: RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE,
     reason: 'Next-meeting society announcement confirmed 51st edition in Kyoto.'
   });
-  assert.strictEqual(cityEditionChange.action, RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE);
-  console.log('PASS: City and edition update with high confidence on official society page is safe_auto_update');
+  assert.strictEqual(cityEditionChange.action, RECOMMENDED_ACTIONS.NEEDS_REVIEW);
+  console.log('PASS: Rewriting registered city and edition needs a human regardless of confidence');
 
   // Case 3: Same change but low quality third-party source -> NEEDS_REVIEW!
   const thirdPartyChange = classifyDecision(baseEvent, {
@@ -223,7 +224,9 @@ async function testAll() {
   const massCheck = checkMassChangeSafeguard(unsafeBatch, 5);
   assert.strictEqual(massCheck.allowed, false);
   assert.ok(massCheck.reason.includes('exceeds safe limit of 5'));
-  console.log('PASS: Mass-change safeguard halts batches exceeding 5 items');
+  assert.strictEqual(checkMassChangeSafeguard(unsafeBatch.map(b => ({ ...b, verified: true })), 5).allowed, true);
+  assert.strictEqual(checkMassChangeSafeguard([...unsafeBatch, { eventId: 'ev-7', verified: true, fieldChanges: [] }], 5).count, 6);
+  console.log('PASS: Mass-change safeguard halts batches exceeding 5 items; doubly verified blanks do not count');
 
   console.log('\n=== Test Suite 5: Simulation Mode vs Isolated Apply (Requirements 14, 18, 20, 25) ===');
   const testEventsCopy = [

@@ -34,15 +34,38 @@ Decisions made in the admin screen are not read yet.
   English (`scripts/shadow-review/places.js`), venue spacing, and `abstractSubmission.status = closed` when the stored deadline
   has already passed (the site derives it).
 - Sent to review instead of being applied: an abstract deadline earlier than the stored one, together with the fields derived from
-  the same reading, and an English title, city or venue replacing a Japanese one.
+  the same reading, an English title, city or venue replacing a Japanese one, and everything in the next section that is not verified.
 - Kept in the report as `unresolvedItems` only: findings without a proposed value.
+
+## What is applied without a human
+
+The confidence score is the AI's judgement of the page as a whole. The dates come from a rule-based reader
+(`scripts/auto-updater/deadline-evidence.js`), so a score of 98% says nothing about a single date. On 2026-12-25 two of the
+proposed deadlines at 98% were wrong: a start date, and a period that belonged to other societies on the same page.
+`scripts/gemini-monitor/auto-apply-policy.js` therefore requires all of the following:
+
+1. confidence of 95% or more on an official page of the same edition;
+2. the change fills a blank (a status that follows from registered dates also counts);
+3. the AI's own reading (`abstract_deadline`, `abstract_start_date`, `registration_periods`) and the rule-based reading agree.
+   Days must match; times must match when both state one.
+
+Everything else is announced with the reason (`確認が必要な理由`): rewriting a registered date, deadline, venue, title, city or URL,
+two different readings, or a value that only one reader found. This includes deadline extensions.
+
+Updates that meet these conditions do not count towards `MAX_AUTO_APPLY_BATCH`. Discovered official URLs are exempt at 95% or more.
+
+## Re-checks
+
+An applied value is read again 30 days later and 14 days before each of its deadlines, even if the page did not change
+(`rechecks` in the state file, `scripts/gemini-monitor/recheck.js`). The same result is silent and listed as `recheckItems` in the
+report; a different one becomes a review item. An unreadable page stays due for 7 days. Values registered by hand have no re-check.
 
 ## Applying updates
 
 In apply mode the monitor runs the regression suite on the updated `events.js`. When it fails, each changed event is checked
 separately; events that break the suite are restored and become a review item (`safety_check_failed`), the others are kept.
 A verified update that was not applied (failed check, or a batch above `MAX_AUTO_APPLY_BATCH`) is evaluated again on the next due
-date even if the page did not change (`lastUpdateOutcome: "held"` in the state file). The batch limit itself is unchanged.
+date even if the page did not change (`lastUpdateOutcome: "held"` in the state file).
 The subject counts only updates that were saved; the rest is shown as 未反映の自動更新候補.
 
 Commits pushed by the workflow do not trigger the push event, so `deploy-pages.yml` also runs after this monitor succeeds.

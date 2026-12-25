@@ -41,7 +41,8 @@ async function main(){
  const same=await fetchAndCheckHash(url,first.hash,{event,getPage:fetcher});assert.ok(same.unchanged);
  childHtml=html.replaceAll('2027年2月2日','2027年2月3日');assert.equal((await fetchAndCheckHash(url,first.hash,{event,getPage:fetcher})).unchanged,false,'Child changes bypass unchanged top');
  const baseline={...event};delete baseline.registration;
- const official={same_event:true,source_quality:'official_event_page',confidence:.99,recommended_action:'safe_auto_update',registration_deadline:'2027-03-13'};
+ const official={same_event:true,source_quality:'official_event_page',confidence:.99,recommended_action:'safe_auto_update',registration_deadline:'2027-03-13',registration_periods:expected.periods.map(({label,start,deadline})=>({label,start,deadline}))};
+ assert.equal(classifyDecision(baseline,{...official,registration_periods:undefined},{sourceUrl:url,officialRegistration:expected}).action,'needs_review','The AI must confirm the periods on its own');
  const decision=classifyDecision(baseline,official,{sourceUrl:url,officialRegistration:expected});assert.equal(decision.action,'safe_auto_update');assert.deepEqual(decision.fieldChanges.map(c=>c.field),['registration']);
  assert.equal(classifyDecision(baseline,{...official,same_event:false},{officialRegistration:expected}).action,'needs_review');
  const config=require('../conference-sources'),source={id:event.id,name:event.title,year:2027,identity:['第33回','日本糖尿病眼学会総会'],adapter:'official-html',allowedHosts:[new URL(url).hostname],eventOfficialUrl:url,officialUrl:url,autoUpdateEnabled:true,pages:[{url,role:'overview'}]};
@@ -49,7 +50,7 @@ async function main(){
  assert.equal(assess(baseline,source,[candidate],[],config.defaults,{today:'2026-10-15'}).accepted.length,1);
  assert.equal(assess(baseline,{...source,autoUpdateEnabled:false},[candidate],[],config.defaults,{today:'2026-10-15'}).accepted.length,0);
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'registration-followup-'));fs.writeFileSync(path.join(tmp,'events.js'),data.serialize(data.events.map(e=>e.id===event.id?baseline:e)));
- const replay=await runGeminiMonitor({root:tmp,today:'2026-10-15',forceAll:true,singleEventId:event.id,apply:true,offline:true,skipEmail:true,getPage:fetcher,mockAnalyzer:async()=>official});
+ const replay=await runGeminiMonitor({root:tmp,today:'2026-10-15',forceAll:true,singleEventId:event.id,apply:true,offline:true,skipEmail:true,getPage:fetcher,mockAnalyzer:async()=>JSON.parse(JSON.stringify(official).replaceAll('2027-02-02','2027-02-03'))});
  assert.equal(replay.report.batchApplyResult.success,true);assert.equal(replay.report.batchApplyResult.appliedCount,1);
  assert.equal(loadEvents(tmp).events.find(e=>e.id===event.id).registration.periods[0].deadline,'2027-02-03');
  fs.writeFileSync(path.join(tmp,'events.js'),data.serialize(data.events.map(e=>e.id===event.id?baseline:e)));fs.copyFileSync(path.join(root,'venues.js'),path.join(tmp,'venues.js'));

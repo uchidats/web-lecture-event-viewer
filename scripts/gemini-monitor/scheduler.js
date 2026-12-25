@@ -205,7 +205,8 @@ function selectEventsForToday(events, todayStr, state = {}, options = {}) {
 
     const cached = sources[event.id];
     const nextCheckDate = cached?.nextCheckDate;
-    const isDue = !nextCheckDate || nextCheckDate <= todayStr;
+    const recheckDue = (cached?.rechecks || []).some(day => day <= todayStr);
+    const isDue = !nextCheckDate || nextCheckDate <= todayStr || recheckDue;
     const isTargeted = Boolean(options.singleEventId && event.id === options.singleEventId);
     if (options.forceAll || isTargeted || isDue) {
       selected.push({
@@ -218,7 +219,8 @@ function selectEventsForToday(events, todayStr, state = {}, options = {}) {
         focusFields: tier.focusFields,
         lastChecked: cached?.lastChecked || null,
         lastHash: cached?.normalizedHash || null,
-        cachedNextCheckDate: nextCheckDate || null
+        cachedNextCheckDate: nextCheckDate || null,
+        recheckDue
       });
     } else {
       skipped.push({

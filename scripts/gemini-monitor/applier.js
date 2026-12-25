@@ -84,17 +84,19 @@ function verifyDatasetIntegrity(originalEvents, modifiedEvents, targetEventIds) 
  * Mass change safeguard check (Requirement 19):
  * If more than MAX_AUTO_APPLY_BATCH (5) events are scheduled to update at once,
  * halt automated apply and escalate to needs_review.
+ * Batches marked `verified` (blanks that two readers filled alike) do not count.
  */
 function checkMassChangeSafeguard(updateBatches, limit = THRESHOLDS.MAX_AUTO_APPLY_BATCH) {
-  if (updateBatches.length > limit) {
+  const count = updateBatches.filter(batch => !batch.verified).length;
+  if (count > limit) {
     return {
       allowed: false,
-      reason: `Batch contains ${updateBatches.length} events, which exceeds safe limit of ${limit}`,
-      count: updateBatches.length,
+      reason: `Batch contains ${count} events, which exceeds safe limit of ${limit}`,
+      count,
       limit
     };
   }
-  return { allowed: true, count: updateBatches.length, limit };
+  return { allowed: true, count, limit };
 }
 
 /**

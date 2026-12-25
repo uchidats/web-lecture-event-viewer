@@ -13,7 +13,7 @@ async function main(){
  const broken={deadline:'2026-11-27'};assert.equal(validRegistration(broken),false);assert.ok(registrationProblem(broken).includes('type'));
  const official={same_event:true,source_quality:'official_event_page',confidence:.98,registration_deadline:'2026-11-27',abstract_deadline:'2026-07-31',recommended_action:'safe_auto_update'};
  const decision=classifyDecision(event,official);
- assert.equal(decision.action,'safe_auto_update');assert.deepEqual(decision.fieldChanges.map(c=>c.field),['abstractSubmission.deadline']);assert.equal(decision.registrationReviewChanges.length,1);
+ assert.equal(decision.action,'needs_review','A deadline that only the AI read is not applied');assert.deepEqual(decision.guardedReviewChanges.map(c=>c.field),['abstractSubmission.deadline']);assert.equal(decision.registrationReviewChanges.length,1);
  const reviewOnly=classifyDecision(event,{...official,abstract_deadline:null,reason:'Official page confirms a deadline'});
  assert.equal(reviewOnly.action,'needs_review');assert.ok(reviewOnly.reason.includes('registration.periods'));
  const object={type:'domestic',periods:[{label:'公式事前登録',category:'regular',advanceEligible:true,start:'2026-10-01',deadline:'2026-11-27'}]};

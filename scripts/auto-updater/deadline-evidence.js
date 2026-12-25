@@ -61,10 +61,18 @@ function zone(body,event){
  return event.abstractSubmission?.timeZone||event.registration?.timeZone||event.timeZone||(event.conferenceRegion!=='international'?'Asia/Tokyo':null);
 }
 function unpublished(body){return /(?:このページ|只今|現在)[\s\S]{0,25}準備中|準備中です|coming soon|to be announced/i.test(body);}
+// "8月3日(月)〜" without an end is when submission starts, never when it closes.
+const OPEN_ENDED=/(?:日|\d{4}[-/]\d{1,2}[-/]\d{1,2})\s*(?:\([^)]*\))?\s*(?:正午|\d{1,2}:\d{2}|\d{1,2}時(?:\d{1,2}分)?)?\s*[~〜]/;
+// A shared page may assign the printed period to other societies by name: 「A学会・B学会については、上記の期間…」
+function periodOfOtherConference(body,event){
+ const society=String(event.title||'').match(/日本[^\s（(・/]+?学会/)?.[0];
+ return !!society&&body.normalize('NFKC').split('\n').some(line=>/については.{0,12}(?:上記|下記|以下)の?[^、。]{0,6}期間/.test(line)&&/日本[^\s（(・/]+?学会/.test(line)&&!key(line).includes(key(society)));
+}
 function extractAbstract(document,event,top){
  const body=plain(document.html);
  if(/一般口演[\s\S]{0,100}演題受付は行いません/.test(body))return {issue:'abstract-not-applicable'};
  if(!identity(document,event,top))return {issue:'abstract-conference-identity-unconfirmed'};
+ if(periodOfOtherConference(body,event))return {issue:'abstract-not-applicable-other-conference-period'};
  const zoneEvidence=body.split('\n').filter(l=>/deadline|submission.*clos/i.test(l)&&/\bCE[S]?T\b/.test(l)).join('\n');
  if(/\bCEST\b/.test(zoneEvidence)&&/\bCET\b/.test(zoneEvidence))return {issue:'abstract-conflicting-timezones',evidence:zoneEvidence};
  if(unpublished(body)&&!/(?:演題.*期間|abstract.*deadline|deadline.*abstract)/i.test(body))return {issue:'abstract-not-published'};
@@ -88,8 +96,10 @@ function extractAbstract(document,event,top){
   if(/commencement/i.test(chunk.split('\n')[0])){startDate=values[0].value;if(values[1])deadlines.push(values[1].value);}
   else if(isRange){startDate||=values[0].value;deadlines.push(values[1].value);}
   else if(/commencement/i.test(chunk.split('\n')[0])&&!/deadline/i.test(chunk))startDate=values[0].value;
+  else if(values.length===1&&OPEN_ENDED.test(chunk.normalize('NFKC')))startDate||=values[0].value;
   else deadlines.push(values[0].value);
  }
+ if(!deadlines.length)return {issue:'abstract-extraction-failed'};
  const byDay=new Map();for(const d of deadlines){const old=byDay.get(d.slice(0,10));if(!old||d.length>old.length)byDay.set(d.slice(0,10),d);}
  if(byDay.size!==1)return {issue:'abstract-conflicting-deadlines'};
  if(/\bCEST\b/.test(body)&&/\bCET\b/.test(body))return {issue:'abstract-conflicting-timezones'};
