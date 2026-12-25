@@ -1,0 +1,536 @@
+{
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T01:18:41.959Z",
+  "mode": "production_apply",
+  "isApplyMode": true,
+  "description": "Gemini 3.8 Flash Daily Conference Monitor Report (Production Auto-Apply Enabled)",
+  "metrics": {
+    "totalEvents": 90,
+    "monitoredToday": 67,
+    "skippedNotDue": 1,
+    "skippedEnded": 18,
+    "urlDiscoveryChecks": 3,
+    "urlDiscovered": 1,
+    "httpFetched": 67,
+    "hashUnchangedSkipped": 19,
+    "geminiCalls": 41,
+    "noChange": 51,
+    "wouldAutoUpdate": 6,
+    "autoAppliedCount": 0,
+    "adminAppliedCount": 0,
+    "rollbackCount": 0,
+    "needsReview": 4,
+    "insufficientEvidence": 0,
+    "adminVisibleCount": 5,
+    "massChangeSafeguardTriggered": true,
+    "deadlineStatuses": {
+      "unavailable": 10,
+      "unpublished": 1,
+      "link-not-found": 81,
+      "extraction-failed": 6,
+      "not-applicable": 1
+    },
+    "fetchErrors": 7,
+    "unresolvedCount": 3
+  },
+  "adminVisibleItems": [
+    {
+      "eventId": "conf-jp-iscev-2027",
+      "eventName": "第73回 日本臨床視覚電気生理学会",
+      "action": "needs_review",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.congre.co.jp/73jscev/",
+      "reason": "登録済みの演題締切より前の日付への変更のため、公式ページでの確認が必要です; 登録済みの演題締切より前の日付への変更のため、公式ページでの確認が必要です",
+      "structuredReason": {
+        "code": "guarded_change",
+        "detail": "Unconfirmed field withheld; other safe fields may continue."
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.status",
+          "before": "open",
+          "after": "closed",
+          "severity": "medium",
+          "validationReason": "登録済みの演題締切より前の日付への変更のため、公式ページでの確認が必要です"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": "2026-10-28",
+          "after": "2026-08-03",
+          "severity": "medium",
+          "validationReason": "登録済みの演題締切より前の日付への変更のため、公式ページでの確認が必要です"
+        }
+      ],
+      "priorityScore": 225,
+      "daysUntil": 77,
+      "timestamp": "2026-12-25T01:18:41.959Z",
+      "rollbackKey": "rb-conf-jp-iscev-2027"
+    },
+    {
+      "eventId": "conf-jp-iscev-2027",
+      "eventName": "第73回 日本臨床視覚電気生理学会",
+      "action": "safe_auto_update",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.congre.co.jp/73jscev/",
+      "reason": "[Mass Change Escalated] The official conference page and linked registration page confirm the 73rd edition of the Japanese Society for Clinical Electrophysiology of Vision (JSCEV), taking place in March 2027 with late registration concluding on March 13, 2027.",
+      "structuredReason": {
+        "code": "safe_auto_update_eligible",
+        "detail": "The official conference page and linked registration page confirm the 73rd edition of the Japanese Society for Clinical Electrophysiology of Vision (JSCEV), taking place in March 2027 with late registration concluding on March 13, 2027."
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": {
+            "version": 2,
+            "type": "domestic",
+            "timeZone": "Asia/Tokyo",
+            "periods": [
+              {
+                "label": "早期参加登録",
+                "start": "2026-10-19T12:00",
+                "deadline": "2027-01-15T12:00",
+                "category": "early",
+                "advanceEligible": true,
+                "sourceUrl": "https://www.congre.co.jp/73jscev/registration.html"
+              },
+              {
+                "label": "後期参加登録",
+                "start": "2027-01-19T12:00",
+                "deadline": "2027-03-13T15:00",
+                "category": "regular",
+                "advanceEligible": null,
+                "sourceUrl": "https://www.congre.co.jp/73jscev/registration.html"
+              }
+            ]
+          },
+          "severity": "medium"
+        }
+      ],
+      "priorityScore": 225,
+      "daysUntil": 77,
+      "timestamp": "2026-12-25T01:18:41.959Z",
+      "rollbackKey": "rb-conf-jp-iscev-2027"
+    },
+    {
+      "eventId": "conf-jp-perimetry-2027",
+      "eventName": "第16回日本視野画像学会学術集会",
+      "action": "safe_auto_update",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.ganki.jp/jips2027/",
+      "reason": "[Mass Change Escalated] The official website confirms the 16th Annual Conference of the Japan Imaging and Perimetry Society (第16回日本視野画像学会学術集会) scheduled for 2027 (day 1 mentioned as 2027-06-05), and provides the abstract submission deadline of 2027-02-10.",
+      "structuredReason": {
+        "code": "safe_auto_update_eligible",
+        "detail": "The official website confirms the 16th Annual Conference of the Japan Imaging and Perimetry Society (第16回日本視野画像学会学術集会) scheduled for 2027 (day 1 mentioned as 2027-06-05), and provides the abstract submission deadline of 2027-02-10."
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2026-11-25",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-02-10",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://www.ganki.jp/jips2027/abstracts.html",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "open",
+          "severity": "medium"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 162,
+      "timestamp": "2026-12-25T01:18:41.959Z",
+      "rollbackKey": "rb-conf-jp-perimetry-2027"
+    },
+    {
+      "eventId": "conf-jp-pediatric-2027",
+      "eventName": "第83回 日本弱視斜視学会総会・第52回 日本小児眼科学会総会",
+      "action": "safe_auto_update",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://jasa-japo2027.jp/",
+      "reason": "[Mass Change Escalated] The official conference page confirms the exact event identity, dates (June 18-19, 2027), venue (天童ホテル in Tendo, Yamagata), and provides the abstract submission deadline (February 1, 2027).",
+      "structuredReason": {
+        "code": "safe_auto_update_eligible",
+        "detail": "The official conference page confirms the exact event identity, dates (June 18-19, 2027), venue (天童ホテル in Tendo, Yamagata), and provides the abstract submission deadline (February 1, 2027)."
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2026-12-01",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-02-01T12:00",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://jasa-japo2027.jp/endai.html",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "open",
+          "severity": "medium"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 175,
+      "timestamp": "2026-12-25T01:18:41.959Z",
+      "rollbackKey": "rb-conf-jp-pediatric-2027"
+    },
+    {
+      "eventId": "conf-jp-myopia-2027",
+      "eventName": "第9回 日本近視学会総会",
+      "action": "safe_auto_update",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.ganki.jp/myopia2027/",
+      "reason": "[Mass Change Escalated] The official website confirms the 9th Annual Meeting of the Japan Myopia Society (2027), matching the current event. Abstract submission deadline (2027-03-04) and early registration deadline (2027-04-28) were verified from official subpages.",
+      "structuredReason": {
+        "code": "safe_auto_update_eligible",
+        "detail": "The official website confirms the 9th Annual Meeting of the Japan Myopia Society (2027), matching the current event. Abstract submission deadline (2027-03-04) and early registration deadline (2027-04-28) were verified from official subpages."
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2027-01-07",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-03-04",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://www.ganki.jp/myopia2027/call_for_abstracts.html",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "upcoming",
+          "severity": "medium"
+        },
+        {
+          "field": "registration",
+          "before": null,
+          "after": {
+            "version": 2,
+            "type": "domestic",
+            "timeZone": "Asia/Tokyo",
+            "periods": [
+              {
+                "label": "事前参加登録",
+                "start": "2027-01-07T12:00",
+                "deadline": "2027-04-28",
+                "category": "regular",
+                "advanceEligible": true,
+                "sourceUrl": "https://www.ganki.jp/myopia2027/registration.html"
+              }
+            ]
+          },
+          "severity": "medium"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 190,
+      "timestamp": "2026-12-25T01:18:41.959Z",
+      "rollbackKey": "rb-conf-jp-myopia-2027"
+    }
+  ],
+  "deferredReviewCount": 2,
+  "deferredReviewItems": [
+    {
+      "eventId": "conf-jp-inflammation-2027",
+      "eventName": "第60回 日本眼炎症学会",
+      "action": "safe_auto_update",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.congre.co.jp/oiw2027/",
+      "reason": "[Mass Change Escalated] The official site confirms the 60th Japanese Ocular Inflammation Society meeting (第60回日本眼炎症学会) as part of 眼炎症Week2027 in 2027. All existing conference details match the official information. Abstract submission for this specific society is noted to be handled through IOIS2027.",
+      "structuredReason": {
+        "code": "safe_auto_update_eligible",
+        "detail": "The official site confirms the 60th Japanese Ocular Inflammation Society meeting (第60回日本眼炎症学会) as part of 眼炎症Week2027 in 2027. All existing conference details match the official information. Abstract submission for this specific society is noted to be handled through IOIS2027."
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2027-01-28T12:00",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-03-31T12:00",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://www.congre.co.jp/oiw2027/abstract.html",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "upcoming",
+          "severity": "medium"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 196,
+      "timestamp": "2026-12-25T01:18:41.959Z"
+    },
+    {
+      "eventId": "conf-jp-ringan-2027",
+      "eventName": "第81回 日本臨床眼科学会",
+      "action": "safe_auto_update",
+      "severity": "low",
+      "confidence": 0.95,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.congre.co.jp/81ringan/",
+      "reason": "[Mass Change Escalated] The URL matches the 81st edition and 2027 dates for Japan Clinical Ophthalmology, hosted on the official secretariat/PCO domain (Congrès Inc.).",
+      "structuredReason": {
+        "type": "official_url_discovery",
+        "rank": 1,
+        "isBotProtected": false
+      },
+      "fieldChanges": [
+        {
+          "field": "eventOfficialUrl",
+          "before": "",
+          "after": "https://www.congre.co.jp/81ringan/"
+        }
+      ],
+      "priorityScore": 75,
+      "daysUntil": 300,
+      "timestamp": "2026-12-25T01:18:41.959Z"
+    }
+  ],
+  "unresolvedItems": [
+    {
+      "eventId": "conf-jp-presbyopia-2027",
+      "eventName": "第5回 日本老視学会学術総会",
+      "action": "needs_review",
+      "severity": "none",
+      "confidence": 0.95,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.rousi.jp/jps5",
+      "reason": "abstract-invalid-date",
+      "structuredReason": {
+        "code": "unconfirmed_abstract_change",
+        "detail": "abstract-invalid-date"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission",
+          "before": {
+            "status": "unknown",
+            "startDate": null,
+            "deadline": "2026-10-20T12:00",
+            "url": "https://www.rousi.jp/jps5-abstract",
+            "timeZone": "Asia/Tokyo"
+          },
+          "after": null,
+          "sourceUrl": "https://www.rousi.jp/jps5-abstract",
+          "validationReason": "abstract-invalid-date"
+        }
+      ],
+      "priorityScore": 183,
+      "daysUntil": 22,
+      "timestamp": "2026-12-25T01:18:41.959Z"
+    },
+    {
+      "eventId": "conf-int-aao-2027",
+      "eventName": "AAO 2027 Annual Meeting",
+      "action": "needs_review",
+      "severity": "none",
+      "confidence": 0.85,
+      "sourceQuality": "society_next_announcement",
+      "sourceUrl": "https://www.aao.org/annual-meeting",
+      "reason": "registration-invalid-order",
+      "structuredReason": {
+        "code": "invalid_registration_change",
+        "detail": "registration-invalid-order"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": null,
+          "sourceUrl": "https://www.aao.org/annual-meeting/registration",
+          "validationReason": "registration-invalid-order"
+        }
+      ],
+      "priorityScore": 115,
+      "daysUntil": 323,
+      "timestamp": "2026-12-25T01:18:41.959Z"
+    },
+    {
+      "eventId": "conf-int-aao-2028",
+      "eventName": "AAO 2028 Annual Meeting",
+      "action": "needs_review",
+      "severity": "low",
+      "confidence": 0.95,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.aao.org/annual-meeting",
+      "reason": "registration-conference-identity-unconfirmed; registration-conference-identity-unconfirmed",
+      "structuredReason": {
+        "code": "invalid_registration_change",
+        "detail": "registration-conference-identity-unconfirmed; registration-conference-identity-unconfirmed"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": null,
+          "sourceUrl": "https://www.aao.org/annual-meeting/registration",
+          "validationReason": "registration-conference-identity-unconfirmed"
+        },
+        {
+          "field": "registration",
+          "before": null,
+          "after": null,
+          "sourceUrl": "https://www.aao.org/annual-meeting/exhibitor/registration",
+          "validationReason": "registration-conference-identity-unconfirmed"
+        }
+      ],
+      "priorityScore": 105,
+      "daysUntil": 659,
+      "timestamp": "2026-12-25T01:18:41.959Z"
+    }
+  ],
+  "wouldAutoUpdateCount": 6,
+  "wouldAutoUpdateSummary": [
+    {
+      "eventId": "conf-jp-iscev-2027",
+      "eventName": "第73回 日本臨床視覚電気生理学会",
+      "changes": [
+        "registration: null -> [object Object]"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-perimetry-2027",
+      "eventName": "第16回日本視野画像学会学術集会",
+      "changes": [
+        "abstractSubmission.startDate: null -> 2026-11-25",
+        "abstractSubmission.deadline: null -> 2027-02-10",
+        "abstractSubmission.url: null -> https://www.ganki.jp/jips2027/abstracts.html",
+        "abstractSubmission.timeZone: null -> Asia/Tokyo",
+        "abstractSubmission.status: unknown -> open"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-pediatric-2027",
+      "eventName": "第83回 日本弱視斜視学会総会・第52回 日本小児眼科学会総会",
+      "changes": [
+        "abstractSubmission.startDate: null -> 2026-12-01",
+        "abstractSubmission.deadline: null -> 2027-02-01T12:00",
+        "abstractSubmission.url: null -> https://jasa-japo2027.jp/endai.html",
+        "abstractSubmission.timeZone: null -> Asia/Tokyo",
+        "abstractSubmission.status: unknown -> open"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-myopia-2027",
+      "eventName": "第9回 日本近視学会総会",
+      "changes": [
+        "abstractSubmission.startDate: null -> 2027-01-07",
+        "abstractSubmission.deadline: null -> 2027-03-04",
+        "abstractSubmission.url: null -> https://www.ganki.jp/myopia2027/call_for_abstracts.html",
+        "abstractSubmission.timeZone: null -> Asia/Tokyo",
+        "abstractSubmission.status: unknown -> upcoming",
+        "registration: null -> [object Object]"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-inflammation-2027",
+      "eventName": "第60回 日本眼炎症学会",
+      "changes": [
+        "abstractSubmission.startDate: null -> 2027-01-28T12:00",
+        "abstractSubmission.deadline: null -> 2027-03-31T12:00",
+        "abstractSubmission.url: null -> https://www.congre.co.jp/oiw2027/abstract.html",
+        "abstractSubmission.timeZone: null -> Asia/Tokyo",
+        "abstractSubmission.status: unknown -> upcoming"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-ringan-2027",
+      "eventName": "第81回 日本臨床眼科学会",
+      "changes": [
+        "eventOfficialUrl:  -> https://www.congre.co.jp/81ringan/"
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "batchApplyResult": {
+    "success": false,
+    "haltedBySafeguard": true,
+    "reason": "Batch contains 6 events, which exceeds safe limit of 5",
+    "appliedCount": 0,
+    "appliedEvents": [],
+    "mode": "production_apply"
+  }
+}
