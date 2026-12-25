@@ -14,6 +14,15 @@ function formatJapaneseDate(dateStr) {
   return dateStr;
 }
 
+/** Readable value for the email; a registration object is shown as its periods. */
+function formatValue(value) {
+  if (value == null || value === '') return '未定';
+  if (Array.isArray(value.periods)) {
+    return value.periods.map(p => `${p.label} ${p.start || ''}～${p.deadline || ''}`.replaceAll('T', ' ')).join('／');
+  }
+  return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+
 /**
  * Build subject line and text body from daily report (Requirement 21).
  * Strictly avoids leaking API keys, internal logs, or secrets.
@@ -80,8 +89,9 @@ function composeEmail(report) {
       lines.push(item.eventName || item.eventId || '学会名未設定');
       if (Array.isArray(item.fieldChanges) && item.fieldChanges.length > 0) {
         for (const change of item.fieldChanges) {
-          lines.push(`  ${change.field}：${change.before || '未定'} → ${change.after}`);
+          lines.push(`  ${change.field}：${formatValue(change.before)} → ${formatValue(change.after)}`);
         }
+        for (const why of new Set(item.fieldChanges.map(change => change.validationReason).filter(Boolean))) lines.push(`  確認が必要な理由：${why}`);
       } else if (item.reason) {
         lines.push(`  ${item.reason}`);
       }

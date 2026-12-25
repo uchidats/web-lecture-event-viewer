@@ -4,6 +4,7 @@ const { normalizeConferenceTitle, isFormatOnlyTitleChange } = require('../auto-u
 const {validVenues,venueKey}=require('../auto-updater/venues');
 const {checkRegistrationChange}=require('./registration-changes');
 const { filterFieldChanges } = require('./change-filter');
+const { splitVerifiedChanges, recheckDifferences } = require('./auto-apply-policy');
 
 /**
  * Compare proposed changes against current event and classify into:
@@ -19,7 +20,7 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
   // Missing evidence must never become a deletion proposal.
   geminiResult = { ...geminiResult };
   geminiResult.official_title = normalizeConferenceTitle(geminiResult.official_title);
-  for (const field of ['official_url', 'start_date', 'end_date', 'venue', 'city', 'abstract_deadline', 'registration_deadline', 'official_title']) {
+  for (const field of ['official_url', 'start_date', 'end_date', 'venue', 'city', 'abstract_start_date', 'abstract_deadline', 'registration_deadline', 'official_title']) {
     const value = geminiResult[field];
     if (value == null || (typeof value === 'string' && /^(?:null|undefined|unknown|n\/?a|none|not available|未定|不明)?$/i.test(value.trim()))) {
       geminiResult[field] = null;
@@ -101,7 +102,7 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
     if(options.officialAbstract.status==='unknown'&&currentEvent.abstractSubmission?.status&&!options.officialAbstract.startDate)projected.status=currentEvent.abstractSubmission.status;
     const value={...options.officialAbstract,status:require('../auto-updater/important-followup').abstractStatus(projected,options.todayStr)};
     for(const [key,raw] of Object.entries(value)){const after=require('../auto-updater/deadline-evidence').preserveDatePrecision(currentEvent.abstractSubmission?.[key],raw);if(after!==currentEvent.abstractSubmission?.[key])fieldChanges.push({field:'abstractSubmission.'+key,before:currentEvent.abstractSubmission?.[key]??null,after,severity:SEVERITY.MEDIUM});}
-  } else if (!options.abstractIssues?.length&&geminiResult.abstract_deadline && geminiResult.abstract_deadline !== currentEvent.abstractSubmission?.deadline) {
+  } else if (!(options.abstractIssues||[]).some(issue=>issue.reason!=='abstract-not-applicable-other-conference-period')&&geminiResult.abstract_deadline && geminiResult.abstract_deadline !== currentEvent.abstractSubmission?.deadline) {
     fieldChanges.push({
       field: 'abstractSubmission.deadline',
       before: currentEvent.abstractSubmission?.deadline || null,
@@ -214,7 +215,7 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
   let finalAction = RECOMMENDED_ACTIONS.NO_CHANGE;
   let structuredReason = { code: 'clean', detail: geminiResult.reason || '' };
 
-  if (activeChanges.length === 0 && !hasMismatches) {
+  if (activeChanges.length === 0 && !hasMismatches && !(options.recheck && !sameEvent)) {
     finalAction = RECOMMENDED_ACTIONS.NO_CHANGE;
   } else if (
     geminiResult.recommended_action === RECOMMENDED_ACTIONS.INSUFFICIENT_EVIDENCE ||
@@ -267,6 +268,18 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
       code: 'unclassified_review',
       detail: geminiResult.reason || 'Requires manual review'
     };
+  }
+
+  // A high score is about the page, not about each value: only blanks that both readers filled alike go on unattended.
+  if (finalAction === RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE) {
+    const { verified, held } = splitVerifiedChanges(currentEvent, activeChanges, geminiResult,
+      { today: todayStr, hasRuleReading: Boolean(options.officialAbstract) });
+    guardedReviewChanges.push(...held);
+    activeChanges.splice(0, activeChanges.length, ...verified);
+  }
+  if (options.recheck && sameEvent) {
+    const known = new Set([...activeChanges, ...guardedReviewChanges].map(c => c.field));
+    guardedReviewChanges.push(...recheckDifferences(currentEvent, geminiResult).filter(c => !known.has(c.field) && !isSuppressed(c)));
   }
 
   // Priority score for admin review ordering (Requirement 4)

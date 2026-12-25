@@ -98,15 +98,17 @@ async function testMonitor() {
   const events = ['alpha', 'beta'].map(id => conference(id));
   writeEvents(root, events);
   let calls = 0, accept = false;
+  const saved = (dir, id) => loadEvents(dir).events.find(e => e.id === id).abstractSubmission?.deadline || null;
   const run = today => runGeminiMonitor({ root, today, apply: true, offline: true, token: null,
-    verifyUpdates: dir => { const bad = !accept && loadEvents(dir).events.some(e => e.id === 'beta' && e.venue === '新会場'); return { passed: !bad, results: [{ command: 'node suite.js', passed: !bad }] }; },
-    getPage: async page => ({ url: page.url, html: '<html><title>大会</title><p>会場 新会場</p></html>', httpStatus: 200 }),
-    mockAnalyzer: async () => { calls++; return { same_event: true, source_quality: 'official_event_page', confidence: 0.99, mismatches: [], severity: 'medium', recommended_action: 'safe_auto_update', venue: '新会場', reason: 'ok' }; } });
-  const venues = () => loadEvents(root).events.map(e => e.venue);
+    verifyUpdates: dir => { const bad = !accept && Boolean(saved(dir, 'beta')); return { passed: !bad, results: [{ command: 'node suite.js', passed: !bad }] }; },
+    getPage: async page => ({ url: page.url, httpStatus: 200, html: `<html><title>第5回 日本${new URL(page.url).hostname.split('.')[0]}学会総会</title>` +
+      (page.url.endsWith('abstract.html') ? '<p>演題募集期間</p><p>2026年12月1日～2027年1月20日</p>' : '<a href="abstract.html">演題募集</a>') + '</html>' }),
+    mockAnalyzer: async () => { calls++; return { same_event: true, source_quality: 'official_event_page', confidence: 0.99, mismatches: [], severity: 'medium', recommended_action: 'safe_auto_update', abstract_deadline: '2027-01-20', reason: 'ok' }; } });
+  const deadlines = () => ['alpha', 'beta'].map(id => saved(root, id));
   const state = () => JSON.parse(fs.readFileSync(path.join(root, 'reports/gemini-monitor-state.json'), 'utf8')).sources;
 
   const first = await run('2026-12-20');
-  assert.deepEqual(venues(), ['新会場', '国立京都国際会館']);
+  assert.deepEqual(deadlines(), ['2027-01-20', null]);
   assert.equal(first.metrics.autoAppliedCount, 1);
   assert.deepEqual(first.batchApplyResult.heldEvents.map(e => e.eventId), ['beta']);
   assert.ok(first.report.adminVisibleItems.some(i => i.eventId === 'beta' && i.structuredReason.code === 'safety_check_failed'));
@@ -118,7 +120,7 @@ async function testMonitor() {
   calls = 0; accept = true;
   await run('2026-12-21');
   assert.equal(calls, 1, 'Only the held update is evaluated again although no page changed');
-  assert.deepEqual(venues(), ['新会場', '新会場']);
+  assert.deepEqual(deadlines(), ['2027-01-20', '2027-01-20']);
   calls = 0;
   await run('2026-12-22');
   assert.equal(calls, 0, 'Applied updates are not evaluated again');

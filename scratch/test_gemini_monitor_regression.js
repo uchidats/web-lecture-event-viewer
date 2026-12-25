@@ -156,7 +156,8 @@ async function testAll() {
   assert.equal(presbyopiaDecision.action, RECOMMENDED_ACTIONS.NEEDS_REVIEW);
   // Post-fix: the id now holds the 5th congress, so the same official page is no longer a mismatch.
   const presbyopiaDecisionFixed = classifyDecision(presbyopiaEvent, localSemanticAnalyzer(presbyopiaEvent, 'https://www.rousi.jp/jps5-overview', presbyopiaContext5th));
-  assert.notEqual(presbyopiaDecisionFixed.action, RECOMMENDED_ACTIONS.NEEDS_REVIEW);
+  assert.equal(presbyopiaDecisionFixed.structuredReason.code, 'guarded_change');
+  assert.deepEqual(presbyopiaDecisionFixed.fieldChanges.map(c => c.field), ['eventOfficialUrl'], 'Only replacing the stored URL is left to a human');
   console.log('PASS: 3. 日本老視学会 (conf-jp-presbyopia-2027): Edition 4 vs 5 caught as needs_review; post-fix 5th congress verified clean');
 
   // 3.4 日本眼腫瘍学会: conf-jp-oncology-2027 (第44回 2027年 富山国際会議場)
@@ -196,8 +197,9 @@ async function testAll() {
     city: 'Pattaya / Thailand',
     venue: 'Pattaya Exhibition and Convention Hall (PEACH)'
   });
-  // Under Requirement 1 & 2: Shift from Dec to Jun confirmed on official event HP with high confidence is safe_auto_update
-  assert.equal(apacrsPreDecision.action, RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE);
+  // Rewriting registered dates needs a human even when the official event HP confirms them with high confidence
+  assert.equal(apacrsPreDecision.action, RECOMMENDED_ACTIONS.NEEDS_REVIEW);
+  assert.ok(apacrsPreDecision.guardedReviewChanges.some(c => c.field === 'date' && c.after === '2026-06-04'));
 
   // But if from third-party source, must be needs_review
   const apacrsThirdParty = classifyDecision(apacrsEventOld, {

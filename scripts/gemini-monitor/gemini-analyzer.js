@@ -26,8 +26,17 @@ const GEMINI_RESPONSE_SCHEMA = {
     end_date: { type: 'STRING' },
     city: { type: 'STRING' },
     venue: { type: 'STRING' },
+    abstract_start_date: { type: 'STRING' },
     abstract_deadline: { type: 'STRING' },
     registration_deadline: { type: 'STRING' },
+    registration_periods: {
+      type: 'ARRAY',
+      items: {
+        type: 'OBJECT',
+        properties: { label: { type: 'STRING' }, start: { type: 'STRING' }, deadline: { type: 'STRING' } },
+        required: ['label']
+      }
+    },
     official_url: { type: 'STRING' },
     mismatches: {
       type: 'ARRAY',
@@ -76,7 +85,11 @@ RULES:
    - 'safe_auto_update': High-confidence (>=0.95), exact edition and year match from an official page, with verified changes (e.g. dates confirmed, venue confirmed, URL added).
    - 'needs_review': Mismatch in edition/year/city/dates, lower confidence, or evidence requires human review. Multiple auxiliary body years alone do not establish a mismatch.
    - 'insufficient_evidence': The page lacks clear information to confirm or update the conference.
-7. Output strict JSON matching the schema.`;
+7. abstract_start_date, abstract_deadline and registration_periods are your own independent reading of the page. Another reader extracts them separately and the two results are compared, so report them whenever the page states them for the target conference, even when they equal the database values. Use YYYY-MM-DD, or YYYY-MM-DDTHH:MM when a time is stated.
+   - One page can list periods of several societies or meetings. Report only what the page assigns to the target conference. If its submissions are accepted elsewhere until another date, report that date.
+   - A date followed only by "〜" or "～" is a start date, never a deadline. Ignore dates that were struck through or replaced by an extension.
+   - registration_periods lists every participant registration phase of the target conference (e.g. early, regular), not abstract submission.
+8. Output strict JSON matching the schema.`;
 
 /**
  * Build prompt text.

@@ -12,6 +12,7 @@ const { getPendingActionsFromFirestore, saveRemoteState } = require('./firestore
 const { applyBatchUpdates, checkMassChangeSafeguard } = require('./applier');
 const { isolateFailingUpdates } = require('./safety-gate');
 const { splitUnresolved } = require('./change-filter');
+const { planRechecks, mergeRechecks, isRecheckDue, settleRechecks } = require('./recheck');
 const { RECOMMENDED_ACTIONS, THRESHOLDS, IDEMPOTENCY_STATUS, SEVERITY, SOURCE_QUALITY } = require('./constants');
 const { discoverOfficialUrlWithGoogle, getDiscoveryWindowStatus } = require('./google-url-discoverer');
 
@@ -109,6 +110,7 @@ async function runGeminiMonitor(options = {}) {
   const reviewPool = [];
   const autoApplyPool = [];
   const runSnapshots = [];
+  const recheckItems = [];
 
   // 3. Process each selected event
   for (const item of selected) {
@@ -144,6 +146,8 @@ async function runGeminiMonitor(options = {}) {
           metrics.urlDiscovered = (metrics.urlDiscovered || 0) + 1;
           metrics.wouldAutoUpdate++;
           const adoptedItem = {
+            // Discovery already combines the AI verdict with the page checks for name, year, edition and domain.
+            verified: discoveryResult.confidence >= THRESHOLDS.MIN_CONFIDENCE_AUTO_UPDATE,
             eventId: event.id,
             eventName: event.title,
             action: RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE,
@@ -261,7 +265,9 @@ async function runGeminiMonitor(options = {}) {
     const previous = state.sources[event.id];
     const updatePending = isApplyMode && previous.lastGeminiDecision === RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE &&
       previous.lastUpdateOutcome !== 'applied';
-    if (fetchResult.unchanged && item.lastHash && !updatePending) {
+    // Automatically applied values are read again on fixed dates, also when the page did not change.
+    const recheckDue = isApplyMode && isRecheckDue(previous.rechecks, todayStr);
+    if (fetchResult.unchanged && item.lastHash && !updatePending && !recheckDue) {
       metrics.hashUnchangedSkipped++;
       if (!autoApplyPool.some(a => a.eventId === event.id)) {
         metrics.noChange++;
@@ -297,6 +303,7 @@ async function runGeminiMonitor(options = {}) {
       sourceLearningMeta: rollbackHistory.sourceLearningMeta,
       todayStr,
       sourceUrl: targetUrl,
+      recheck: recheckDue,
       officialRegistration:registrationFollowup?.registration?.value,
       registrationIssues:registrationFollowup?.registrationIssues||registrationFollowup?.issues,
       officialAbstract:registrationFollowup?.abstractSubmission?.value,
@@ -317,7 +324,16 @@ async function runGeminiMonitor(options = {}) {
       nextCheckDate: nextCheck
     };
 
+    if (recheckDue) {
+      const readable = Boolean(geminiOutput.abstract_deadline || geminiOutput.registration_periods?.length ||
+        registrationFollowup?.abstractSubmission || registrationFollowup?.registration);
+      const different = classification.action !== RECOMMENDED_ACTIONS.NO_CHANGE;
+      recheckItems.push({ eventId: event.id, eventName: event.title, result: different ? 'different' : readable ? 'same' : 'unreadable' });
+      state.sources[event.id].rechecks = settleRechecks(previous.rechecks, todayStr, readable || different);
+    }
+
     const evaluatedItem = {
+      verified: classification.isAutoApplicable,
       eventId: event.id,
       eventName: event.title,
       action: classification.action,
@@ -381,7 +397,8 @@ async function runGeminiMonitor(options = {}) {
       fieldChanges: item.fieldChanges,
       reason: item.reason,
       source: 'gemini_high_confidence',
-      sourceUrl: item.sourceUrl
+      sourceUrl: item.sourceUrl,
+      verified: item.verified
     })),
     ...acknowledgedToApply.map(item => ({
       eventId: item.eventId,
@@ -399,90 +416,89 @@ async function runGeminiMonitor(options = {}) {
 
   // Mass change safeguard check (Requirement 19)
   const safeguard = checkMassChangeSafeguard(candidateBatchUpdates, THRESHOLDS.MAX_AUTO_APPLY_BATCH);
-  let batchApplyResult = null;
+  // Verified blanks go on; only the updates the limit is meant for are stopped.
+  const updatesToApply = safeguard.allowed ? candidateBatchUpdates : candidateBatchUpdates.filter(item => item.verified);
+  const stoppedByLimit = safeguard.allowed ? [] : autoApplyPool.filter(item => !item.verified);
 
   if (!safeguard.allowed) {
     metrics.massChangeSafeguardTriggered = true;
-    console.warn(`[MassChangeSafeguard] ${safeguard.reason}. Escalating automated batch to human review.`);
-    // Escalate auto-applied items to reviewPool if mass limit exceeded
-    for (const item of autoApplyPool) {
+    console.warn(`[MassChangeSafeguard] ${safeguard.reason}. Escalating the counted updates to human review.`);
+    for (const item of stoppedByLimit) {
       reviewPool.push({
         ...item,
         reason: `[Mass Change Escalated] ${item.reason}`
       });
     }
-    batchApplyResult = {
-      success: false,
-      haltedBySafeguard: true,
-      reason: safeguard.reason,
-      appliedCount: 0,
-      appliedEvents: [],
-      mode: executionMode
-    };
-  } else {
-    // Execute batch apply (dryRun simulation or production apply - Requirements 14, 18, 25)
-    batchApplyResult = applyBatchUpdates(root, candidateBatchUpdates, {
-      dryRun: !isApplyMode
-    });
+  }
 
-    // Run the regression suite here, before counts, Firestore status and history are derived from the result.
-    if (isApplyMode && options.verifyUpdates && batchApplyResult.appliedEvents.length) {
-      const { held } = isolateFailingUpdates(root, dataset.original,
-        typeof options.verifyUpdates === 'function' ? { check: options.verifyUpdates } : {});
-      const failedChecks = new Map(held.map(h => [h.eventId, h.failedCheck]));
-      batchApplyResult.heldEvents = batchApplyResult.appliedEvents.filter(item => failedChecks.has(item.eventId))
-        .map(item => ({ ...item, failedCheck: failedChecks.get(item.eventId) }));
-      batchApplyResult.appliedEvents = batchApplyResult.appliedEvents.filter(item => !failedChecks.has(item.eventId));
-      batchApplyResult.appliedCount = batchApplyResult.appliedEvents.length;
-      for (const item of batchApplyResult.heldEvents) {
-        console.warn(`[SafetyGate] ${item.eventId} was not applied: ${item.failedCheck}`);
-        const origin = autoApplyPool.find(a => a.eventId === item.eventId);
-        reviewPool.push({ eventId: item.eventId, eventName: origin?.eventName || item.eventName, action: RECOMMENDED_ACTIONS.NEEDS_REVIEW,
-          severity: SEVERITY.MEDIUM, confidence: origin?.confidence ?? 1, sourceUrl: origin?.sourceUrl || '', fieldChanges: item.fieldChanges,
-          priorityScore: 350, reason: `回帰テストに合格しないため反映を保留しました（${item.failedCheck}）`,
-          structuredReason: { code: 'safety_check_failed', detail: item.failedCheck }, timestamp: now.toISOString() });
-        metrics.needsReview++;
-      }
+  // Execute batch apply (dryRun simulation or production apply - Requirements 14, 18, 25)
+  const batchApplyResult = applyBatchUpdates(root, updatesToApply, {
+    dryRun: !isApplyMode
+  });
+  if (!safeguard.allowed) Object.assign(batchApplyResult, { haltedBySafeguard: true, reason: safeguard.reason });
+
+  // Run the regression suite here, before counts, Firestore status and history are derived from the result.
+  if (isApplyMode && options.verifyUpdates && batchApplyResult.appliedEvents.length) {
+    const { held } = isolateFailingUpdates(root, dataset.original,
+      typeof options.verifyUpdates === 'function' ? { check: options.verifyUpdates } : {});
+    const failedChecks = new Map(held.map(h => [h.eventId, h.failedCheck]));
+    batchApplyResult.heldEvents = batchApplyResult.appliedEvents.filter(item => failedChecks.has(item.eventId))
+      .map(item => ({ ...item, failedCheck: failedChecks.get(item.eventId) }));
+    batchApplyResult.appliedEvents = batchApplyResult.appliedEvents.filter(item => !failedChecks.has(item.eventId));
+    batchApplyResult.appliedCount = batchApplyResult.appliedEvents.length;
+    for (const item of batchApplyResult.heldEvents) {
+      console.warn(`[SafetyGate] ${item.eventId} was not applied: ${item.failedCheck}`);
+      const origin = autoApplyPool.find(a => a.eventId === item.eventId);
+      reviewPool.push({ eventId: item.eventId, eventName: origin?.eventName || item.eventName, action: RECOMMENDED_ACTIONS.NEEDS_REVIEW,
+        severity: SEVERITY.MEDIUM, confidence: origin?.confidence ?? 1, sourceUrl: origin?.sourceUrl || '', fieldChanges: item.fieldChanges,
+        priorityScore: 350, reason: `回帰テストに合格しないため反映を保留しました（${item.failedCheck}）`,
+        structuredReason: { code: 'safety_check_failed', detail: item.failedCheck }, timestamp: now.toISOString() });
+      metrics.needsReview++;
     }
+  }
 
-    for (const item of batchApplyResult.reviewItems || []) { reviewPool.push(item);metrics.needsReview++; }
+  for (const item of batchApplyResult.reviewItems || []) { reviewPool.push(item);metrics.needsReview++; }
 
-    if (batchApplyResult.success) {
-      if (isApplyMode) {
-        metrics.autoAppliedCount = batchApplyResult.appliedEvents.filter(item=>item.source==='gemini_high_confidence').length;
-        metrics.adminAppliedCount = batchApplyResult.appliedEvents.filter(item=>item.source==='admin_acknowledged').length;
+  if (batchApplyResult.success) {
+    if (isApplyMode) {
+      metrics.autoAppliedCount = batchApplyResult.appliedEvents.filter(item=>item.source==='gemini_high_confidence').length;
+      metrics.adminAppliedCount = batchApplyResult.appliedEvents.filter(item=>item.source==='admin_acknowledged').length;
 
-        // Transition acknowledged items in Firestore to applied
-        if (firestoreSync.remoteState && firestoreSync.token) {
-          for (const ack of acknowledgedToApply) {
-            const fields=ack.fieldChanges || [{field:ack.field,after:ack.afterValue}];
-            const applied=batchApplyResult.appliedEvents.find(item=>item.eventId===ack.eventId&&item.source==='admin_acknowledged');
-            const fullyApplied=applied&&fields.every(change=>applied.fieldChanges.some(c=>c.field===change.field&&JSON.stringify(c.after)===JSON.stringify(change.after)));
-            if (fullyApplied&&firestoreSync.remoteState.items[ack.key]) {
-              firestoreSync.remoteState.items[ack.key].status = IDEMPOTENCY_STATUS.APPLIED;
-              firestoreSync.remoteState.items[ack.key].appliedAt = now.toISOString();
-            }
+      // Transition acknowledged items in Firestore to applied
+      if (firestoreSync.remoteState && firestoreSync.token) {
+        for (const ack of acknowledgedToApply) {
+          const fields=ack.fieldChanges || [{field:ack.field,after:ack.afterValue}];
+          const applied=batchApplyResult.appliedEvents.find(item=>item.eventId===ack.eventId&&item.source==='admin_acknowledged');
+          const fullyApplied=applied&&fields.every(change=>applied.fieldChanges.some(c=>c.field===change.field&&JSON.stringify(c.after)===JSON.stringify(change.after)));
+          if (fullyApplied&&firestoreSync.remoteState.items[ack.key]) {
+            firestoreSync.remoteState.items[ack.key].status = IDEMPOTENCY_STATUS.APPLIED;
+            firestoreSync.remoteState.items[ack.key].appliedAt = now.toISOString();
           }
-          await saveRemoteState(firestoreSync.token, firestoreSync.remoteState);
         }
-      } else {
-        metrics.autoAppliedCount = 0; // Shadow simulation
+        await saveRemoteState(firestoreSync.token, firestoreSync.remoteState);
       }
+    } else {
+      metrics.autoAppliedCount = 0; // Shadow simulation
     }
   }
 
   // Record what really happened to each verified update, for the next run and for the rollback history.
   if (isApplyMode) {
     const applied = new Set(batchApplyResult.appliedEvents.map(item => item.eventId));
-    const stopped = new Set(batchApplyResult.success ? (batchApplyResult.heldEvents || []).map(item => item.eventId) : autoApplyPool.map(item => item.eventId));
+    const stopped = new Set([...(batchApplyResult.heldEvents || []), ...stoppedByLimit].map(item => item.eventId));
     for (const { eventId } of autoApplyPool) if (state.sources[eventId]) state.sources[eventId].lastUpdateOutcome = stopped.has(eventId) ? 'held' : 'applied';
     for (const snapshot of runSnapshots) if (!applied.has(snapshot.eventId)) snapshot.status = IDEMPOTENCY_STATUS.DETECTED;
+    for (const item of batchApplyResult.appliedEvents) {
+      const source = state.sources[item.eventId];
+      if (source && item.source === 'gemini_high_confidence') source.rechecks = mergeRechecks(source.rechecks, planRechecks(item.fieldChanges, todayStr));
+    }
   }
 
   // 11. Format daily report
   // Findings without a proposed value stay in the report but are not presented as a decision to make.
   const { actionable, unresolved: unresolvedItems } = splitUnresolved(reviewPool);
   metrics.unresolvedCount = unresolvedItems.length;
+  metrics.recheckedCount = recheckItems.length;
   const {visible:adminVisibleItems,deferred:deferredReviewItems}=prioritizeAdminReviewItems(actionable,THRESHOLDS.MAX_ADMIN_REVIEW_ITEMS);
   metrics.adminVisibleCount=adminVisibleItems.length;
   const dailyReport = {
@@ -501,6 +517,7 @@ async function runGeminiMonitor(options = {}) {
     deferredReviewCount: deferredReviewItems.length,
     deferredReviewItems,
     unresolvedItems,
+    recheckItems,
     wouldAutoUpdateCount: autoApplyPool.length,
     wouldAutoUpdateSummary: autoApplyPool.map(item => ({
       eventId: item.eventId,
