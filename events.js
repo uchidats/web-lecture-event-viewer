@@ -2613,10 +2613,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
     "note": "2027 Congress of the International Ocular Inflammation Society (IOIS) 併催",
     "abstractSubmission": {
-      "status": "unknown",
+      "status": "open",
       "startDate": null,
-      "deadline": null,
-      "url": null
+      "deadline": "2027-01-15",
+      "url": "https://www.iois.info/page.php?edi_id=1724",
+      "timeZone": "Asia/Tokyo"
     },
     "calendarStatus": {
       "google": {
