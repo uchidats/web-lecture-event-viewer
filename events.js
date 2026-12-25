@@ -2455,10 +2455,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
     "note": "",
     "abstractSubmission": {
-      "status": "unknown",
-      "startDate": null,
-      "deadline": null,
-      "url": null
+      "status": "open",
+      "startDate": "2026-12-04",
+      "deadline": "2027-02-05",
+      "url": "https://www.kwcs.jp/42jscrs/abstract.html",
+      "timeZone": "Asia/Tokyo"
     },
     "calendarStatus": {
       "google": {
