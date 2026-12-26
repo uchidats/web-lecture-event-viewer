@@ -54,7 +54,7 @@ function score(expected, reading, sameDate) {
 async function main() {
   const arg = name => { const i = process.argv.indexOf(name); return i < 0 ? null : process.argv[i + 1]; };
   const code = path.resolve(arg('--code') || path.join(__dirname, '..'));
-  const label = arg('--label') || path.basename(code);
+  const label = arg('--label') || '読み取りの正答率';
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) { console.log('GEMINI_API_KEY is not available: evaluation skipped.'); return; }
   const extractor = require(path.join(code, 'scripts/gemini-monitor/extractor'));
@@ -66,10 +66,11 @@ async function main() {
     for (let fixture = queue.shift(); fixture; fixture = queue.shift()) {
       let reading = null, error = null;
       for (let attempt = 0; attempt < 3 && !reading; attempt++) {
-        if (attempt) await new Promise(resolve => setTimeout(resolve, 4000 * attempt));
+        if (attempt) await new Promise(resolve => setTimeout(resolve, Math.min(error?.retrySeconds ? error.retrySeconds + 1 : 4 * attempt, 65) * 1000));
         try { reading = await analyzeEventWithGemini(fixture.event, fixture.url, contextFor(extractor, fixture), { apiKey }); error = null; } catch (e) { error = e; }
+        if (/PerDay/i.test(error?.quota || '')) break; // waiting does not help
       }
-      results.push({ id: fixture.event.id, error: error?.message || null, reason: reading?.reason || '', items: reading ? score(fixture.expected, reading, sameDate) : [] });
+      results.push({ id: fixture.event.id, error: error ? `${error.quota ? `${error.quota} ` : ''}${error.message}` : null, reason: reading?.reason || '', items: reading ? score(fixture.expected, reading, sameDate) : [] });
     }
   };
   await Promise.all(Array.from({ length: CONCURRENCY }, worker));
@@ -78,7 +79,7 @@ async function main() {
   const lines = [`## ${label}`, '', `正しい ${count('correct')} / ${all.length}（読み落とし ${count('missed')}、誤り ${count('wrong')}、応答なし ${results.filter(r => r.error).length}学会）`, '',
     '| 学会 | 項目 | 結果 | 正解 | AIの読み取り |', '|---|---|---|---|---|'];
   for (const r of results.sort((a, b) => a.id.localeCompare(b.id))) {
-    if (r.error) lines.push(`| ${r.id} | - | 応答なし | - | ${r.error.slice(0, 120)} |`);
+    if (r.error) lines.push(`| ${r.id} | - | 応答なし | - | ${r.error.replace(/\s+/g, ' ').slice(0, 300)} |`);
     for (const i of r.items) if (i.result !== 'correct') lines.push(`| ${r.id} | ${i.item} | ${i.result === 'missed' ? '読み落とし' : '誤り'} | ${[].concat(i.expected).map(x => x ?? 'なし').join(' または ')} | ${i.read || 'なし'} |`);
   }
   const text = lines.join('\n') + '\n';

@@ -29,16 +29,8 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Check out the version before this change
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ github.event.pull_request.base.sha }}
-          path: before
+      # One AI call for each page. The API quota is shared with the daily monitor.
       - name: Read the saved pages
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ -d before ]; then node scripts/evaluate-monitor-reading.js --code before --label "変更前" & fi
-          node scripts/evaluate-monitor-reading.js --label "この版"
-          wait
+        run: node scripts/evaluate-monitor-reading.js

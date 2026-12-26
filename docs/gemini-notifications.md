@@ -71,8 +71,12 @@ The report keeps both readings of every analysed page in `aiReadings`. Look ther
 
 `scripts/evaluate-monitor-reading.js` lets the AI read 18 saved official pages (`scratch/fixtures/monitor-reading`, December 2026)
 and compares the result with the known dates. The workflow "Monitor reading evaluation" runs it on pull requests that change the
-reader, before and after the change, and can be started by hand. It makes one AI call per page and version, changes nothing and
-sends no email. The regression suite covers the same pages without calling the AI.
+reader and can be started by hand. It makes one AI call per page (the quota is shared with the daily monitor), changes nothing and
+sends no email. `--code <checkout>` measures another version. The regression suite covers the same pages without calling the AI.
+
+On 2026-12-26 the version until then read 12 and 14 of 58 items correctly in two runs. The date fields of the answer were optional,
+so the AI left them out although the dates were in the text. They are required now, and `date_quotes` makes the AI copy the lines
+with dates before it answers.
 
 Updates that meet these conditions do not count towards `MAX_AUTO_APPLY_BATCH`. Discovered official URLs are exempt at 95% or more.
 

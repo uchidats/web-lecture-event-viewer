@@ -220,7 +220,12 @@ async function callGeminiApi(prompt, apiKey) {
     const errorText = await response.text();
     // NEVER leak API key in error message
     const sanitizedError = errorText.replace(/key=[^&"\s]+/gi, 'key=REDACTED');
-    throw new Error(`Gemini API HTTP ${response.status}: ${sanitizedError.slice(0, 300)}`);
+    const error = new Error(`Gemini API HTTP ${response.status}: ${sanitizedError.slice(0, 300)}`);
+    // A usage limit names the quota (per minute or per day) and how long to wait.
+    error.status = response.status;
+    error.quota = [...new Set([...sanitizedError.matchAll(/"quotaId":\s*"([^"]+)"(?:[\s\S]{0,400}?"quotaValue":\s*"(\d+)")?/g)].map(m => m[2] ? `${m[1]}=${m[2]}` : m[1]))].join(', ');
+    error.retrySeconds = Number(/"retryDelay":\s*"(\d+)/.exec(sanitizedError)?.[1]) || null;
+    throw error;
   }
 
   const data = await response.json();
