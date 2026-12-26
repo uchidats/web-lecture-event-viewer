@@ -28,7 +28,6 @@ dual-siteの両方へ同じローカルassetを配置し、実行時に対象URL
 | filter_open | なし | モバイルのフィルター展開／PCのフィルター操作開始 |
 | filter_apply | なし | checkbox、適用・リセット・条件解除、確定した検索変更 |
 | official_link_click | なし | 公式ページ・学会タイトル・履歴の公式リンク |
-| pdf_click | なし | PDFプレビューまたはダウンロード操作 |
 | calendar_add_click | なし | カードのカレンダー追加操作。完了や成功とは区別 |
 | attendance_status_change | record_type=plan/history、status | 参加予定・参加実績の選択／解除 |
 

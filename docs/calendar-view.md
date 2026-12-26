@@ -33,7 +33,7 @@ swipes move one month on release (left: next, right: previous). A 60px minimum,
 mouse gestures do not navigate. Month changes use the same URL synchronization.
 
 Selecting an event opens the existing card renderer in a dialog, with the same
-attendance, PDF and calendar-add handlers. Filter/attendance changes refresh both
+attendance and calendar-add handlers. Filter/attendance changes refresh both
 views and the open detail card, or close it if the event becomes hidden.
 
 `japan-holidays.js` contains the Cabinet Office CSV's published 2025–2027 holidays

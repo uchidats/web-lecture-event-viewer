@@ -88,12 +88,6 @@ const elements = {
   historyFyTabs: document.getElementById("history-fy-tabs"),
   conferenceHistoryContent: document.getElementById("conference-history-content"),
   // ダイアログ & トースト
-  pdfModal: document.getElementById("pdf-modal"),
-  closePdfModal: document.getElementById("close-pdf-modal"),
-  dismissPdfModal: document.getElementById("dismiss-pdf-modal"),
-  pdfModalTitle: document.getElementById("pdf-modal-title"),
-  pdfModalBody: document.getElementById("pdf-modal-body"),
-  downloadMockPdf: document.getElementById("download-mock-pdf"),
   toast: document.getElementById("toast-notification")
 };
 
@@ -1606,14 +1600,6 @@ function setupEventListeners() {
   elements.filterBackdrop.addEventListener("click", () => toggleSidebar(false));
   elements.applyMobileFilter.addEventListener("click", () => toggleSidebar(false));
 
-  // モーダルダイアログ (案内PDF)
-  elements.closePdfModal.addEventListener("click", () => elements.pdfModal.close());
-  elements.dismissPdfModal.addEventListener("click", () => elements.pdfModal.close());
-  elements.downloadMockPdf.addEventListener("click", () => {
-    showToast("📄 案内状PDFのダウンロードを開始しました");
-    elements.pdfModal.close();
-  });
-
   // モーダルダイアログ (カレンダー連携設定)
   if (elements.calendarSettingsBtn) {
     elements.calendarSettingsBtn.addEventListener("click", openCalendarSettingsModal);
@@ -2582,7 +2568,7 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
         ${event.tags.map(t => `<span class="tag-item">#${escapeHtml(t)}</span>`).join("")}
       </div>` : ''}
 
-      <!-- 下段: 3つの操作ボタン (カレンダーに追加 / 案内PDF / 公式申込ページ) -->
+      <!-- 下段: 操作ボタン (カレンダーに追加 / 近くのホテル / 公式申込ページ) -->
       <div class="card-actions-row">
         <span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText)}</span>
         <!-- 1. カレンダーに追加 -->
@@ -2607,18 +2593,7 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
         </button>` : ''}
 
         ${hasConferenceTitleLink ? '' : `
-        <!-- 2. 案内PDF -->
-        <button class="btn btn-outline" data-action="view-pdf" title="案内チラシ・抄録PDFを表示">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
-          </svg>
-          <span class="card-action-full">案内PDF</span><span class="card-action-mobile">PDF</span>
-        </button>
-
-        <!-- 3. 公式申込ページ (別タブで開く) -->
+        <!-- 2. 公式申込ページ (別タブで開く) -->
         <a href="${escapeHtml(event.officialUrl || '#')}" target="_blank" rel="noopener noreferrer" class="btn btn-official" title="公式サイト・事前参加登録ページへ">
           ${renderExternalLinkIconHtml()}
           <span class="card-action-full">公式申込ページ</span><span class="card-action-mobile">申込</span>
@@ -2644,12 +2619,6 @@ function attachCardActionListeners(container = elements.eventList) {
     const eventId = card.getAttribute("data-id");
     const event = state.events.find(e => e.id === eventId);
     if (!event) return;
-
-    // 案内PDFプレビュー
-    const pdfBtn = card.querySelector('[data-action="view-pdf"]');
-    if (pdfBtn) {
-      pdfBtn.addEventListener("click", () => showPdfModal(event));
-    }
 
     // カレンダー追加
     const calBtn = card.querySelector('[data-action="add-calendar"]');
@@ -2731,44 +2700,6 @@ function attachCardActionListeners(container = elements.eventList) {
 function updateRegisteredBadge() {
   const registeredCount = state.events.filter(e => computeEffectiveScheduleStatus(e).isRegistered).length;
   elements.registeredBadgeCount.textContent = registeredCount;
-}
-
-/**
- * 案内状PDFモーダルの表示（将来的な実PDF保存構造を想定）
- */
-function showPdfModal(event) {
-  elements.pdfModalTitle.textContent = `眼科プログラム案内状 - ${event.title}`;
-  elements.pdfModalBody.innerHTML = `
-    <div class="pdf-paper">
-      <div class="pdf-paper-header">
-        <span class="pdf-stamp">OPHTHALMOLOGY PROGRAM GUIDE</span>
-        <h2 class="pdf-main-title">${escapeHtml(event.title)}</h2>
-        <p style="font-size:0.9rem; color:#475569; margin-top:4px;">${escapeHtml(event.subtitle)}</p>
-      </div>
-
-      <div class="pdf-paper-meta">
-        <div><strong>【日時 / 会期】</strong> ${escapeHtml(event.period || `${event.date} ${event.time}`)}</div>
-        ${getEventJapanTimes(event).length ? `<div><strong>【開催時刻】</strong> ${renderEventTimeHtml(event)}</div>` : ""}
-        <div><strong>【開催形式】</strong> ${escapeHtml(event.format)} (${escapeHtml(event.region)})</div>
-        <div><strong>【会場】</strong> ${renderVenueHtml(event)}</div>
-        <div><strong>【主催】</strong> ${escapeHtml(event.sponsor)}</div>
-        <div><strong>【眼科単位】</strong> <span style="color:#0284c7; font-weight:600;">${escapeHtml(event.credits)}</span></div>
-        ${event.abstractDeadline ? `<div><strong>【演題締切】</strong> ${escapeHtml(event.abstractDeadline)}</div>` : ""}
-      </div>
-
-      <div style="font-size: 0.85rem; line-height: 1.6; color: #334155;">
-        <h4 style="font-size: 0.9rem; margin-bottom: 6px; color: #0f172a; border-left: 3px solid #0284c7; padding-left: 8px;">抄録・講演概要</h4>
-        <p>${escapeHtml(event.description)}</p>
-      </div>
-
-      <div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 6px; font-size: 0.8rem; color: #166534;">
-        💡 <strong>保存ファイル名:</strong> <code>assets/${escapeHtml(event.pdfUrl)}</code><br>
-        ※ 将来的にはアップロード保存されたPDFの実ファイルが直接プレビュー・ダウンロードされます。
-      </div>
-    </div>
-  `;
-
-  elements.pdfModal.showModal();
 }
 
 /**

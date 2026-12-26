@@ -35,7 +35,7 @@ function run(url = 'https://medconf.jp/ophthalconf/', saved = null, blocked = fa
 test('Explicit consent only; one script/page_view; canonical metadata and closed event schema', () => {
   const r = run('https://medconf.jp/ophthalconf/?email=private@example.invalid#private-login');
   assert.equal(r.scripts.length, 0); assert.equal(r.root.dataLayer, undefined);
-  r.root.OphthalAnalytics.track('pdf_click'); assert.equal(r.scripts.length, 0);
+  r.root.OphthalAnalytics.track('calendar_add_click'); assert.equal(r.scripts.length, 0);
   r.nodes['analytics-accept'].click(); r.nodes['analytics-accept'].click(); r.again();
   assert.equal(r.scripts.length, 1);
   assert.equal(r.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-JXE3ZH9PVS');
@@ -44,9 +44,9 @@ test('Explicit consent only; one script/page_view; canonical metadata and closed
   assert.equal(config.send_page_view, false); assert.equal(config.allow_google_signals, false);
   assert.equal(config.allow_ad_personalization_signals, false); assert.equal(config.cookie_path, '/ophthalconf/');
   assert.equal(r.events().length, 0);
-  r.root.OphthalAnalytics.track('pdf_click', { user_id: 'private-login', email: 'private@example.invalid' });
+  r.root.OphthalAnalytics.track('calendar_add_click', { user_id: 'private-login', email: 'private@example.invalid' });
   r.scripts[0].onload(); r.scripts[0].onload(); r.nodes['analytics-accept'].click();
-  assert.deepEqual(r.events().map(row => row[1]), ['page_view', 'pdf_click']);
+  assert.deepEqual(r.events().map(row => row[1]), ['page_view', 'calendar_add_click']);
   for (const mode of ['list', 'calendar', 'compact']) r.root.OphthalAnalytics.track('view_mode_change', { view_mode: mode, keyword: 'private-login' });
   for (const name of ['filter_open', 'filter_apply', 'official_link_click', 'calendar_add_click']) r.root.OphthalAnalytics.track(name, { event_id: 'private-login' });
   r.root.OphthalAnalytics.track('attendance_status_change', { status: 'planned', record_type: 'plan', email: 'private@example.invalid' });
@@ -80,7 +80,7 @@ test('Denial, invalid/expired consent, blocked storage, stored grant and tag fai
 test('Withdrawal during load and across tabs prevents events and preserves login data', () => {
   const r = run(); r.nodes['analytics-decline'].click(); assert.equal(r.scripts.length, 0);
   r.nodes['analytics-settings'].click(); assert.equal(r.nodes['analytics-notice'].hidden, false);
-  r.nodes['analytics-accept'].click(); r.root.OphthalAnalytics.track('pdf_click');
+  r.nodes['analytics-accept'].click(); r.root.OphthalAnalytics.track('calendar_add_click');
   r.nodes['analytics-decline'].click(); r.scripts[0].onload();
   assert.equal(r.events().length, 0); assert.equal(r.root['ga-disable-G-JXE3ZH9PVS'], true);
   assert.equal(r.root.location.reloads, 1); assert.equal(r.root.document.cookie, 'login_cookie=keep');
