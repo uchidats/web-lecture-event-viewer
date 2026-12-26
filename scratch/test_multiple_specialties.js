@@ -4,7 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const { validateEvents } = require('../scripts/auto-updater/storage');
 const root = path.resolve(__dirname, '..');
-const context = vm.createContext({ assert, console,
+const context = vm.createContext({ assert, console, URL,
   document: { getElementById: () => null, addEventListener: () => {} } });
 for (const file of ['venues.js', 'companies.js', 'events.js', 'script.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context);
@@ -80,7 +80,7 @@ vm.runInContext(`
     const html = createEventCardHtml(event);
     const linkedConference = !!(event.isConference && event.eventOfficialUrl);
     assert.ok(!html.includes('PDF'), event.id + ' has no placeholder PDF button');
-    assert.equal(html.includes('class="btn btn-official"'), !linkedConference, event.id + ' application visibility');
+    assert.equal(html.includes('class="btn btn-official"'), !linkedConference && !!event.officialUrl, event.id + ' application visibility');
     assert.equal(html.includes('class="conference-title-link"'), linkedConference);
     assert.ok(html.includes('data-action="add-calendar"'));
     assert.ok(html.includes('class="schedule-badge '));

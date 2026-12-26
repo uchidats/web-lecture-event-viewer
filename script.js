@@ -2602,9 +2602,9 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
           <span class="card-action-full">近くのホテル</span><span class="card-action-mobile">ホテル</span>
         </button>` : ''}
 
-        ${hasConferenceTitleLink ? '' : `
-        <!-- 2. 公式申込ページ (別タブで開く) -->
-        <a href="${escapeHtml(event.officialUrl || '#')}" target="_blank" rel="noopener noreferrer" class="btn btn-official" title="公式サイト・事前参加登録ページへ">
+        ${hasConferenceTitleLink || !safeAbstractUrl(event.officialUrl) ? '' : `
+        <!-- 2. 公式申込ページ (別タブで開く)。URLが分からないときは出さない -->
+        <a href="${escapeHtml(event.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-official" title="公式サイト・事前参加登録ページへ">
           ${renderExternalLinkIconHtml()}
           <span class="card-action-full">公式申込ページ</span><span class="card-action-mobile">申込</span>
         </a>
