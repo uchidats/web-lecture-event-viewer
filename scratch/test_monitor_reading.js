@@ -5,7 +5,7 @@ const extractor = require('../scripts/gemini-monitor/extractor');
 const { dates, extractAbstract, extractRegistration } = require('../scripts/auto-updater/deadline-evidence');
 const { sameDate, extensionReadByAi } = require('../scripts/gemini-monitor/auto-apply-policy');
 const { classifyDecision } = require('../scripts/gemini-monitor/classifier');
-const { analyzeEventWithGemini } = require('../scripts/gemini-monitor/gemini-analyzer');
+const { analyzeEventWithGemini, cleanReading, GEMINI_RESPONSE_SCHEMA } = require('../scripts/gemini-monitor/gemini-analyzer');
 
 const fixtures = loadFixtures();
 assert.ok(fixtures.length >= 18);
@@ -67,6 +67,16 @@ assert.equal(decision.isAutoApplicable, false);
 assert.match(decision.reason, /締切延長の可能性/);
 assert.equal(classifyDecision(stored, { ...answer, abstract_deadline: '2026-12-15' },
   { todayStr: '2026-12-10', sourceUrl: event.eventOfficialUrl, officialAbstract: { startDate: '2026-09-09', deadline: '2026-12-15', url: stored.abstractSubmission.url } }).action, 'no_change');
+
+// The answer format: dates cannot be left out, and stray text never becomes a date.
+for (const key of ['date_quotes', 'abstract_start_date', 'abstract_deadline', 'registration_periods']) assert.ok(GEMINI_RESPONSE_SCHEMA.required.includes(key), key);
+assert.deepEqual(GEMINI_RESPONSE_SCHEMA.properties.registration_periods.items.required, ['label', 'start', 'deadline']);
+assert.deepEqual([...GEMINI_RESPONSE_SCHEMA.propertyOrdering].sort(), Object.keys(GEMINI_RESPONSE_SCHEMA.properties).sort());
+assert.deepEqual(cleanReading({ abstract_deadline: '2026-11-25T12:00:00+09:00', abstract_start_date: 'null', reason: 'r', registration_periods: [
+  { label: '早期', start: '2026-10-19T12:00 placeholder? no', deadline: null }, { label: '通常', start: null, deadline: 'unknown' }] }),
+{ abstract_deadline: '2026-11-25T12:00', abstract_start_date: null, reason: 'r', registration_periods: [{ label: '早期', start: '2026-10-19T12:00', deadline: null }] });
+assert.equal(cleanReading({ abstract_deadline: '2026-13-01' }).abstract_deadline, null);
+assert.deepEqual(cleanReading({ reason: 'r' }), { reason: 'r' });
 
 // Scoring used by scripts/evaluate-monitor-reading.js.
 const key = { abstractStart: '2026-12-01', abstractDeadline: '2027-02-01T12:00', periods: [{ label: '早期登録', start: '2026-12-01', deadline: '2027-01-04' }] };
