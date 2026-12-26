@@ -2533,6 +2533,9 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
         ${parentConferenceBadgeHtml}
         <div class="card-title-row">
           <h3 class="card-title">${hasConferenceTitleLink ? `<a class="conference-title-link" href="${escapeHtml(event.eventOfficialUrl)}" target="_blank" rel="noopener noreferrer">${renderConferenceTitleHtml(event)}</a>` : renderConferenceTitleHtml(event)}</h3>
+          ${event.isConference ? `<a class="card-share" href="conferences/${escapeHtml(event.id)}/" data-action="share-conference" title="この学会のページのリンクを共有" aria-label="この学会のページのリンクを共有">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path><path d="m16 6-4-4-4 4"></path><path d="M12 2v13"></path></svg>
+          </a>` : ''}
         </div>
         <p class="card-subtitle">${escapeHtml(event.subtitle)}</p>
         ${event.isConference && event.conferenceRegion !== 'international' && event.eventType !== '海外学会' ? '' : `<p class="card-desc">${escapeHtml(getEventDescriptionDisplayText(event))}</p>`}
@@ -2671,6 +2674,15 @@ function attachCardActionListeners(container = elements.eventList) {
     if (calBtn) {
       calBtn.addEventListener("click", () => addToCalendar(event));
     }
+
+    // リンクを共有。新しいタブで開く操作や、共有もコピーもできないブラウザーでは、学会ごとのページを開く
+    card.querySelector('[data-action="share-conference"]')?.addEventListener("click", async click => {
+      if (click.ctrlKey || click.metaKey || click.shiftKey || typeof ConferencePage === "undefined") return;
+      click.preventDefault();
+      const pageHref = click.currentTarget.href, result = await ConferencePage.share(event);
+      if (result === "copied") showToast("リンクをコピーしました。メールやLINEに貼り付けて送れます。");
+      else if (result === "failed") location.href = pageHref;
+    });
 
     // 締切を追加
     card.querySelector('[data-action="add-deadline"]')?.addEventListener("click", () => DeadlineCalendar.open(event));

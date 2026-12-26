@@ -37,10 +37,23 @@
   const validZone = zone => { try { new Intl.DateTimeFormat('en', { timeZone: zone }); return typeof zone === 'string'; } catch { return false; } };
   const zoneName = zone => new Intl.DateTimeFormat('ja-JP', { timeZone: zone, timeZoneName: 'long' }).formatToParts(new Date(0)).find(p => p.type === 'timeZoneName').value;
 
+  const eventZone = (event, timeZone) => [timeZone, event.timeZone, event.region === '海外' ? null : JAPAN].find(validZone) || null;
+  /** 学会ごとのページに書く日時と、その時刻。海外の時刻には日本時間を添える。時刻がなければ、開始は0時、締切は23:59とみなす。 */
+  function describeTime(event, value, timeZone, { end = true } = {}) {
+    const local = parseLocal(value);
+    if (!local) return null;
+    const zone = eventZone(event, timeZone), instant = toInstant(local.date, local.time || (end ? '23:59' : '00:00'), zone || LAST_ZONE) + (end ? 59999 : 0);
+    const text = `${jpDate(local.date)}${local.time ? ` ${local.time}` : ''}`;
+    if (zone === JAPAN) return { instant, text };
+    if (!zone || !local.time) return { instant, text: `${text}（現地${local.time ? '時間' : 'の日付'}）` };
+    const japan = inZone(instant, JAPAN);
+    return { instant, text: `日本時間 ${jpDate(japan.date)} ${japan.time}（現地 ${text}）` };
+  }
+
   function createEntry(event, { id, kind, detail, value, timeZone, url }) {
     const local = parseLocal(value);
     if (!local || local.date > event.date) return null; // 会期後の締切は、誤りか、当日参加の受付期間
-    const zone = [timeZone, event.timeZone, event.region === '海外' ? null : JAPAN].find(validZone) || null;
+    const zone = eventZone(event, timeZone);
     const foreign = zone !== JAPAN;
     const instant = toInstant(local.date, local.time || '23:59', zone || LAST_ZONE);
     const japan = zone && local.time ? inZone(instant, JAPAN) : null;
@@ -172,7 +185,7 @@
     dialog.querySelector('.dialog-body').scrollTop = 0;
   }
 
-  const api = { FEEDS, listDeadlines, upcomingDeadlines, buildIcs, buildFeeds, googleTemplateUrl, subscriptionLinks, open };
+  const api = { FEEDS, listDeadlines, upcomingDeadlines, describeTime, buildIcs, buildFeeds, googleTemplateUrl, subscriptionLinks, open };
   root.DeadlineCalendar = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

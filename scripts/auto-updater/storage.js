@@ -98,7 +98,7 @@ const checks = [
   ['scratch/test_multiple_specialties.js'],
   ['scratch/test_pediatric_2026_identity.js'], ['scratch/test_ringan_titles.js'], ['scratch/test_international_venue_display.js'], ['scratch/test_registration_display.js'],
   ['scratch/test_attendance_registration.js'], ['scratch/test_conference_region_labels.js'], ['scratch/test_conference_card_tags.js'], ['scratch/test_card_deadline_labels.js'], ['scratch/test_monitor_zero_update_delivery.js'],
-  ['scratch/test_gemini_notification_policy.js'], ['scratch/test_monitor_mail_reduction.js'], ['scratch/test_verified_auto_apply.js'], ['scratch/test_analytics.js'], ['scratch/test_calendar_export.js'], ['scratch/test_hotel_search.js'], ['scratch/test_flight_search.js'], ['scratch/test_transport_search.js'], ['scratch/test_deadline_calendar.js']
+  ['scratch/test_gemini_notification_policy.js'], ['scratch/test_monitor_mail_reduction.js'], ['scratch/test_verified_auto_apply.js'], ['scratch/test_analytics.js'], ['scratch/test_calendar_export.js'], ['scratch/test_hotel_search.js'], ['scratch/test_flight_search.js'], ['scratch/test_transport_search.js'], ['scratch/test_conference_pages.js'], ['scratch/test_deadline_calendar.js']
 ];
 function runChecks(root) {
   const results = [];

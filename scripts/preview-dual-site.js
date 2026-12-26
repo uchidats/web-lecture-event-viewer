@@ -15,7 +15,7 @@ function createPreviewServer(output) {
       file = path.join(file, 'index.html');
     }
     if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404).end(); return; }
-    const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.ics': 'text/calendar' };
+    const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.ics': 'text/calendar', '.xml': 'application/xml', '.txt': 'text/plain', '.png': 'image/png' };
     res.setHeader('Content-Type', (types[path.extname(file)] || 'application/octet-stream') + '; charset=utf-8');
     res.setHeader('Cache-Control', 'no-store'); fs.createReadStream(file).pipe(res);
   });
