@@ -2610,7 +2610,28 @@ const sampleEvents = [
       "日本開催"
     ],
     "description": "ぶどう膜炎・眼免疫疾患の世界的研究者が日本に集う国際コングレス。",
-    "isConference": true
+    "isConference": true,
+    "registration": {
+      "version": 2,
+      "type": "international",
+      "timeZone": "Asia/Tokyo",
+      "periods": [
+        {
+          "label": "Before March 31",
+          "deadline": "2027-03-31",
+          "category": "early",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.iois.info/page.php?edi_id=1699"
+        },
+        {
+          "label": "After March 31",
+          "start": "2027-04-01",
+          "category": "regular",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.iois.info/page.php?edi_id=1699"
+        }
+      ]
+    }
   },
   {
     "id": "conf-jp-inflammation-2027",
