@@ -140,8 +140,11 @@ async function main() {
     } : record.id === 'conf-jp-lowvision-2027' ? { eventOfficialUrl: 'https://www.ganki.jp/lowvision2027/information.html' } : record.id === 'oph-001' ? {title:'第80回 日本臨床眼科学会'} : record.id === 'conf-int-ascrs-2027' ? {eventOfficialUrl:'https://annualmeeting.ascrs.org/'} : {};
     // Presbyopia ids follow their own year: 2027 = 第5回 (jps5), 2028 = schedule-only placeholder without an official page.
     const presbyopia = { 'conf-jp-presbyopia-2027': { title: '第5回 日本老視学会学術総会', date: '2027-01-16', endDate: '2027-01-17', venue: '御茶ノ水ソラシティ カンファレンスセンター', eventOfficialUrl: 'https://www.rousi.jp/jps5' },
-      'conf-jp-presbyopia-2028': { title: '日本老視学会 学術総会 2028', date: '2028-01-15', endDate: '2028-01-16', venue: '京都テルサ（京都府民総合交流プラザ）', eventOfficialUrl: undefined } };
-    const manual = { ...manualBase, ...(presbyopia[record.id] || {}) };
+      'conf-jp-presbyopia-2028': { title: '日本老視学会 学術総会 2028', date: '2028-01-15', endDate: '2028-01-16', venue: '京都府立医科大学図書館ホール', eventOfficialUrl: undefined } };
+    // Corrected against the Japanese Ophthalmological Society schedule on 2026-12-26 (docs/event-data-audit-2026-12-26.md).
+    const schedule = { 'conf-jp-oncology-2028': { title: '第45回 日本眼腫瘍学会', date: '2028-08-26', endDate: '2028-08-27', venue: '京都府立医科大学附属図書館ホール' },
+      'conf-jp-surgery-2028': { venue: '名古屋国際会議場' }, 'conf-int-fujiretina-2028': { venue: '虎ノ門ヒルズフォーラム' }, 'conf-jp-neuro-2028': { venue: '大田区産業プラザPiO' } };
+    const manual = { ...manualBase, ...(presbyopia[record.id] || {}), ...(schedule[record.id] || {}) };
     for (const field of ['title', 'date', 'endDate', 'venue']) {
       const expected=manual[field]??changes.find(c=>c.field===field)?.after??record[field];
       assert.equal(current[field],field==='title'?require('../scripts/auto-updater/titles').normalizeConferenceTitle(expected):expected,`${record.id}: audited ${field}`);
