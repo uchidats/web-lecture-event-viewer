@@ -1238,11 +1238,12 @@ function renderRegistrationHtml(event, today = new Date()) {
   const legacy = event.earlyRegistrationDeadline || event.earlyBirdDeadline;
   const registrationState = getRegistrationState(event, today);
   const { display, expired, now } = registrationState;
-  // 当日登録・後期登録などの短い受付期間を「事前参加登録」と書くと、事前登録の期間に見える。
-  // 事前登録が終わった後は、その締切と、後に続く受付を公式の名称で分けて表示する。
+  // 後に続く受付の期間を「事前参加登録」と書くと、事前登録の期間に見える。
+  // 事前登録が終わった後は、その締切と、後期登録などの受付を公式の名称で分けて表示する。
+  // 当日登録はどの学会にもあるのでカードでは省く(学会ごとのページには載せる)。
   const ownLabel = !!display && display.advanceEligible !== true && !!(expired || display.category === 'onsite');
-  const over = ownLabel && display.deadlineTimestamp !== null && display.deadlineTimestamp < now;
-  const periods = !display ? null : ownLabel && expired ? over ? [expired] : [expired, display] : [display];
+  const omit = ownLabel && (display.category === 'onsite' || display.deadlineTimestamp !== null && display.deadlineTimestamp < now);
+  const periods = !display ? null : ownLabel && expired ? omit ? [expired] : [expired, display] : [display];
   const rows = periods ? periods.map(period => {
     const formatDeadline = (value, options = {}) => formatCardDeadline(value, event, { ...options, rangeStart: period.startTimestamp > registrationState.now ? period.start : undefined, rangeEnd: period.deadline });
     const label = ownLabel && period === display ? period.label : defaultLabel;

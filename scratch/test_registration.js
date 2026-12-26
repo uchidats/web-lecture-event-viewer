@@ -25,10 +25,10 @@ vm.runInContext(`
   assert.ok(renderRegistrationHtml(event, '2026-10-16').includes('registration-deadline urgent">10月16日 締切'));
   const pastDeadline = renderRegistrationHtml(event, '2026-10-17');
   assert.ok(pastDeadline.includes('事前参加登録：</span><span class="conf-val registration-deadline closed">10月16日 締切済'), 'The advance row keeps its own deadline');
-  assert.ok(pastDeadline.includes('直前・当日登録：</span><span class="conf-val registration-deadline">11月12日 12:00開始／12月6日締切'), 'A later phase is never shown as advance registration');
-  assert.equal((pastDeadline.match(/conf-registration-period/g) || []).length, 2);
+  assert.ok(!pastDeadline.includes('当日') && !pastDeadline.includes('11月12日'), 'On-site registration is omitted on cards');
+  assert.equal((pastDeadline.match(/conf-registration-period/g) || []).length, 1);
   assert.ok(!renderRegistrationHtml(event, '2026-10-16').includes('registration-deadline closed'));
-  assert.ok(renderRegistrationHtml(event, '2026-11-12T12:00:00+09:00').includes('受付中／12月6日締切'));
+  assert.equal(renderRegistrationHtml(event, '2026-11-12T12:00:00+09:00'), pastDeadline);
   const over = renderRegistrationHtml(event, '2026-12-07');
   assert.ok(over.includes('10月16日 締切済')); assert.equal((over.match(/conf-registration-period/g) || []).length, 1);
   const international = { ...event, conferenceRegion: 'international', registration: { type: 'international', periods: [
