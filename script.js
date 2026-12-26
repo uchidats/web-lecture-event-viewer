@@ -195,7 +195,7 @@ function initApp() {
     getSelectedYears: () => [...state.filters.year],
     onModeChange: renderEvents
   });
-  if (typeof GoogleCalendar !== "undefined") GoogleCalendar.setupUI(() => {updateRegisteredBadge(); renderEvents();});
+  if (typeof GoogleCalendar !== "undefined") GoogleCalendar.setupUI(() => {updateSettingsIndicator(); updateRegisteredBadge(); renderEvents();});
   renderEvents();
 }
 
@@ -896,6 +896,7 @@ function sanitizeCalendarSettings() {
  * - iCloud連携
  * - Google + iCloud
  * - 未連携
+ * Googleにつながっていない間は、その状態をここに1回だけ表示する(カードには表示しない)
  */
 function updateSettingsIndicator() {
   if (!elements.calendarSettingsIndicator) return;
@@ -909,6 +910,15 @@ function updateSettingsIndicator() {
 
   const current = state.calendarSettings.calendarProvider || "both";
   elements.calendarSettingsIndicator.textContent = labels[current] || "Google + iCloud";
+
+  const connection = typeof GoogleCalendar !== "undefined" && ["google", "both"].includes(current) ? GoogleCalendar.connectionState() : null;
+  if (["disconnected", "expired", "error"].includes(connection)) {
+    const lost = connection !== "disconnected";
+    elements.calendarSettingsIndicator.innerHTML = `<span class="calendar-label-wide">Google&nbsp;</span>${lost ? "要再接続" : "未接続"}`;
+    elements.calendarSettingsIndicator.style.background = lost ? "#fee2e2" : "#f1f5f9";
+    elements.calendarSettingsIndicator.style.color = lost ? "#b91c1c" : "#334155";
+    return;
+  }
 
   if (current === "none") {
     elements.calendarSettingsIndicator.style.background = "#fee2e2";
@@ -1709,7 +1719,7 @@ function syncCheckboxesWithState() {
  * 
  * 戻り値:
  *  - statusKey: "free" | "partial_conflict" | "conflict" | "registered" | "unlinked"
- *  - badgeText: "🟢 空きあり" | "🟡 一部重複" | "🔴 重複" | "✓ カレンダー登録済み" | "未連携"
+ *  - badgeText: "🟢 空きあり" | "🟡 一部重複" | "🔴 重複" | "✓ カレンダー登録済み" | "" (未接続・未連携は全カード共通なので表示しない)
  *  - badgeClass: "free" | "partial_conflict" | "conflict" | "registered" | "unlinked"
  *  - isRegistered: boolean
  *  - conflicts: Array<{ providerLabel: "Google" | "iCloud", start: string, end: string, title: string }>
@@ -1722,10 +1732,13 @@ function computeEffectiveScheduleStatus(event) {
   if (google?.state === "ready" && google.registered) return {statusKey: "registered", badgeClass: "registered", badgeText: "✓ カレンダー登録済み", isRegistered: true, conflicts: []};
   // Only an authenticated live adapter can supply availability to the public UI.
   // iCloud settings/ICS exports remain available, but its sample appointments are not a live source.
-  if (!["google", "both"].includes(provider)) return {statusKey: "unlinked", badgeClass: "unlinked", badgeText: "未連携", isRegistered: false, conflicts: []};
+  if (!["google", "both"].includes(provider)) return {statusKey: "unlinked", badgeClass: "unlinked", badgeText: "", isRegistered: false, conflicts: []};
   if (google?.state !== "ready") {
-    const labels = {loading: "カレンダー確認中…", disconnected: "Google Calendar 未接続", error: "Google Calendarを再接続してください", unknown: "開催日時・タイムゾーン要確認"};
-    return {statusKey: "unlinked", badgeClass: "unlinked", badgeText: labels[google?.state] || labels.disconnected, isRegistered: false, conflicts: []};
+    // 未接続・要再接続は全カードで同じなので、ヘッダーの表示(updateSettingsIndicator)だけで伝える。
+    // 接続中の取得失敗はその時期の学会だけに起きるので、カードに表示する。
+    const labels = {loading: "カレンダー確認中…", unknown: "開催日時・タイムゾーン要確認",
+      error: typeof GoogleCalendar !== "undefined" && GoogleCalendar.connected() ? "予定を取得できません" : ""};
+    return {statusKey: "unlinked", badgeClass: "unlinked", badgeText: labels[google?.state] || "", isRegistered: false, conflicts: []};
   }
   const busy = google.status === "busy", partial = google.status === "partial";
   const key = busy ? "conflict" : partial ? "partial_conflict" : "free";
@@ -2575,7 +2588,7 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
 
       <!-- 下段: 操作ボタン (カレンダーに追加 / 近くのホテル / 航空券(海外) / 交通(国内) / 公式申込ページ) -->
       <div class="card-actions-row">
-        <span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText).replace(/^Google Calendar (?=未)/, 'Google <span class="card-action-full">Calendar </span>')}</span>
+        ${effective.badgeText ? `<span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText)}</span>` : ''}
         <!-- 1. カレンダーに追加 -->
         <button class="btn btn-calendar" data-action="add-calendar" title="Google Calendarに登録 / ICSダウンロード" ${effective.isAdding ? 'disabled aria-busy="true"' : ''}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

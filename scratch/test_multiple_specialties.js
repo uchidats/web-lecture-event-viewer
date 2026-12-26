@@ -83,7 +83,7 @@ vm.runInContext(`
     assert.equal(html.includes('class="btn btn-official"'), !linkedConference && !!event.officialUrl, event.id + ' application visibility');
     assert.equal(html.includes('class="conference-title-link"'), linkedConference);
     assert.ok(html.includes('data-action="add-calendar"'));
-    assert.ok(html.includes('class="schedule-badge '));
+    assert.ok(!html.includes('class="schedule-badge '), 'Unconnected calendar state is not repeated on cards');
   }
   const unlinked = createEventCardHtml({...pediatricConferences[0], eventOfficialUrl: '', officialUrl: '', pdfUrl: 'official.pdf'});
   assert.ok(!unlinked.includes('class="conference-title-link"')); assert.ok(!unlinked.includes('official.pdf'), 'Unpublished PDF names are not shown');

@@ -49,7 +49,7 @@ async function main() {
       const result=await call('Runtime.evaluate',{expression:fs.readFileSync(path.join(root,file),'utf8')});assert.ok(!result.exceptionDetails,JSON.stringify(result.exceptionDetails));
     }
     await evaluate('initApp();');
-    await evaluate(`window.liveFixture={...sampleEvents.find(e=>!e.isConference&&!e.parentConferenceId),date:'2026-11-07',time:'18:00 - 19:00',calendarStatus:{google:{status:'busy',conflicts:[{title:'Dummy Google',start:'18:00',end:'19:00'}]},icloud:{status:'busy',conflicts:[{title:'???????????',start:'18:00',end:'19:00'}]}}};state.events=[liveFixture];Object.values(state.filters).forEach(value=>{if(value instanceof Set)value.clear();});state.filters.keyword='';state.filters.registeredOnly=false;window.originalFixture=JSON.stringify(liveFixture);`);
+    await evaluate(`window.liveFixture={...sampleEvents.find(e=>e.isConference&&e.officialUrl),isConference:false,eventOfficialUrl:undefined,date:'2026-11-07',time:'18:00 - 19:00',calendarStatus:{google:{status:'busy',conflicts:[{title:'Dummy Google',start:'18:00',end:'19:00'}]},icloud:{status:'busy',conflicts:[{title:'???????????',start:'18:00',end:'19:00'}]}}};state.events=[liveFixture];Object.values(state.filters).forEach(value=>{if(value instanceof Set)value.clear();});state.filters.keyword='';state.filters.registeredOnly=false;window.originalFixture=JSON.stringify(liveFixture);`);
     for(const width of [1280,1024,480,360,320]){
       await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
       for(const provider of ['google','both','icloud','none'])for(const status of ['disconnected','free','partial','busy']){
