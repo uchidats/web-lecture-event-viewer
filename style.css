@@ -3239,3 +3239,23 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
 .hotel-area-note {display:block; margin-top:4px; color:#475569; font-size:.85rem;}
 .hotel-search-error {margin:0 0 10px; color:#b45309; font-size:.85rem;}
 .hotel-search-notes {margin:0; padding-left:1.2em; color:#475569; font-size:.8rem; line-height:1.7;}
+
+/* 締切カレンダー */
+.deadline-section[hidden] {display:none;}
+.deadline-calendar-open {margin-left:auto;}
+#deadline-one:not([hidden]) + .deadline-section {margin-top:20px; padding-top:18px; border-top:1px solid var(--border-color);}
+.deadline-section h4 {margin:0 0 6px; font-size:1rem;}
+.deadline-event {margin:0 0 8px; color:#475569; font-size:.9rem;}
+.deadline-list {display:flex; flex-direction:column; gap:10px; margin:0 0 8px; padding:0; list-style:none;}
+.deadline-item {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border:1px solid var(--border-color); border-radius:var(--radius-md);}
+.deadline-item-text {display:flex; flex-direction:column; gap:2px; min-width:0; font-size:.9rem;}
+.deadline-item-actions {display:flex; gap:6px;}
+.deadline-item-actions .btn, .deadline-subscribe .btn, .deadline-url-row .btn {min-height:40px; box-sizing:border-box;}
+.deadline-note {margin:0; color:#475569; font-size:.85rem; line-height:1.7;}
+.deadline-feed-label {display:flex; align-items:center; gap:10px; margin:12px 0; font-size:.85rem; font-weight:600; color:#334155;}
+.deadline-feed-label select {flex:1; min-width:0; min-height:40px; padding:6px 8px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#fff; font:inherit; font-size:1rem; font-weight:400;}
+.deadline-subscribe {display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;}
+.deadline-url-row {display:flex; gap:8px; margin:10px 0 12px;}
+.deadline-url-row input {flex:1; min-width:0; padding:6px 10px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#f8fafc; color:#475569; font:inherit; font-size:.85rem;}
+.deadline-url-row .btn {flex-shrink:0; white-space:nowrap;}
+.deadline-notes {margin:0; padding-left:1.2em; color:#475569; font-size:.8rem; line-height:1.7;}

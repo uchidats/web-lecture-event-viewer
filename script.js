@@ -1638,6 +1638,8 @@ function setupEventListeners() {
   }
 
   // モーダルダイアログ (非表示にした学会の管理)
+  document.getElementById("open-deadline-calendar")?.addEventListener("click", () => DeadlineCalendar.open());
+
   if (elements.openHiddenModalBtn) {
     elements.openHiddenModalBtn.addEventListener("click", () => {
       renderHiddenConferencesModal();
@@ -2584,7 +2586,7 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
 
       <!-- 下段: 3つの操作ボタン (カレンダーに追加 / 案内PDF / 公式申込ページ) -->
       <div class="card-actions-row">
-        <span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText)}</span>
+        <span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText).replace(/^Google Calendar (?=未)/, 'Google <span class="card-action-full">Calendar </span>')}</span>
         <!-- 1. カレンダーに追加 -->
         <button class="btn btn-calendar" data-action="add-calendar" title="Google Calendarに登録 / ICSダウンロード" ${effective.isAdding ? 'disabled aria-busy="true"' : ''}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -2597,6 +2599,14 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
           </svg>
           <span class="card-action-full">${effective.isAdding ? "カレンダーに追加中…" : "カレンダーに追加"}</span><span class="card-action-mobile">${effective.isAdding ? "追加中…" : "追加"}</span>
         </button>
+
+        ${getUpcomingDeadlines(event).length ? `
+        <button type="button" class="btn btn-outline" data-action="add-deadline" title="演題締切・参加登録締切をカレンダーに追加">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path>
+          </svg>
+          <span class="card-action-full">締切を追加</span><span class="card-action-mobile">締切</span>
+        </button>` : ''}
 
         ${getHotelSearchAreas(event).length ? `
         <button type="button" class="btn btn-outline" data-action="find-hotel" title="会期中の会場周辺のホテルをGoogleホテルで探す">
@@ -2629,6 +2639,11 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
   `;
 }
 
+/** これから来る演題締切・参加登録締切。 */
+function getUpcomingDeadlines(event) {
+  return typeof DeadlineCalendar === "undefined" ? [] : DeadlineCalendar.upcomingDeadlines(event);
+}
+
 /** ホテル検索の対象エリア。学会以外、会場未定、宿泊する日が残っていない学会は空。 */
 function getHotelSearchAreas(event) {
   if (!event.isConference || isConferenceEnded(event) || typeof HotelSearch === "undefined" || !HotelSearch.defaultStay(event)) return [];
@@ -2656,6 +2671,9 @@ function attachCardActionListeners(container = elements.eventList) {
     if (calBtn) {
       calBtn.addEventListener("click", () => addToCalendar(event));
     }
+
+    // 締切を追加
+    card.querySelector('[data-action="add-deadline"]')?.addEventListener("click", () => DeadlineCalendar.open(event));
 
     // 近くのホテル
     const hotelBtn = card.querySelector('[data-action="find-hotel"]');
