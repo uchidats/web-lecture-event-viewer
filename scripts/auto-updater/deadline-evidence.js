@@ -114,13 +114,24 @@ function extractAbstract(document,event,top){
  if(!validAbstract(value,event))return {issue:'abstract-invalid-date'};
  return {value,evidence:segments.map(s=>s.chunk).join('\n')};
 }
-const stage=/(事前早期登録|事前通常登録|早期参加登録|通常参加登録|事前参加登録|前期参加登録|後期参加登録|直前・当日参加登録|直前・当日登録|直前参加登録|直前登録|当日参加登録|当日登録|通常登録|早期登録|事前登録|追加登録|Early[ -]?Bird(?: Registration| Rate| fee)?|Advance(?: Registration| Rate| fee)?|Standard(?: Registration| Rate| fee)?|Regular(?: Registration| Rate| fee)?|Late(?: Registration| Rate| fee)?|On[ -]?site|[123](?:st|nd|rd)\s*Tier(?: Rate)?)/i;
+const stage=/(事前早期登録|事前通常登録|早期参加登録|通常参加登録|事前参加登録|前期参加登録|後期参加登録|前期登録|後期登録|直前・当日参加登録|直前・当日登録|直前参加登録|直前登録|当日参加登録|当日登録|通常登録|早期登録|事前登録|追加登録|Early[ -]?Bird(?: Registration| Rate| fee)?|Advance(?: Registration| Rate| fee)?|Standard(?: Registration| Rate| fee)?|Regular(?: Registration| Rate| fee)?|Late(?: Registration| Rate| fee)?|On[ -]?site|[123](?:st|nd|rd)\s*Tier(?: Rate)?)/i;
 function phaseCategory(label){
  if(/当日|直前|on[ -]?site/i.test(label))return {category:'onsite',advanceEligible:false};
  if(/早期|前期|early[ -]?bird|1st\s*tier/i.test(label))return {category:'early',advanceEligible:true};
  if(/事前|通常|regular|advance|2nd\s*tier/i.test(label))return {category:'regular',advanceEligible:true};
  if(/後期|standard|late|3rd\s*tier/i.test(label))return {category:'regular',advanceEligible:null};
  return {category:null,advanceEligible:null};
+}
+// 「1月29日〜1月31日 ※12月25日から登録開始」: the note, not the printed period, says when registration opens.
+function notedStart(values,start,deadline){
+ for(const d of values){
+  const rest=d.line.slice(d.line.indexOf(d.raw)+d.raw.length);
+  if(!d.value||!/^\s*(?:\([^)]*\))?\s*(?:正午|\d{1,2}:\d{2}|\d{1,2}時)?\s*(?:から|より)\s*(?:オンライン)?(?:参加)?(?:登録|受付|申込)(?:受付)?を?開始/.test(rest))continue;
+  // Without a printed year, the note means the last such date before the period ends.
+  const value=!d.explicitYear&&d.value>deadline?Number(d.value.slice(0,4))-1+d.value.slice(4):d.value;
+  if(value<start)return value;
+ }
+ return start;
 }
 function extractRegistration(document,event,top){
  const body=plain(document.html);
@@ -143,7 +154,7 @@ function extractRegistration(document,event,top){
   if(ds.some(d=>!d.value))return {issue:'registration-invalid-date'};
   const label=match[0],category=phaseCategory(label);
   let start,deadline;
-  if(ds.length>=2){start=ds[0].value;deadline=ds[1].value;}
+  if(ds.length>=2){deadline=ds[1].value;start=notedStart(ds.slice(2),ds[0].value,deadline);}
   else if(/onwards|from|以降|~\s*(?:$|会期終了)/i.test(chunk)&&!/before|until|まで/i.test(chunk)){start=ds[0].value;if(/会期終了/.test(chunk))deadline=event.endDate||event.date;}
   else deadline=ds[0].value;
   periods.push({label,...(start?{start}:{}),...(deadline?{deadline}:{}),...category,sourceUrl:document.url});

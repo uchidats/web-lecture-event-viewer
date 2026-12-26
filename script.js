@@ -1237,10 +1237,15 @@ function renderRegistrationHtml(event, today = new Date()) {
   const defaultLabel = '事前参加登録';
   const legacy = event.earlyRegistrationDeadline || event.earlyBirdDeadline;
   const registrationState = getRegistrationState(event, today);
-  const periods = registrationState.display ? [registrationState.display] : null;
+  const { display, expired, now } = registrationState;
+  // 当日登録・後期登録などの短い受付期間を「事前参加登録」と書くと、事前登録の期間に見える。
+  // 事前登録が終わった後は、その締切と、後に続く受付を公式の名称で分けて表示する。
+  const ownLabel = !!display && display.advanceEligible !== true && !!(expired || display.category === 'onsite');
+  const over = ownLabel && display.deadlineTimestamp !== null && display.deadlineTimestamp < now;
+  const periods = !display ? null : ownLabel && expired ? over ? [expired] : [expired, display] : [display];
   const rows = periods ? periods.map(period => {
     const formatDeadline = (value, options = {}) => formatCardDeadline(value, event, { ...options, rangeStart: period.startTimestamp > registrationState.now ? period.start : undefined, rangeEnd: period.deadline });
-    const label = defaultLabel;
+    const label = ownLabel && period === display ? period.label : defaultLabel;
     const deadline = parseAbstractDate(period.deadline);
     const start = parseAbstractDate(period.start);
     const closed = period.deadlineTimestamp !== null && period.deadlineTimestamp < registrationState.now;
@@ -1252,13 +1257,10 @@ function renderRegistrationHtml(event, today = new Date()) {
     } else if (deadline) {
       const days = getDaysUntilAbstractDeadline({isConference:true,timeZone:event.registration?.timeZone||'Asia/Tokyo',abstractSubmission:{deadline:period.deadline}},new Date(registrationState.now));
       urgent = days !== null && days >= 0 && days <= 30 && registrationState.next === period;
-      value = `${formatDeadline(period.deadline)} 締切`;
+      value = ownLabel && start ? `受付中／${formatDeadline(period.deadline)}締切` : `${formatDeadline(period.deadline)} 締切`;
     } else if (start) {
       value = `${formatDeadline(period.start, { showTime: false })}開始`;
     }
-    // 終了日が公表されていない事前登録の期間は、まだ受け付けているので「事前登録終了」としない。
-    const advanceStillOpen = period.advanceEligible === true && period.deadlineTimestamp === null;
-    if (!registrationState.next && registrationState.expired && !closed && !advanceStillOpen) value += '（事前登録終了）';
     return { label, value, closed, urgent };
   }) : [{ label: defaultLabel, value: legacy && !/^(要確認|未確認)$/.test(legacy) ? formatLegacyCardDeadline(legacy, event, {showTime: !/締切済|受付終了/.test(legacy)}) : '未定', closed: /締切済|受付終了/.test(legacy || '') }];
   return rows.map(({ label, value, closed, urgent }) => `<div class="conf-item conf-registration-period"><span class="conf-label">${escapeHtml(label)}：</span><span class="conf-val registration-deadline${closed ? ' closed' : urgent ? ' urgent' : ''}">${escapeHtml(value)}</span></div>`).join('');

@@ -55,6 +55,9 @@ const iois = events.find(e => e.id === 'conf-int-iois-2027');
 const view = (event, date) => run(`renderRegistrationHtml(${JSON.stringify(event)}, new Date('${date}'))`).replace(/<[^>]+>/g, '');
 assert.equal(view(iois, '2027-03-31T12:00+09:00'), '事前参加登録：3月31日 締切');
 assert.equal(view(iois, '2027-04-10T12:00+09:00'), '事前参加登録：4月1日開始');
-const ended = events.find(e => e.id === 'conf-jp-surgery-2027');
-assert.ok(view(ended, '2026-12-26T12:00+09:00').includes('（事前登録終了）'), 'A closed advance registration stays marked as ended');
+const ended = { ...iois, registration: { type: 'domestic', timeZone: 'Asia/Tokyo', periods: [
+  { label: '事前通常登録', start: '2026-08-21', deadline: '2026-11-19', category: 'regular', advanceEligible: true },
+  { label: '当日登録', start: '2026-12-25', deadline: '2027-01-31', category: 'onsite', advanceEligible: false }] } };
+assert.equal(view(ended, '2026-12-24T12:00+09:00'), '事前参加登録：11月19日 締切済当日登録：2026年12月25日開始／2027年1月31日締切');
+assert.equal(view(ended, '2026-12-26T12:00+09:00'), '事前参加登録：11月19日 締切済当日登録：受付中／1月31日締切', 'A closed advance registration stays marked as ended');
 console.log(`PASS: calendar export covers the whole period of ${allDay} conferences; escaping, folding, open-ended registration`);

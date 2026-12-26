@@ -1306,14 +1306,14 @@ const sampleEvents = [
         {
           "label": "事前通常登録",
           "start": "2026-08-21",
-          "deadline": "2026-11-12",
+          "deadline": "2026-11-19",
           "category": "regular",
           "advanceEligible": true,
           "sourceUrl": "https://50.jsos.jp/registration"
         },
         {
           "label": "当日登録",
-          "start": "2027-01-29",
+          "start": "2026-12-25",
           "deadline": "2027-01-31",
           "category": "onsite",
           "advanceEligible": false,
@@ -2005,17 +2005,17 @@ const sampleEvents = [
       "timeZone": "Asia/Tokyo",
       "periods": [
         {
-          "label": "前期参加登録",
-          "start": "2026-10-06T12:00",
+          "label": "前期登録",
+          "start": "2026-12-23T12:00",
           "deadline": "2027-03-15T12:00",
           "category": "early",
           "advanceEligible": true,
           "sourceUrl": "https://site2.convention.co.jp/jgs2027/resitration/"
         },
         {
-          "label": "後期参加登録",
+          "label": "後期登録",
           "start": "2027-03-15T12:00",
-          "deadline": "2027-04-23",
+          "deadline": "2027-04-23T17:00",
           "category": "regular",
           "advanceEligible": null,
           "sourceUrl": "https://site2.convention.co.jp/jgs2027/resitration/"

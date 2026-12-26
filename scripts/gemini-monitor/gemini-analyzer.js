@@ -132,7 +132,7 @@ RULES:
    - When a deadline was extended (延長, extended to), report the newest deadline together with its time.
    - A price list headed "BEFORE <date>" / "Until <date>" and "AFTER <date>" describes registration phases: the first ends on that date and the next starts the day after. Take the year from the same page when the heading omits it.
    - A date followed only by "〜" or "～" is a start date, never a deadline. Ignore dates that were struck through or replaced by an extension.
-   - registration_periods lists every participant registration phase of the target conference (e.g. early, regular, onsite) with the label printed on the page, not abstract submission. Give start and deadline whenever they are printed.
+   - registration_periods lists every participant registration phase of the target conference (e.g. early, regular, onsite) with the label printed on the page, not abstract submission. Give start and deadline whenever they are printed. A note beside a phase that registration opens earlier (e.g. 「1月29日〜1月31日 ※12月25日から登録開始」) gives the start of that phase.
 8. Output strict JSON matching the schema.`;
 
 /**
