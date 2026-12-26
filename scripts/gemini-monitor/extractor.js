@@ -1,4 +1,68 @@
 const { text, compact, blocks } = require('../auto-updater/extract');
+const { plain, dates } = require('../auto-updater/deadline-evidence');
+
+/** One line that keeps the spaces between words: "19 January 2027" must not become "19January2027". */
+const oneLine = value => text(value).replace(/\s+/g, ' ').trim();
+
+const EXCERPT_LIMIT = 6000;
+const PERIOD_WORDS = /募集|締め?切|受付期間|登録期間|参加登録|事前登録|演題登録|延長|abstract|submission|deadline|registration|early.?bird|\b(?:before|after|until|by)\b/i;
+
+/**
+ * Lines with a date, together with their neighbours: a heading such as 「演題募集期間」 and its dates are
+ * usually on separate lines, and a reader that sees only one of them cannot tell what the date means.
+ */
+function datedExcerpt(html, event = {}, limit = EXCERPT_LIMIT) {
+  const lines = plain(html).split('\n').map(line => line.trim()).filter(Boolean);
+  const base = { ...event, date: event.date || '2000-01-01' };
+  const kept = new Set();
+  lines.forEach((line, i) => {
+    if (line.length > 1500 || !dates(line, base).some(d => d.value)) return;
+    const near = lines.slice(Math.max(0, i - 2), i + 3).join('\n');
+    if (!PERIOD_WORDS.test(near)) return;
+    for (let j = Math.max(0, i - 2); j <= Math.min(lines.length - 1, i + 2); j++) kept.add(j);
+  });
+  const parts = [];
+  let previous = -1, size = 0;
+  for (const i of [...kept].sort((a, b) => a - b)) {
+    const line = lines[i].slice(0, 400);
+    if (size + line.length > limit) { parts.push('…'); break; }
+    if (previous >= 0 && i > previous + 1) parts.push('…');
+    parts.push(line);
+    size += line.length + 1;
+    previous = i;
+  }
+  return parts.join('\n');
+}
+
+/** A linked page titled for another year belongs to a past or later conference. */
+function isOtherYear(html, event) {
+  const title = oneLine(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+  const heading = oneLine(html.match(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/i)?.[1] || '');
+  const year = String(event.date || '').slice(0, 4);
+  const years = [...`${title} ${heading}`.matchAll(/(?<!\d)20\d{2}(?!\d)/g)].map(m => m[0]);
+  return Boolean(year) && years.length > 0 && !years.includes(year);
+}
+
+/**
+ * Everything the AI reads: the summary of the official page and the dated lines of it and of its linked pages.
+ * @param {Array<{url: string, html: string}>} pages - official registration and abstract pages, one hop away
+ */
+function buildMonitoringContext(rawHtml, event, pages = []) {
+  const context = extractMonitoringContext(rawHtml, event);
+  const sections = [];
+  const main = datedExcerpt(rawHtml || '', event);
+  if (main) sections.push(`[Lines around dates on the target page]\n${main}`);
+  context.registrationPages = [];
+  for (const page of pages) {
+    if (isOtherYear(page.html, event)) continue;
+    const title = oneLine(page.html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '');
+    const excerpt = datedExcerpt(page.html, event);
+    context.registrationPages.push({ url: page.url, title, excerpt });
+    sections.push(`[Linked official page] ${title}\nURL: ${page.url}\n${excerpt || '(no dated line about submission or registration)'}`);
+  }
+  if (sections.length) context.summaryPromptText += `\n\n${sections.join('\n\n')}`;
+  return context;
+}
 
 /**
  * Extract concise structured facts from HTML so Gemini receives only relevant content.
@@ -28,11 +92,11 @@ function extractMonitoringContext(html, currentEvent = {}) {
 
   // 1. Page title
   const titleMatch = cleanHtml.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
-  const pageTitle = titleMatch ? compact(text(titleMatch[1])) : '';
+  const pageTitle = titleMatch ? oneLine(titleMatch[1]) : '';
 
   // 2. Headings (h1 - h3)
   const headings = [...cleanHtml.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
-    .map(m => compact(text(m[1])))
+    .map(m => oneLine(m[1]))
     .filter(h => h.length > 0 && h.length < 300)
     .slice(0, 15);
 
@@ -63,7 +127,7 @@ function extractMonitoringContext(html, currentEvent = {}) {
 
   for (const [key, val] of rawPairs) {
     const k = compact(key);
-    const v = compact(text(val));
+    const v = oneLine(val);
     if (!k || !v) continue;
 
     if (/^(学会名|大会名|会議名|名称|会名|Title|Meeting)$/i.test(k)) {
@@ -181,6 +245,8 @@ function getConferenceIdentityEvidence(currentEvent, sourceUrl, context) {
 }
 
 module.exports = {
+  buildMonitoringContext,
+  datedExcerpt,
   extractMonitoringContext,
   getConferenceIdentityEvidence
 };

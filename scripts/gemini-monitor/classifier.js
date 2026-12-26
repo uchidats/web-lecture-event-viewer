@@ -4,7 +4,7 @@ const { normalizeConferenceTitle, isFormatOnlyTitleChange } = require('../auto-u
 const {validVenues,venueKey}=require('../auto-updater/venues');
 const {checkRegistrationChange}=require('./registration-changes');
 const { filterFieldChanges } = require('./change-filter');
-const { splitVerifiedChanges, recheckDifferences } = require('./auto-apply-policy');
+const { splitVerifiedChanges, recheckDifferences, extensionReadByAi } = require('./auto-apply-policy');
 
 /**
  * Compare proposed changes against current event and classify into:
@@ -282,6 +282,12 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
     guardedReviewChanges.push(...recheckDifferences(currentEvent, geminiResult).filter(c => !known.has(c.field) && !isSuppressed(c)));
   }
 
+  // The rule-based reader can miss the wording of an extension; the AI's later deadline must reach a human.
+  if (sameEvent && meetsConfidence) {
+    const extension = extensionReadByAi(currentEvent, geminiResult, todayStr);
+    if (extension && !isSuppressed(extension) && ![...activeChanges, ...guardedReviewChanges, ...abstractReviewChanges].some(c => c.field.startsWith('abstractSubmission'))) guardedReviewChanges.push(extension);
+  }
+
   // Priority score for admin review ordering (Requirement 4)
   // Higher score = higher priority in top 5 list
   const severityWeight = calculatedSeverity === SEVERITY.HIGH ? 300 : calculatedSeverity === SEVERITY.MEDIUM ? 200 : 100;
@@ -294,7 +300,7 @@ function classifyDecision(currentEvent, geminiResult, options = {}) {
   const registrationOnlyReview=!activeChanges.length&&supplementalReview.length>0;
   if (registrationOnlyReview) {
     finalAction=RECOMMENDED_ACTIONS.NEEDS_REVIEW;
-    structuredReason={code:abstractReviewChanges.length?'unconfirmed_abstract_change':registrationReviewChanges.length?'invalid_registration_change':'guarded_change',detail:supplementalReview.map(c=>c.validationReason).join('; ')};
+    structuredReason={code:abstractReviewChanges.length?'unconfirmed_abstract_change':registrationReviewChanges.length?'invalid_registration_change':'guarded_change',detail:[...new Set(supplementalReview.map(c=>c.validationReason))].join('; ')};
   }
 
   return {

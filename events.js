@@ -1350,7 +1350,7 @@ const sampleEvents = [
     "abstractSubmission": {
       "status": "open",
       "startDate": "2026-08-21",
-      "deadline": "2026-11-04T17:00",
+      "deadline": "2026-11-10T17:00",
       "url": "https://www.okinawa-congre.co.jp/cornea2027/cfa/index.html",
       "timeZone": "Asia/Tokyo"
     },
@@ -1425,7 +1425,7 @@ const sampleEvents = [
     "abstractSubmission": {
       "status": "open",
       "startDate": "2026-09-10",
-      "deadline": "2026-11-05T12:00",
+      "deadline": "2026-11-12T12:00",
       "url": "https://convention.jtbcom.co.jp/gigan38/abstract/index.html",
       "timeZone": "Asia/Tokyo"
     },
@@ -1500,7 +1500,7 @@ const sampleEvents = [
     "abstractSubmission": {
       "status": "open",
       "startDate": "2026-09-09",
-      "deadline": "2026-11-11T12:00",
+      "deadline": "2026-11-25T12:00",
       "url": "https://convention.jtbcom.co.jp/jsod33/abstract/index.html",
       "timeZone": "Asia/Tokyo"
     },
@@ -1714,7 +1714,7 @@ const sampleEvents = [
     "abstractSubmission": {
       "status": "open",
       "startDate": "2026-10-06",
-      "deadline": "2026-12-15",
+      "deadline": "2026-12-21T14:00",
       "url": "https://convention.jtbcom.co.jp/fujiretina/abstracts/index.html",
       "timeZone": "Asia/Tokyo"
     },

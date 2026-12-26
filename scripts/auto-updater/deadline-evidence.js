@@ -46,10 +46,11 @@ function dates(input,event){
   const after=clean.slice(m.index+m[0].length,found[index+1]?.index??m.index+m[0].length+55).replace(/^\s*\((?:[月火水木金土日]|Mon\w*|Tue\w*|Wed\w*|Thu\w*|Fri\w*|Sat\w*|Sun\w*)\)/i,'').replace(/^\s*\((?=\d{1,2}:)/,'');
   const before=clean.slice(Math.max(0,m.index-35),m.index);
   let clock=after.match(/^\s*[,、]?\s*(\d{1,2}):(\d{2})(?:\s*(AM|PM))?/i)||after.match(/^\s*(\d{1,2})時(?:(\d{2})分)?/)||(after.match(/^\s*正午/)?['','12','00']:null);
-  if(!clock&&/\d{1,2}:\d{2}\s*[AP]M\s*,?\s*(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s*)?$/i.test(before))clock=before.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if(!clock&&/\d{1,2}:\d{2}\s*[AP]M\s*,?\s*(?:on\s+)?(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s*)?$/i.test(before))clock=before.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
   const hour=clock?(clock[3]?(+clock[1]<1||+clock[1]>12?25:+clock[1]%12+(clock[3].toUpperCase()==='PM'?12:0)):+clock[1]):null;
   const value=normalizeDate(`${year}年${month}月${day}日${clock?' '+String(hour).padStart(2,'0')+':'+(clock[2]||'00'):''}`)?.replace(' ','T');
-  return {value,index:m.index,end:m.index+m[0].length,explicitYear:!!(m[1]||m[4]||m[9]||m[12]),raw:m[0]};
+  const lineEnd=clean.indexOf('\n',m.index),line=clean.slice(clean.lastIndexOf('\n',m.index)+1,lineEnd<0?clean.length:lineEnd);
+  return {value,line,index:m.index,end:m.index+m[0].length,explicitYear:!!(m[1]||m[4]||m[9]||m[12]),raw:m[0]};
  });
 }
 function zone(body,event){
@@ -68,6 +69,9 @@ function periodOfOtherConference(body,event){
  const society=String(event.title||'').match(/日本[^\s（(・/]+?学会/)?.[0];
  return !!society&&body.normalize('NFKC').split('\n').some(line=>/については.{0,12}(?:上記|下記|以下)の?[^、。]{0,6}期間/.test(line)&&/日本[^\s（(・/]+?学会/.test(line)&&!key(line).includes(key(society)));
 }
+// "11月18日まで延長しました" replaces the end of the printed period; "延長はありません" does not.
+const EXTENDED=/延長(?!は|の|を行|予定)|\bextended\b/i;
+function extendedDeadline(values,printed){return values.filter(d=>EXTENDED.test(d.line)&&d.value>printed).map(d=>d.value).sort().at(-1)||printed;}
 function extractAbstract(document,event,top){
  const body=plain(document.html);
  if(/一般口演[\s\S]{0,100}演題受付は行いません/.test(body))return {issue:'abstract-not-applicable'};
@@ -78,7 +82,7 @@ function extractAbstract(document,event,top){
  if(unpublished(body)&&!/(?:演題.*期間|abstract.*deadline|deadline.*abstract)/i.test(body))return {issue:'abstract-not-published'};
  const lines=body.split('\n'),segments=[];
  for(let i=0;i<lines.length;i++){
-  if(!/演題.*(?:募集|登録|受付)期間|抄録募集期間|abstract submission period|submission commencement|submission deadline|(?:abstract.*deadline|deadline.*abstract)|一般演題の募集期間/i.test(lines[i]))continue;
+  if(!/演題.*(?:募集|登録|受付)期間|抄録募集期間|abstract submission period|submission commencement|submission deadline|submissions?\s+(?:will\s+)?closes?\s+on|(?:abstract.*deadline|deadline.*abstract)|一般演題の募集期間/i.test(lines[i]))continue;
   if(/^※|保守|延長は|延長しました/.test(lines[i]))continue;
   if(/ePoster in PowerPoint|film submission|presenting author|presenter|registration|notification/i.test(lines[i]))continue;
   let chunk=lines.slice(i,i+5).join('\n');
@@ -94,7 +98,7 @@ function extractAbstract(document,event,top){
   if(values.length===1&&/[~〜～–—-]\s*\d{1,2}日/.test(chunk))return {issue:'abstract-extraction-failed'};
   const isRange=/[~〜～–—]|\s-\s/.test(chunk)&&values.length>=2;
   if(/commencement/i.test(chunk.split('\n')[0])){startDate=values[0].value;if(values[1])deadlines.push(values[1].value);}
-  else if(isRange){startDate||=values[0].value;deadlines.push(values[1].value);}
+  else if(isRange){startDate||=values[0].value;deadlines.push(extendedDeadline(values.slice(2),values[1].value));}
   else if(/commencement/i.test(chunk.split('\n')[0])&&!/deadline/i.test(chunk))startDate=values[0].value;
   else if(values.length===1&&OPEN_ENDED.test(chunk.normalize('NFKC')))startDate||=values[0].value;
   else deadlines.push(values[0].value);

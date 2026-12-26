@@ -3,9 +3,11 @@ const { normalizeConferenceTitle } = require('./titles');
 const { eventSourceUrl, isSocietyUrl } = require('./event-urls');
 const {extractVenueSection,venuesFromLocations}=require('./venues');
 
+// Replaced dates are often struck through with a style instead of a tag.
+const STRUCK_STYLE = /<(span|font|strong|em|b)\b[^>]*style=["'][^"']*line-through[^"']*["'][^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/gi;
 function text(html) {
   return html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|nav|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
-    .replace(/<(s|del)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(s|del|strike)\b[^>]*>[\s\S]*?<\/\1>/gi, '').replace(STRUCK_STYLE, '')
     .replace(/<br\s*\/?>|<\/(?:div|p|li|tr|dd|h[1-6])>/gi, '\n')
     .replace(/<[^>]*>/g, '').replace(/&#(x[0-9a-f]+|\d+);/gi, (_, n) => {
       const code = n[0].toLowerCase() === 'x' ? parseInt(n.slice(1), 16) : Number(n);
