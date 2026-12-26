@@ -14,7 +14,7 @@
   const modes = ['list', 'calendar', 'compact'];
   const statuses = ['planned', 'not_planned', 'unselected', 'attended', 'not_attended'];
   const names = ['view_mode_change', 'filter_open', 'filter_apply', 'official_link_click',
-    'pdf_click', 'calendar_add_click', 'attendance_status_change'];
+    'calendar_add_click', 'attendance_status_change'];
   const $ = id => document.getElementById(id);
   let choice = null, expiresAt = 0, started = false, ready = false, pageSent = false;
   let pending = [], desktopFilterActive = false;
@@ -141,7 +141,6 @@
         track('official_link_click'); return;
       }
       const action = target.getAttribute('data-action');
-      if (action === 'view-pdf' || target.id === 'download-mock-pdf') { track('pdf_click'); return; }
       if (action === 'add-calendar') { track('calendar_add_click'); return; }
       if (action === 'attend-choice') {
         const status = target.getAttribute('data-choice') === 'yes'

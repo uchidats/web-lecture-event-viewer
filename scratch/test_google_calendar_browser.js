@@ -68,9 +68,6 @@ async function main() {
     assert.equal(await evaluate('computeEffectiveScheduleStatus(fixture).statusKey'),'free');
     await evaluate(`calendarTestRows=[{id:'busy',summary:'private fixture',start:{dateTime:'2026-10-15T18:30:00+09:00'},end:{dateTime:'2026-10-15T19:30:00+09:00'}}];GoogleCalendar.refresh();await GoogleCalendar.ensure([fixture]);renderEvents();`);
     assert.equal(await evaluate('computeEffectiveScheduleStatus(fixture).statusKey'),'partial_conflict');
-    await evaluate(`document.querySelector('[data-action="view-pdf"]').click();`);
-    assert.equal(await evaluate('elements.pdfModal.open'),true);
-    await evaluate('elements.pdfModal.close();');
     assert.equal(await evaluate(`document.querySelector('.btn-official').getAttribute('href')`), await evaluate('fixture.officialUrl'));
     await evaluate('window.calendarVerifyGate=new Promise(resolve=>window.verifyRelease=resolve);window.originalAddToCalendar=addToCalendar;addToCalendar=event=>window.insertTask=originalAddToCalendar(event);document.querySelector(\'[data-action="add-calendar"]\').click();true;');
     for(let i=0;i<100;i++){if(await evaluate(`calendarTestCalls.some(call=>call.url.endsWith('/events/new'))`))break;await delay(20);}

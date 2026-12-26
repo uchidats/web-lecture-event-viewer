@@ -79,15 +79,14 @@ vm.runInContext(`
   for (const event of sampleEvents) {
     const html = createEventCardHtml(event);
     const linkedConference = !!(event.isConference && event.eventOfficialUrl);
-    assert.equal(html.includes('data-action="view-pdf"'), !linkedConference, event.id + ' PDF visibility');
+    assert.ok(!html.includes('PDF'), event.id + ' has no placeholder PDF button');
     assert.equal(html.includes('class="btn btn-official"'), !linkedConference, event.id + ' application visibility');
     assert.equal(html.includes('class="conference-title-link"'), linkedConference);
     assert.ok(html.includes('data-action="add-calendar"'));
     assert.ok(html.includes('class="schedule-badge '));
   }
-  const pdfOnly = createEventCardHtml({...pediatricConferences[0], eventOfficialUrl: '', officialUrl: '', pdfUrl: 'official.pdf'});
-  assert.ok(pdfOnly.includes('data-action="view-pdf"'), 'Conference without event URL retains primary PDF');
-  assert.ok(!pdfOnly.includes('class="conference-title-link"'));
+  const unlinked = createEventCardHtml({...pediatricConferences[0], eventOfficialUrl: '', officialUrl: '', pdfUrl: 'official.pdf'});
+  assert.ok(!unlinked.includes('class="conference-title-link"')); assert.ok(!unlinked.includes('official.pdf'), 'Unpublished PDF names are not shown');
   getTodayString = () => '2026-10-12';
   for (const key of FILTER_SET_KEYS) state.filters[key].clear();
   state.filters.includeEndedConferences = true;

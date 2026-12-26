@@ -102,7 +102,7 @@ async function main() {
       assert.equal(after.pageOverflow, false, `${width}px page overflow`);
       assert.equal(after.overflow, 0, `${width}px card/value overflow`);
       assert.equal(after.stacked, 0, `${width}px rows should be horizontal`);
-      assert.deepEqual(after.actions.map(action=>action.text), width <= 480 ? ['追加','PDF','申込'] : ['カレンダーに追加','案内PDF','公式申込ページ']);
+      assert.deepEqual(after.actions.map(action=>action.text), width <= 480 ? ['追加','申込'] : ['カレンダーに追加','公式申込ページ']);
       assert.ok(after.actions.every(action=>action.icons===1 && !action.overflow), `${width}px action icons and content fit`);
       if (width <= 480) {
         assert.ok(after.actions.every(action=>Math.abs(action.top-after.actions[0].top)<1), `${width}px single action row`);

@@ -121,7 +121,6 @@ async function main() {
       const expected = {};
       for (const [selector, name] of [
         ['#event-list .btn-official', 'official_link_click'],
-        ['#event-list [data-action="view-pdf"]', 'pdf_click'],
         ['#event-list [data-action="add-calendar"]', 'calendar_add_click'],
         ['#event-list [data-action="attend-choice"][data-choice="yes"]', 'attendance_status_change'],
         ['#event-list [data-action="record-history"][data-history-choice="attended"]', 'attendance_status_change']

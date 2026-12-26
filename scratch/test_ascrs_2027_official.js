@@ -10,7 +10,7 @@ const context=vm.createContext({document:{getElementById:()=>null,addEventListen
 for(const file of ['venues.js','companies.js','events.js','script.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const html=vm.runInContext('createEventCardHtml(sampleEvents.find(e=>e.id==="conf-int-ascrs-2027"))',context);
 assert.ok(html.includes('class="conference-title-link" href="'+official+'"'));assert.ok(html.includes('San Diego Convention Center'));
-assert.ok(!html.includes('data-action="view-pdf"'));assert.ok(!html.includes('class="btn btn-official"'));
+assert.ok(!html.includes('class="btn btn-official"'));
 // Exercise the real monitoring URL selection in an isolated workspace, with all external writes disabled.
 const firestore=require('../scripts/gemini-monitor/firestore-client');
 firestore.getPendingActionsFromFirestore=async()=>({authenticated:false,acknowledgedToApply:[],rollbackRequests:[],remoteState:null,token:null});

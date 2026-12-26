@@ -103,9 +103,7 @@ async function main() {
       assert.ok(fuji.query.includes(fuji.venue)); assert.equal(fuji.noWrongVenue, true);
       assert.deepEqual(fuji.dates, ['2027-03-26','2027-03-28']);
     }
-    const modal = await evaluate(`(() => {showPdfModal(sampleEvents.find(e => e.id === 'oph-004')); return document.querySelector('dialog[open]').innerHTML.includes('japan-time');})()`);
-    assert.equal(modal,true);
-    console.log('PASS: international times, DST daily rows, domestic/overseas city labels, Maps and country labels at 320/360/480/1280px, mobile stacked, no overflow, detail modal');
+    console.log('PASS: international times, DST daily rows, domestic/overseas city labels, Maps and country labels at 320/360/480/1280px, mobile stacked, no overflow');
     await call('Browser.close');
   } finally { if(socket) socket.close(); if(browser.exitCode===null) browser.kill(); }
 }
