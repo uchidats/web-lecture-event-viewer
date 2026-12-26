@@ -141,5 +141,5 @@
   }
 
   root.HotelSearch = { KEY, defaultStay, googleHotelsUrl, searchAreas, placeName, isDomestic, loadPreference, savePreference, open,
-    toTime, addDays, daysBetween, today, varint }; // 2行目は flight-search.js でも使う
+    toTime, addDays, daysBetween, today, varint, transitUrl }; // 2行目は flight-search.js と transport-search.js でも使う
 })(typeof window !== 'undefined' ? window : globalThis);

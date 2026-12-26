@@ -2570,7 +2570,7 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
         ${event.tags.map(t => `<span class="tag-item">#${escapeHtml(t)}</span>`).join("")}
       </div>` : ''}
 
-      <!-- 下段: 操作ボタン (カレンダーに追加 / 近くのホテル / 航空券 / 公式申込ページ) -->
+      <!-- 下段: 操作ボタン (カレンダーに追加 / 近くのホテル / 航空券(海外) / 交通(国内) / 公式申込ページ) -->
       <div class="card-actions-row">
         <span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText).replace(/^Google Calendar (?=未)/, 'Google <span class="card-action-full">Calendar </span>')}</span>
         <!-- 1. カレンダーに追加 -->
@@ -2610,6 +2610,14 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
           航空券
         </button>` : ''}
 
+        ${canSearchTransport(event) ? `
+        <button type="button" class="btn btn-outline" data-action="find-transport" title="会場までの新幹線・電車と飛行機をGoogleで探す">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="3" width="14" height="14" rx="3"></rect><path d="M5 11h14"></path><path d="M9 14h.01"></path><path d="M15 14h.01"></path><path d="m8 17-2 4"></path><path d="m16 17 2 4"></path>
+          </svg>
+          交通
+        </button>` : ''}
+
         ${hasConferenceTitleLink || !safeAbstractUrl(event.officialUrl) ? '' : `
         <!-- 2. 公式申込ページ (別タブで開く)。URLが分からないときは出さない -->
         <a href="${escapeHtml(event.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-official" title="公式サイト・事前参加登録ページへ">
@@ -2630,13 +2638,23 @@ function getUpcomingDeadlines(event) {
 /** ホテル検索の対象エリア。学会以外、会場未定、宿泊する日が残っていない学会は空。 */
 function getHotelSearchAreas(event) {
   if (!event.isConference || isConferenceEnded(event) || typeof HotelSearch === "undefined" || !HotelSearch.defaultStay(event)) return [];
+  return HotelSearch.searchAreas(event, getPhysicalVenueNames(event), venueMaster);
+}
+
+/** 決まっている会場の名前。オンラインと未定は除く。 */
+function getPhysicalVenueNames(event) {
   const names = Array.isArray(event.venues) && event.venues.length ? event.venues.map(venue => venue.name) : [getEventVenueName(event)];
-  return HotelSearch.searchAreas(event, names.filter(isPhysicalVenue), venueMaster);
+  return names.filter(isPhysicalVenue);
 }
 
 /** 航空券を探せるのは、開催地の空港が分かっている、これから始まる海外学会。 */
 function canSearchFlights(event) {
   return typeof FlightSearch !== "undefined" && !!FlightSearch.destination(event) && !!FlightSearch.defaultTrip(event);
+}
+
+/** 交通を探せるのは、開催地の都道府県が分かっている、これから始まる国内学会。会場は未定でもよい。 */
+function canSearchTransport(event) {
+  return typeof TransportSearch !== "undefined" && !!TransportSearch.location(event) && !!TransportSearch.defaultTrip(event);
 }
 
 /**
@@ -2665,6 +2683,9 @@ function attachCardActionListeners(container = elements.eventList) {
 
     // 航空券
     card.querySelector('[data-action="find-flight"]')?.addEventListener("click", () => FlightSearch.open(event));
+
+    // 交通
+    card.querySelector('[data-action="find-transport"]')?.addEventListener("click", () => TransportSearch.open(event, getPhysicalVenueNames(event)));
 
     // 学会カードの参加予定3状態（yesは旧参加あり互換）
     const choiceButtons = card.querySelectorAll('[data-action="attend-choice"]');

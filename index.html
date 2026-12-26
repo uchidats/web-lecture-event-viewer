@@ -610,6 +610,67 @@
     </div>
   </dialog>
 
+  <!-- 国内学会の交通（Googleマップの乗換案内とGoogleフライトを開く） -->
+  <dialog id="transport-search-modal" class="custom-dialog" aria-labelledby="transport-search-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div class="dialog-title-wrapper" style="color: #0284c7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="3" width="14" height="14" rx="3"></rect><path d="M5 11h14"></path><path d="M9 14h.01"></path><path d="M15 14h.01"></path><path d="m8 17-2 4"></path><path d="m16 17 2 4"></path>
+          </svg>
+          <h3 id="transport-search-title">交通</h3>
+        </div>
+        <button type="button" id="close-transport-search" class="close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="hotel-search-event"><strong id="transport-search-event"></strong><span id="transport-search-period"></span></p>
+        <div class="hotel-search-fields flight-search-fields">
+          <label>出発地<select id="transport-origin"></select></label>
+          <label class="transport-rail-only">出発駅<input type="text" id="transport-station" maxlength="40" autocomplete="off"></label>
+          <div class="transport-wide transport-rail-only">
+            <label id="transport-to-choice">行き先<select id="transport-to"></select></label>
+            <div id="transport-to-one" class="flight-destination">行き先<span id="transport-to-name"></span></div>
+          </div>
+        </div>
+        <fieldset id="transport-go-choice" class="flight-return-choice">
+          <legend>行き方</legend>
+          <label><input type="radio" name="transport-go" id="transport-go-evening"> 前日に出発 <span id="transport-go-evening-date"></span></label>
+          <label><input type="radio" name="transport-go" id="transport-go-morning"> 当日の朝に到着 <span id="transport-go-morning-date"></span></label>
+        </fieldset>
+        <details id="transport-times">
+          <summary>日時を変える</summary>
+          <div class="hotel-search-fields flight-search-fields">
+            <label>行きの日<input type="date" id="transport-go-date"></label>
+            <label class="transport-rail-only"><span id="transport-go-time-label">出発時刻</span><input type="time" id="transport-go-time"></label>
+            <label>帰りの日<input type="date" id="transport-back-date"></label>
+            <label class="transport-rail-only">会場を出る時刻<input type="time" id="transport-back-time"></label>
+          </div>
+        </details>
+        <p id="transport-search-error" class="hotel-search-error" role="alert" hidden>行きは今日以降、帰りは行きより後の日時を選んでください。</p>
+        <section id="transport-rail" class="transport-section" aria-labelledby="transport-rail-title">
+          <h4 id="transport-rail-title">新幹線・電車</h4>
+          <p id="transport-rail-times" class="transport-note"></p>
+          <div class="transport-links">
+            <a id="transport-rail-go" class="btn btn-primary hotel-area-link" target="_blank" rel="noopener noreferrer">行きの経路を見る</a>
+            <a id="transport-rail-back" class="btn btn-primary hotel-area-link" target="_blank" rel="noopener noreferrer">帰りの経路を見る</a>
+          </div>
+          <p id="transport-rail-estimate" class="hotel-search-error" hidden></p>
+          <p id="transport-ticket-note" class="transport-note"></p>
+          <p class="transport-note">Googleマップが開きます。日時が反映されないときは、<a id="transport-rail-plain" target="_blank" rel="noopener noreferrer">日時なしの経路</a>をご利用ください。</p>
+        </section>
+        <section id="transport-flight" class="transport-section" aria-labelledby="transport-flight-title">
+          <h4 id="transport-flight-title">飛行機</h4>
+          <p id="transport-flight-route" class="transport-note"></p>
+          <a id="transport-flight-link" class="btn btn-primary hotel-area-link" target="_blank" rel="noopener noreferrer">Googleフライトで見る</a>
+          <p id="transport-flight-far" class="hotel-search-error" hidden></p>
+        </section>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="dismiss-transport-search" class="btn btn-secondary">閉じる</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- 非表示にした学会の管理モーダルダイアログ -->
   <dialog id="hidden-conferences-modal" class="custom-dialog">
     <div class="dialog-content">
@@ -730,6 +791,7 @@
   <script src="calendar-view.js"></script>
   <script src="hotel-search.js"></script>
   <script src="flight-search.js"></script>
+  <script src="transport-search.js"></script>
   <script src="deadline-calendar.js"></script>
   <script src="script.js"></script>
   <script src="firebase-config.js"></script>
