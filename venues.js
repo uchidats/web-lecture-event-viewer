@@ -65,7 +65,20 @@ const venueMaster = {
       "morningCrowdingNotes": []
     },
     "accommodation": {
-      "recommendedAreas": [],
+      "recommendedAreas": [
+        {
+          "name": "京都駅",
+          "access": "地下鉄烏丸線で約20分、徒歩5分",
+          "durationMinutes": {
+            "min": 25,
+            "max": 25
+          },
+          "preferred": true,
+          "reason": "会場周辺は宿が少ない。最寄りの国際会館駅まで乗り換えなし",
+          "sourceUrl": "https://www.icckyoto.or.jp/access/getting_here/",
+          "verifiedAt": "2026-12-26"
+        }
+      ],
       "hotels": []
     }
   },
@@ -88,7 +101,19 @@ const venueMaster = {
       "morningCrowdingNotes": []
     },
     "accommodation": {
-      "recommendedAreas": [],
+      "recommendedAreas": [
+        {
+          "name": "大阪駅",
+          "access": "バスで約15分、下車すぐ",
+          "durationMinutes": {
+            "min": 15,
+            "max": 15
+          },
+          "reason": "大阪シティバス・中之島ループバスで会場前まで",
+          "sourceUrl": "https://www.gco.co.jp/visitor/access/",
+          "verifiedAt": "2026-12-26"
+        }
+      ],
       "hotels": []
     }
   },
@@ -111,7 +136,17 @@ const venueMaster = {
       "morningCrowdingNotes": []
     },
     "accommodation": {
-      "recommendedAreas": [],
+      "recommendedAreas": [
+        {
+          "name": "三宮駅",
+          "access": "ポートライナーで約10分、市民広場駅から徒歩",
+          "durationMinutes": null,
+          "preferred": true,
+          "reason": "会場周辺は宿が少ない。市民広場駅まで乗り換えなし",
+          "sourceUrl": "https://kobe-cc.jp/ja/visitors/access/",
+          "verifiedAt": "2026-12-26"
+        }
+      ],
       "hotels": []
     }
   },
