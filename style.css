@@ -3224,3 +3224,18 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
 .abstract-link-closed { background: #f1f5f9; border-color: #cbd5e1; color: #475569; }
 .abstract-link-unknown { background: none; border-color: transparent; color: #64748b; padding: 0; font-size: 0.75rem; font-weight: 500; height: auto; }
 .abstract-link-unknown:hover { background: none; color: var(--primary-hover); }
+
+/* 近くのホテル */
+.hotel-search-event {display:flex; flex-direction:column; gap:2px; margin:0 0 14px;}
+.hotel-search-event span {color:#475569; font-size:.85rem;}
+.hotel-search-fields {display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr); gap:10px;}
+.hotel-search-fields label {display:flex; flex-direction:column; gap:4px; min-width:0; font-size:.8rem; font-weight:600; color:#334155;}
+.hotel-search-fields input, .hotel-search-fields select {width:100%; min-width:0; min-height:40px; box-sizing:border-box; padding:6px 8px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#fff; font:inherit; font-size:1rem; font-weight:400;}
+.hotel-check-out {margin:6px 0 10px; color:#475569; font-size:.85rem;}
+.hotel-business-row {display:flex; align-items:center; gap:8px; min-height:36px; font-size:.9rem; cursor:pointer;}
+.hotel-business-row[hidden] {display:none;}
+.hotel-area-list {display:flex; flex-direction:column; gap:12px; margin:10px 0 14px; padding:0; list-style:none;}
+.hotel-area-link {display:flex; min-height:44px; box-sizing:border-box; white-space:normal; text-align:center;}
+.hotel-area-note {display:block; margin-top:4px; color:#475569; font-size:.85rem;}
+.hotel-search-error {margin:0 0 10px; color:#b45309; font-size:.85rem;}
+.hotel-search-notes {margin:0; padding-left:1.2em; color:#475569; font-size:.8rem; line-height:1.7;}

@@ -513,6 +513,43 @@
     </div>
   </dialog>
 
+  <!-- 会場周辺のホテル検索（Googleホテルを開く） -->
+  <dialog id="hotel-search-modal" class="custom-dialog" aria-labelledby="hotel-search-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div class="dialog-title-wrapper" style="color: #0284c7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"></path><path d="M3 16h18"></path><path d="M5 10V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v4"></path>
+          </svg>
+          <h3 id="hotel-search-title">近くのホテル</h3>
+        </div>
+        <button type="button" id="close-hotel-search" class="close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <p class="hotel-search-event"><strong id="hotel-search-event"></strong><span id="hotel-search-period"></span></p>
+        <div class="hotel-search-fields">
+          <label>チェックイン<input type="date" id="hotel-check-in"></label>
+          <label>泊数<select id="hotel-nights"></select></label>
+          <label>人数<select id="hotel-adults"></select></label>
+        </div>
+        <p id="hotel-check-out" class="hotel-check-out"></p>
+        <label id="hotel-business-row" class="hotel-business-row"><input type="checkbox" id="hotel-business"> ビジネスホテルに絞る</label>
+        <p id="hotel-search-error" class="hotel-search-error" role="alert" hidden>チェックイン日は今日以降の日付を選んでください。</p>
+        <ul id="hotel-area-list" class="hotel-area-list"></ul>
+        <p id="hotel-far-note" class="hotel-search-error" hidden>10か月より先の日程は、料金がまだ表示されないことがあります。</p>
+        <ul class="hotel-search-notes">
+          <li>Googleホテルで、評価4.0以上の宿を安い順に表示します。</li>
+          <li>一部の宿は2名の料金で表示されます。「1泊1名で」の表示をご確認ください。</li>
+          <li>スマートフォンでは、ビジネスホテル以外の宿も表示されることがあります。</li>
+          <li>清潔さは、宿の詳細画面のクチコミで確認できます。</li>
+        </ul>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="dismiss-hotel-search" class="btn btn-secondary">閉じる</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- 非表示にした学会の管理モーダルダイアログ -->
   <dialog id="hidden-conferences-modal" class="custom-dialog">
     <div class="dialog-content">
@@ -631,6 +668,7 @@
   <script src="vendor/fullcalendar-6.1.21/ja.global.min.js"></script>
   <script src="japan-holidays.js"></script>
   <script src="calendar-view.js"></script>
+  <script src="hotel-search.js"></script>
   <script src="script.js"></script>
   <script src="firebase-config.js"></script>
   <script src="firebase-auth.js"></script>

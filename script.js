@@ -2598,6 +2598,14 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
           <span class="card-action-full">${effective.isAdding ? "カレンダーに追加中…" : "カレンダーに追加"}</span><span class="card-action-mobile">${effective.isAdding ? "追加中…" : "追加"}</span>
         </button>
 
+        ${getHotelSearchAreas(event).length ? `
+        <button type="button" class="btn btn-outline" data-action="find-hotel" title="会期中の会場周辺のホテルをGoogleホテルで探す">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"></path><path d="M3 16h18"></path><path d="M5 10V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v4"></path>
+          </svg>
+          <span class="card-action-full">近くのホテル</span><span class="card-action-mobile">ホテル</span>
+        </button>` : ''}
+
         ${hasConferenceTitleLink ? '' : `
         <!-- 2. 案内PDF -->
         <button class="btn btn-outline" data-action="view-pdf" title="案内チラシ・抄録PDFを表示">
@@ -2621,6 +2629,13 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
   `;
 }
 
+/** ホテル検索の対象エリア。学会以外、会場未定、宿泊する日が残っていない学会は空。 */
+function getHotelSearchAreas(event) {
+  if (!event.isConference || isConferenceEnded(event) || typeof HotelSearch === "undefined" || !HotelSearch.defaultStay(event)) return [];
+  const names = Array.isArray(event.venues) && event.venues.length ? event.venues.map(venue => venue.name) : [getEventVenueName(event)];
+  return HotelSearch.searchAreas(event, names.filter(isPhysicalVenue), venueMaster);
+}
+
 /**
  * カード内ボタンクリック時のイベントリスナー登録
  */
@@ -2640,6 +2655,12 @@ function attachCardActionListeners(container = elements.eventList) {
     const calBtn = card.querySelector('[data-action="add-calendar"]');
     if (calBtn) {
       calBtn.addEventListener("click", () => addToCalendar(event));
+    }
+
+    // 近くのホテル
+    const hotelBtn = card.querySelector('[data-action="find-hotel"]');
+    if (hotelBtn) {
+      hotelBtn.addEventListener("click", () => HotelSearch.open(event, getHotelSearchAreas(event)));
     }
 
     // 学会カードの参加予定3状態（yesは旧参加あり互換）

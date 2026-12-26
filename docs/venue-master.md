@@ -43,7 +43,7 @@ durationMinutes: { min, max }, notes, sourceUrl, verifiedAt }` とする。
 交通手段は `walk / train / subway / bus / taxi` 等の文字列。
 
 タクシー目安は `{ origin, fare: { min, max, currency }, durationMinutes,
-notes, sourceUrl, verifiedAt }`。宿泊エリアは `{ name, reason, sourceUrl, verifiedAt }`。
+notes, sourceUrl, verifiedAt }`。宿泊エリアは `{ name, access, durationMinutes, reason, sourceUrl, verifiedAt }`（[hotel-search.md](hotel-search.md)）。
 ホテルは `{ hotelId, name, area, categories, officialUrl, sourceUrl, verifiedAt }`。
 categories は `luxury / business / budget / walkable / airportAccess` の複数指定を可能にする。
 診療科固有のおすすめは共通マスターに混在させない。
@@ -51,7 +51,7 @@ categories は `luxury / business / budget / walkable / airportAccess` の複数
 アクセス・おすすめ宿泊情報は初期状態では未調査の空配列 / null。
 調査済みデータを追加する際は公式情報の sourceUrl と確認日（YYYY-MM-DD）を記録する。
 空配列は「駅・ホテルが存在しない」という意味ではない。
-今回、交通・ホテルの案内UIは追加しない。
+宿泊エリアは「近くのホテル」で使う。交通の案内UIはない。
 
 ## 試験導入
 
