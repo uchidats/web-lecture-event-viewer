@@ -1,7 +1,66 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T01:27:08.737Z",
+  "updatedAt": "2026-12-26T01:10:39.386Z",
   "snapshots": [
+    {
+      "id": "rb-conf-jp-perimetry-2027-2026-12-26T01-10-16-792Z",
+      "eventId": "conf-jp-perimetry-2027",
+      "eventName": "第16回日本視野画像学会学術集会",
+      "timestamp": "2026-12-26T01:10:16.792Z",
+      "status": "applied",
+      "beforeValues": {
+        "abstractSubmission.startDate": null,
+        "abstractSubmission.deadline": null,
+        "abstractSubmission.url": null,
+        "abstractSubmission.timeZone": null,
+        "abstractSubmission.status": "unknown"
+      },
+      "afterValues": {
+        "abstractSubmission.startDate": "2026-11-25",
+        "abstractSubmission.deadline": "2027-02-10",
+        "abstractSubmission.url": "https://www.ganki.jp/jips2027/abstracts.html",
+        "abstractSubmission.timeZone": "Asia/Tokyo",
+        "abstractSubmission.status": "open"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2026-11-25",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-02-10",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://www.ganki.jp/jips2027/abstracts.html",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "open",
+          "severity": "medium"
+        }
+      ],
+      "evidence": {
+        "url": "https://www.ganki.jp/jips2027/",
+        "sourceQuality": "official_event_page",
+        "confidence": 0.98,
+        "reason": "The official conference page confirms the 16th annual meeting with day 1 on 2027-06-05 and provides the abstract submission period (2026-11-25 to 2027-02-10)."
+      }
+    },
     {
       "id": "rb-conf-jp-ringan-2027-2026-12-25T01-22-09-077Z",
       "eventId": "conf-jp-ringan-2027",

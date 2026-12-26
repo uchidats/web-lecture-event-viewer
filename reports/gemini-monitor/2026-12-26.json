@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T01:09:25.294Z",
+  "mode": "production_apply",
+  "isApplyMode": true,
+  "description": "Gemini 3.8 Flash Daily Conference Monitor Report (Production Auto-Apply Enabled)",
+  "metrics": {
+    "totalEvents": 90,
+    "monitoredToday": 18,
+    "skippedNotDue": 50,
+    "skippedEnded": 18,
+    "urlDiscoveryChecks": 0,
+    "urlDiscovered": 0,
+    "httpFetched": 18,
+    "hashUnchangedSkipped": 9,
+    "geminiCalls": 7,
+    "noChange": 12,
+    "wouldAutoUpdate": 1,
+    "autoAppliedCount": 1,
+    "adminAppliedCount": 0,
+    "rollbackCount": 0,
+    "needsReview": 3,
+    "insufficientEvidence": 0,
+    "adminVisibleCount": 2,
+    "massChangeSafeguardTriggered": false,
+    "deadlineStatuses": {
+      "unavailable": 3,
+      "unpublished": 1,
+      "link-not-found": 4,
+      "extraction-failed": 4,
+      "not-applicable": 1
+    },
+    "fetchErrors": 2,
+    "unresolvedCount": 1,
+    "recheckedCount": 0
+  },
+  "adminVisibleItems": [
+    {
+      "verified": false,
+      "eventId": "conf-jp-iscev-2027",
+      "eventName": "第73回 日本臨床視覚電気生理学会",
+      "action": "needs_review",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.congre.co.jp/73jscev/",
+      "reason": "参加登録期間の読み取りが一致しないため（早期参加登録、後期参加登録）",
+      "structuredReason": {
+        "code": "guarded_change",
+        "detail": "参加登録期間の読み取りが一致しないため（早期参加登録、後期参加登録）"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": {
+            "version": 2,
+            "type": "domestic",
+            "timeZone": "Asia/Tokyo",
+            "periods": [
+              {
+                "label": "早期参加登録",
+                "start": "2026-10-19T12:00",
+                "deadline": "2027-01-15T12:00",
+                "category": "early",
+                "advanceEligible": true,
+                "sourceUrl": "https://www.congre.co.jp/73jscev/registration.html"
+              },
+              {
+                "label": "後期参加登録",
+                "start": "2027-01-19T12:00",
+                "deadline": "2027-03-13T15:00",
+                "category": "regular",
+                "advanceEligible": null,
+                "sourceUrl": "https://www.congre.co.jp/73jscev/registration.html"
+              }
+            ]
+          },
+          "severity": "medium",
+          "validationReason": "参加登録期間の読み取りが一致しないため（早期参加登録、後期参加登録）"
+        }
+      ],
+      "priorityScore": 226,
+      "daysUntil": 76,
+      "timestamp": "2026-12-26T01:09:25.294Z",
+      "rollbackKey": "rb-conf-jp-iscev-2027"
+    },
+    {
+      "verified": false,
+      "eventId": "conf-jp-pediatric-2027",
+      "eventName": "第83回 日本弱視斜視学会総会・第52回 日本小児眼科学会総会",
+      "action": "needs_review",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://jasa-japo2027.jp/",
+      "reason": "AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため",
+      "structuredReason": {
+        "code": "guarded_change",
+        "detail": "AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため; AIの読み取りで演題締切を確認できなかったため"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission.startDate",
+          "before": null,
+          "after": "2026-12-01",
+          "severity": "medium",
+          "validationReason": "AIの読み取りで演題締切を確認できなかったため"
+        },
+        {
+          "field": "abstractSubmission.deadline",
+          "before": null,
+          "after": "2027-02-01T12:00",
+          "severity": "medium",
+          "validationReason": "AIの読み取りで演題締切を確認できなかったため"
+        },
+        {
+          "field": "abstractSubmission.url",
+          "before": null,
+          "after": "https://jasa-japo2027.jp/endai.html",
+          "severity": "medium",
+          "validationReason": "AIの読み取りで演題締切を確認できなかったため"
+        },
+        {
+          "field": "abstractSubmission.timeZone",
+          "before": null,
+          "after": "Asia/Tokyo",
+          "severity": "medium",
+          "validationReason": "AIの読み取りで演題締切を確認できなかったため"
+        },
+        {
+          "field": "abstractSubmission.status",
+          "before": "unknown",
+          "after": "open",
+          "severity": "medium",
+          "validationReason": "AIの読み取りで演題締切を確認できなかったため"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 174,
+      "timestamp": "2026-12-26T01:09:25.294Z",
+      "rollbackKey": "rb-conf-jp-pediatric-2027"
+    }
+  ],
+  "deferredReviewCount": 0,
+  "deferredReviewItems": [],
+  "unresolvedItems": [
+    {
+      "verified": false,
+      "eventId": "conf-jp-presbyopia-2027",
+      "eventName": "第5回 日本老視学会学術総会",
+      "action": "needs_review",
+      "severity": "none",
+      "confidence": 0.95,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.rousi.jp/jps5",
+      "reason": "abstract-invalid-date",
+      "structuredReason": {
+        "code": "unconfirmed_abstract_change",
+        "detail": "abstract-invalid-date"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission",
+          "before": {
+            "status": "unknown",
+            "startDate": null,
+            "deadline": "2026-10-20T12:00",
+            "url": "https://www.rousi.jp/jps5-abstract",
+            "timeZone": "Asia/Tokyo"
+          },
+          "after": null,
+          "sourceUrl": "https://www.rousi.jp/jps5-abstract",
+          "validationReason": "abstract-invalid-date"
+        }
+      ],
+      "priorityScore": 184,
+      "daysUntil": 21,
+      "timestamp": "2026-12-26T01:09:25.294Z"
+    }
+  ],
+  "recheckItems": [],
+  "wouldAutoUpdateCount": 1,
+  "wouldAutoUpdateSummary": [
+    {
+      "eventId": "conf-jp-perimetry-2027",
+      "eventName": "第16回日本視野画像学会学術集会",
+      "changes": [
+        "abstractSubmission.startDate: null -> 2026-11-25",
+        "abstractSubmission.deadline: null -> 2027-02-10",
+        "abstractSubmission.url: null -> https://www.ganki.jp/jips2027/abstracts.html",
+        "abstractSubmission.timeZone: null -> Asia/Tokyo",
+        "abstractSubmission.status: unknown -> open"
+      ],
+      "confidence": 0.98
+    }
+  ],
+  "batchApplyResult": {
+    "success": true,
+    "appliedCount": 1,
+    "appliedEvents": [
+      {
+        "eventId": "conf-jp-perimetry-2027",
+        "eventName": "第16回日本視野画像学会学術集会",
+        "appliedFields": [
+          "abstractSubmission.startDate",
+          "abstractSubmission.deadline",
+          "abstractSubmission.url",
+          "abstractSubmission.timeZone",
+          "abstractSubmission.status"
+        ],
+        "fieldChanges": [
+          {
+            "field": "abstractSubmission.startDate",
+            "before": null,
+            "after": "2026-11-25",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.deadline",
+            "before": null,
+            "after": "2027-02-10",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.url",
+            "before": null,
+            "after": "https://www.ganki.jp/jips2027/abstracts.html",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.timeZone",
+            "before": null,
+            "after": "Asia/Tokyo",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.status",
+            "before": "unknown",
+            "after": "open",
+            "severity": "medium"
+          }
+        ],
+        "source": "gemini_high_confidence"
+      }
+    ],
+    "reviewItems": [],
+    "mode": "production",
+    "heldEvents": []
+  }
+}

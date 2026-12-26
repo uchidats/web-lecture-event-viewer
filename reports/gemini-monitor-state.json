@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": "2026-12-25T01:18:41.959Z",
+  "lastRun": "2026-12-26T01:09:25.294Z",
   "sources": {
     "oph-001": {
       "url": "https://convention.jtbcom.co.jp/80ringan/index.html",
@@ -102,93 +102,100 @@
     },
     "conf-jp-surgery-2027": {
       "url": "https://50.jsos.jp/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
-      "normalizedHash": "5b43fa84b16c108963483072286f1e58997b0f99c70fcef5067193b45dad2ed9",
+      "normalizedHash": "ac4f99a2afab0c5711fa3a01cbc34de6d32f99cb3717350003aa5577d21a8321",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "conf-jp-cornea-2027": {
       "url": "https://www.okinawa-congre.co.jp/cornea2027/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "f1304d2cdb3eb21e945311d0478e37f095a23d4b69fbd45917dff4d08163e48a",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "conf-jp-eyelid-2027": {
       "url": "https://convention.jtbcom.co.jp/gigan38/index.html",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "332e1d240a8a09863e6b675ec1f7b48db16f4254570e561b24b41e93046fae13",
       "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "conf-jp-diabetic-2027": {
       "url": "https://convention.jtbcom.co.jp/jsod33/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "6f0a66f811c50333f86a40594956f28fe8e0cbffa214588772e10a5b97c27b13",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "conf-jp-iscev-2027": {
       "url": "https://www.congre.co.jp/73jscev/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
-      "normalizedHash": "bbb78b2716073ebd5a9051776f4e5826ac2e7409d64ad842de408648f4cbb345",
-      "lastGeminiDecision": "safe_auto_update",
+      "normalizedHash": "9eb5b727a97884c13aa933e905f48d5173c7d5ac08a8c3199afab80f5aa694b2",
+      "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
-      "deadlineObservations": [],
+      "nextCheckDate": "2026-12-27",
+      "deadlineObservations": [
+        {
+          "url": "https://www.congre.co.jp/73jscev/cfa.html",
+          "reason": "abstract-extraction-failed",
+          "field": "abstractSubmission",
+          "category": "extraction-failed"
+        }
+      ],
       "lastUpdateOutcome": "held"
     },
     "conf-int-apao-2027": {
       "url": "https://2027.apaophth.org/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
-      "normalizedHash": "25d78065a761d6ea3b37cd72fd8671a7a71fe8d81ebb53afe9f328fed20ffc43",
+      "normalizedHash": "db1b9f729c44c7896fa40a8d51d74d9f64f062475163f8e80f2b63a7278f355d",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "conf-int-fujiretina-2027": {
       "url": "https://convention.jtbcom.co.jp/fujiretina/index.html",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "088609af3f2ff32821b39e16d41972844722a09ac150465c59505f34c99c37f1",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "oph-011": {
       "url": "https://convention.jtbcom.co.jp/131jos/index.html",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "297f9a88ce5bab20b49cc456d823fa1cde3f77d89c0c3d1695bcdea02c746074",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": []
     },
     "oph-014": {
       "url": "https://site2.convention.co.jp/jgs2027/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "83e690c1bf1d42eb5557a5b55a2fd7e89210b6038d9f9b0faeadd6033bedbdbe",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "url": "https://site2.convention.co.jp/jgs2027/resitration/",
@@ -207,12 +214,12 @@
     },
     "conf-int-wgc-2027": {
       "url": "https://worldglaucomacongress.org/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "668cda2e1a3521df12d159c87671ba29c66cd7fb16b2a4b57e45f1130c341ed4",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "url": "https://worldglaucomacongress.org/",
@@ -266,12 +273,12 @@
     },
     "conf-int-apacrs-2027": {
       "url": "https://apacrs2027.org/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "b0b0d9e29acd89feb970eb83de87664a0bb3f9e2fd1404f5ef7375f17053a345",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "url": "https://apacrs2027.org/",
@@ -289,12 +296,12 @@
     },
     "conf-jp-perimetry-2027": {
       "url": "https://www.ganki.jp/jips2027/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "863dffb099cd3e4ac3aa01a542d0d0d4731a8c654772ff3f4c0735caaae94d8e",
       "lastGeminiDecision": "safe_auto_update",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "url": "https://www.ganki.jp/jips2027/participants.html",
@@ -304,16 +311,20 @@
           "category": "unavailable"
         }
       ],
-      "lastUpdateOutcome": "held"
+      "lastUpdateOutcome": "applied",
+      "rechecks": [
+        "2027-01-25",
+        "2027-01-27"
+      ]
     },
     "conf-jp-jsoprs-2027": {
       "url": "https://orbit-cs.net/jsoprs2027/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "6168b204e3a390d04c614502863c6e6f774c1b8fa0f1a140458d425b83480997",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "url": "https://orbit-cs.net/jsoprs2027/registration.html",
@@ -327,23 +338,23 @@
     },
     "conf-jp-pediatric-2027": {
       "url": "https://jasa-japo2027.jp/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
       "normalizedHash": "6ce222ec48200e78b178a9d6b412b0224e3110867926022a6e3a2ca1f1933b73",
-      "lastGeminiDecision": "safe_auto_update",
+      "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [],
       "lastUpdateOutcome": "held"
     },
     "conf-int-soe-2027": {
       "url": "https://soe2027.soevision.org/",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
-      "normalizedHash": "316386543f0e669ac2ad96aafe28e033ebd3577c1d7aac7244a18c227a4e293f",
+      "normalizedHash": "a1c368b8eaa9864b7634e3277dfafe1f54adef5e5b46eaa55659f4f650593cc3",
       "lastGeminiDecision": "no_change",
       "lastGeminiConfidence": 0.98,
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "url": "https://soe2027.soevision.org/registration/",
@@ -1701,10 +1712,10 @@
       "nextCheckDate": "2026-10-12"
     },
     "conf-int-ascrs-2027": {
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 0,
       "lastError": "bot-protected",
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1714,10 +1725,10 @@
       ]
     },
     "oph-012": {
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 0,
       "lastError": "bot-protected",
-      "nextCheckDate": "2026-12-26",
+      "nextCheckDate": "2026-12-27",
       "deadlineObservations": [
         {
           "category": "unavailable",
@@ -1802,12 +1813,12 @@
         }
       ],
       "url": "https://www.rousi.jp/jps5",
-      "lastChecked": "2026-12-25",
+      "lastChecked": "2026-12-26",
       "lastHttpStatus": 200,
-      "normalizedHash": "f7d932df151a4a05e5a74b32d204bec794996fa8ee967057d204241c5b332409",
+      "normalizedHash": "c9e03dc84e0dc645bb4c231386b2a4ca22352a509d9ced3c47ff45e131181ed6",
       "lastGeminiDecision": "needs_review",
       "lastGeminiConfidence": 0.95,
-      "nextCheckDate": "2026-12-26"
+      "nextCheckDate": "2026-12-27"
     }
   }
 }

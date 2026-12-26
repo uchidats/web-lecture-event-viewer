@@ -2214,10 +2214,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
     "note": "",
     "abstractSubmission": {
-      "status": "unknown",
-      "startDate": null,
-      "deadline": null,
-      "url": null
+      "status": "open",
+      "startDate": "2026-11-25",
+      "deadline": "2027-02-10",
+      "url": "https://www.ganki.jp/jips2027/abstracts.html",
+      "timeZone": "Asia/Tokyo"
     },
     "calendarStatus": {
       "google": {
