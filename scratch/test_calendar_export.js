@@ -58,6 +58,8 @@ assert.equal(view(iois, '2027-04-10T12:00+09:00'), '事前参加登録：4月1�
 const ended = { ...iois, registration: { type: 'domestic', timeZone: 'Asia/Tokyo', periods: [
   { label: '事前通常登録', start: '2026-08-21', deadline: '2026-11-19', category: 'regular', advanceEligible: true },
   { label: '当日登録', start: '2026-12-25', deadline: '2027-01-31', category: 'onsite', advanceEligible: false }] } };
-assert.equal(view(ended, '2026-12-24T12:00+09:00'), '事前参加登録：11月19日 締切済当日登録：2026年12月25日開始／2027年1月31日締切');
-assert.equal(view(ended, '2026-12-26T12:00+09:00'), '事前参加登録：11月19日 締切済当日登録：受付中／1月31日締切', 'A closed advance registration stays marked as ended');
+assert.equal(view(ended, '2026-12-24T12:00+09:00'), '事前参加登録：11月19日 締切済');
+assert.equal(view(ended, '2026-12-26T12:00+09:00'), '事前参加登録：11月19日 締切済', 'A closed advance registration stays marked as ended');
+const nextYear = { ...ended, registration: { ...ended.registration, periods: [ended.registration.periods[0], { ...ended.registration.periods[1], label: '後期登録', category: 'regular', advanceEligible: null }] } };
+assert.equal(view(nextYear, '2026-12-24T12:00+09:00'), '事前参加登録：11月19日 締切済後期登録：2026年12月25日開始／2027年1月31日締切');
 console.log(`PASS: calendar export covers the whole period of ${allDay} conferences; escaping, folding, open-ended registration`);
