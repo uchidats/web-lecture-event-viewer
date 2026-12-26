@@ -2481,7 +2481,30 @@ const sampleEvents = [
     ],
     "description": "プレミアム眼内レンズ、有水晶体眼内レンズ(ICL)、難症例白内障手術。",
     "isConference": true,
-    "conferenceChair": "神谷 和孝（昭和医科大学）"
+    "conferenceChair": "神谷 和孝（昭和医科大学）",
+    "registration": {
+      "version": 2,
+      "type": "domestic",
+      "timeZone": "Asia/Tokyo",
+      "periods": [
+        {
+          "label": "早期登録",
+          "start": "2026-12-04T00:00",
+          "deadline": "2027-04-05T15:00",
+          "category": "early",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.kwcs.jp/42jscrs/reg.html"
+        },
+        {
+          "label": "通常登録",
+          "start": "2027-06-07T09:00",
+          "deadline": "2027-06-27T12:00",
+          "category": "regular",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.kwcs.jp/42jscrs/reg.html"
+        }
+      ]
+    }
   },
   {
     "id": "conf-jp-myopia-2027",
@@ -2562,10 +2585,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
     "note": "日本開催 / 国内眼炎症・感染症関連学会併催",
     "abstractSubmission": {
-      "status": "unknown",
+      "status": "open",
       "startDate": null,
-      "deadline": null,
-      "url": null
+      "deadline": "2027-01-15",
+      "url": "https://www.iois.info/page.php?edi_id=1724",
+      "timeZone": "Asia/Tokyo"
     },
     "calendarStatus": {
       "google": {
