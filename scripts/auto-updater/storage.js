@@ -82,7 +82,7 @@ const checks = [
     'scripts/gemini-monitor/applier.js', 'scripts/gemini-monitor/monitor.js', 'scripts/run-gemini-monitor.js',
     'scripts/gemini-monitor/google-url-discoverer.js', 'scripts/gemini-monitor/change-filter.js', 'scripts/gemini-monitor/safety-gate.js',
     'scripts/gemini-monitor/notification-policy.js', 'scripts/send-gemini-monitor-notification.js'].map(file => ['--check', file]),
-  ['scratch/test_deadline_review_policy.js'], ['scratch/test_ended_conferences.js'], ['scratch/test_calendar_ended_visibility.js'], ['scratch/test_conference_history.js'], ['scratch/test_domestic_conference_chairs.js'],
+  ['scratch/test_live_calendar_only.js'], ['scratch/test_deadline_review_policy.js'], ['scratch/test_ended_conferences.js'], ['scratch/test_calendar_ended_visibility.js'], ['scratch/test_conference_history.js'], ['scratch/test_domestic_conference_chairs.js'],
   ['scratch/test_venue_master.js'], ['scratch/test_multiple_venues.js'], ['scratch/test_multiple_venues_updater.js'], ['scratch/test_comprehensive_regression.js'],
   ['scratch/test_abstract_submission.js'], ['scratch/test_abstract_deadline_boundaries.js'], ['scratch/test_auto_updater.js'],
   ['scratch/test_brand_storage.js'], ['scratch/test_companies.js'], ['scratch/test_time_zones.js'],

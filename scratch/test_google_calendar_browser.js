@@ -62,10 +62,12 @@ async function main() {
     const moduleSource=fs.readFileSync(path.join(root,'google-calendar.js'),'utf8').replace('const config = typeof GOOGLE_CALENDAR_CONFIG !== "undefined" ? GOOGLE_CALENDAR_CONFIG : {};','const config = {clientId:"browser-test"};');
     await evaluate(`document.querySelectorAll('#google-calendar-connection button').forEach(button=>button.replaceWith(button.cloneNode(true))); window.google={accounts:{oauth2:{initTokenClient:options=>({requestAccessToken:()=>options.callback({access_token:'test',expires_in:3600})}),hasGrantedAllScopes:()=>true}}}; window.calendarTestRows=[];window.calendarTestCalls=[];window.fetch=async(url,options)=>{calendarTestCalls.push({url,method:options.method});if(options.method==='POST'&&window.calendarTestFailure)return {ok:false,status:calendarTestFailure,json:async()=>({error:{message:'Mock insufficient permissions',code:calendarTestFailure}})};if(options.method==='POST')window.insertedFixture={id:'new',status:'confirmed',htmlLink:'https://calendar.google.com/calendar/event?eid=mock',...JSON.parse(options.body)};if(url.endsWith('/events/new')&&window.calendarVerifyGate)await calendarVerifyGate;return {ok:true,status:200,json:async()=> options.method==='POST'||url.endsWith('/events/new')?insertedFixture:url.includes('/events?')?{items:calendarTestRows}:{timeZone:'Asia/Tokyo'}};};`);
     await evaluate(moduleSource);
-    await evaluate(`GoogleCalendar.setupUI(()=>{updateRegisteredBadge();renderEvents();}); document.querySelector('input[name="calendarProvider"][value="google"]').click();document.getElementById('google-calendar-connect').click();`);
+    await evaluate(`GoogleCalendar.setupUI(()=>{updateSettingsIndicator();updateRegisteredBadge();renderEvents();}); document.querySelector('input[name="calendarProvider"][value="google"]').click();document.getElementById('google-calendar-connect').click();`);
     assert.equal(await evaluate('GoogleCalendar.connected()'),true);
-    await evaluate(`window.fixture={...sampleEvents.find(e=>!e.isConference&&!e.parentConferenceId),date:'2026-10-15',endDate:undefined,time:'19:00 - 20:00',region:'全国Web'}; state.calendarSettings={calendarProvider:'google',defaultCalendar:'google'};state.events=[fixture]; await GoogleCalendar.ensure([fixture]);renderEvents();`);
+    await evaluate(`window.fixture={...sampleEvents.find(e=>e.isConference&&e.officialUrl),isConference:false,eventOfficialUrl:undefined,date:'2026-10-15',endDate:undefined,time:'19:00 - 20:00',region:'全国Web'}; state.calendarSettings={calendarProvider:'google',defaultCalendar:'google'};state.events=[fixture]; await GoogleCalendar.ensure([fixture]);renderEvents();`);
     assert.equal(await evaluate('computeEffectiveScheduleStatus(fixture).statusKey'),'free');
+    assert.equal(await evaluate(`document.querySelectorAll('.event-card .schedule-badge.free').length`),1);
+    assert.equal(await evaluate('elements.calendarSettingsIndicator.textContent'),'Google連携');
     await evaluate(`calendarTestRows=[{id:'busy',summary:'private fixture',start:{dateTime:'2026-10-15T18:30:00+09:00'},end:{dateTime:'2026-10-15T19:30:00+09:00'}}];GoogleCalendar.refresh();await GoogleCalendar.ensure([fixture]);renderEvents();`);
     assert.equal(await evaluate('computeEffectiveScheduleStatus(fixture).statusKey'),'partial_conflict');
     assert.equal(await evaluate(`document.querySelector('.btn-official').getAttribute('href')`), await evaluate('fixture.officialUrl'));
@@ -84,6 +86,8 @@ async function main() {
     assert.equal(await evaluate(`document.querySelector('.toast-message').textContent`),'Google Calendarへの登録に失敗しました');
     assert.equal(await evaluate(`document.querySelector('[data-action="add-calendar"]').disabled`),false);
     await evaluate(`GoogleCalendar.disconnect(); renderEvents();`);assert.equal(await evaluate('computeEffectiveScheduleStatus(fixture).statusKey'),'unlinked');
+    await delay(100);assert.equal(await evaluate(`document.querySelectorAll('.event-card .schedule-badge').length`),0,'Lost connection is not repeated on cards');
+    assert.equal(await evaluate(`elements.calendarSettingsIndicator.textContent.replace('\\u00a0',' ')`),'Google 未接続');
     assert.equal(await evaluate(`Object.values(localStorage).some(value=>value.includes('private fixture')||value.includes('access_token'))`),false);
     console.log('PASS: browser Google connection UI, four providers, 320-1280px modal, mocked GIS/API, partial conflict, direct registration, disconnect, privacy');
     await call('Browser.close');

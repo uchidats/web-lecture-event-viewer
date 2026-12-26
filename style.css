@@ -3114,6 +3114,20 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
   .card-actions-row .card-action-mobile {display:inline;}
 }
 
+/* スマホのヘッダー: 接続状態まで読めるように、カレンダー設定ボタンを残りの幅いっぱいに取る。入りきらない幅では状態を2行目に送る。 */
+@media (max-width: 700px) {
+  .header-actions {grid-template-columns:minmax(0, 1fr) auto auto;}
+  .header-actions #calendar-settings-btn {flex-wrap:wrap; row-gap:2px;}
+}
+@media (max-width: 480px) {
+  .calendar-label-wide {display:none;}
+}
+@media (max-width: 360px) {
+  .header-actions {column-gap:4px;}
+  .header-actions #calendar-settings-btn svg {display:none;}
+  .header-actions #calendar-settings-btn .setting-active-pill {margin-left:0; padding:1px 2px;}
+}
+
 /* 近くのホテル */
 .hotel-search-event {display:flex; flex-direction:column; gap:2px; margin:0 0 14px;}
 .hotel-search-event span {color:#475569; font-size:.85rem;}
