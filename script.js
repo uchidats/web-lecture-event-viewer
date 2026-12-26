@@ -1252,7 +1252,9 @@ function renderRegistrationHtml(event, today = new Date()) {
     } else if (start) {
       value = `${formatDeadline(period.start, { showTime: false })}開始`;
     }
-    if (!registrationState.next && registrationState.expired && !closed) value += '（事前登録終了）';
+    // 終了日が公表されていない事前登録の期間は、まだ受け付けているので「事前登録終了」としない。
+    const advanceStillOpen = period.advanceEligible === true && period.deadlineTimestamp === null;
+    if (!registrationState.next && registrationState.expired && !closed && !advanceStillOpen) value += '（事前登録終了）';
     return { label, value, closed, urgent };
   }) : [{ label: defaultLabel, value: legacy && !/^(要確認|未確認)$/.test(legacy) ? formatLegacyCardDeadline(legacy, event, {showTime: !/締切済|受付終了/.test(legacy)}) : '未定', closed: /締切済|受付終了/.test(legacy || '') }];
   return rows.map(({ label, value, closed, urgent }) => `<div class="conf-item conf-registration-period"><span class="conf-label">${escapeHtml(label)}：</span><span class="conf-val registration-deadline${closed ? ' closed' : urgent ? ' urgent' : ''}">${escapeHtml(value)}</span></div>`).join('');
@@ -2749,6 +2751,61 @@ function showPdfModal(event) {
 }
 
 /**
+ * カレンダーへ書き出す期間。時刻が確定していない学会は会期全体の終日予定とし、時刻を補わない。
+ * @returns {{allDay: boolean, start: string, end: string}} iCalendar形式。終日の end は最終日の翌日（iCalendarとGoogleの規定）
+ */
+function getCalendarExportPeriod(event) {
+  const range = typeof GoogleCalendar !== "undefined" && GoogleCalendar.eventRange ? GoogleCalendar.eventRange(event) : null;
+  if (range && !range.allDay) {
+    const utc = instant => new Date(instant).toISOString().replace(/[-:]|\.\d{3}/g, "");
+    return {allDay: false, start: utc(range.start), end: utc(range.end)};
+  }
+  const lastDay = parseEventDate(event.endDate || event.date) ?? parseEventDate(event.date);
+  return {allDay: true, start: event.date.replace(/-/g, ""),
+    end: new Date(lastDay + 86400000).toISOString().slice(0, 10).replace(/-/g, "")};
+}
+
+function buildGoogleCalendarTemplateUrl(event) {
+  const {start, end} = getCalendarExportPeriod(event);
+  const details = `${event.description}\n\n主催: ${event.sponsor}\n単位: ${event.credits}\n公式URL: ${event.eventOfficialUrl || event.officialUrl || "未登録"}`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(getEventVenueName(event))}`;
+}
+
+/** RFC 5545: 値の特殊文字をエスケープし、1行を75オクテット以内に折り返す。 */
+function buildIcsData(event, now = new Date()) {
+  const period = getCalendarExportPeriod(event);
+  const escapeText = value => String(value ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  const bytes = char => {const code = char.codePointAt(0); return code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;};
+  const fold = line => {
+    let folded = "", size = 0;
+    for (const char of line) {
+      if (size + bytes(char) > 75) {folded += "\r\n "; size = 1;}
+      folded += char; size += bytes(char);
+    }
+    return folded;
+  };
+  const url = event.eventOfficialUrl || event.officialUrl;
+  const dateType = period.allDay ? ";VALUE=DATE" : "";
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//OphthalConf//OphthalmologyEvent//JA",
+    "CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT",
+    `UID:${event.id}@medconf.jp`,
+    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `SUMMARY:${escapeText(event.title)}`,
+    `DESCRIPTION:${escapeText(`${event.description}\n主催: ${event.sponsor}\n単位: ${event.credits}\n公式: ${url || "未登録"}`)}`,
+    `LOCATION:${escapeText(getEventVenueName(event))}`,
+    `DTSTART${dateType}:${period.start}`,
+    `DTEND${dateType}:${period.end}`,
+    "STATUS:CONFIRMED",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].map(fold).join("\r\n");
+}
+
+/**
  * カレンダー連携処理
  * 設定値 (state.calendarSettings.defaultCalendar) に応じて処理:
  *  - "google": Googleカレンダー予定作成画面を別タブで開く
@@ -2790,38 +2847,9 @@ async function addToCalendar(event) {
     selected = "icloud"; // Disconnected Google and explicit ICS keep the existing export.
   }
 
-  const dateStr = event.date; // YYYY-MM-DD
-  const times = event.time.split("-").map(t => t.trim());
-  const startTimeStr = times[0] ? times[0].replace(/[^0-9:]/g, "") : "19:00";
-  const endTimeStr = times[1] ? times[1].replace(/[^0-9:]/g, "") : "20:30";
-
-  const safeStartTime = startTimeStr.includes(":") ? startTimeStr : "19:00";
-  const safeEndTime = endTimeStr.includes(":") ? endTimeStr : "20:30";
-
-  const startIso = `${dateStr.replace(/-/g, "")}T${safeStartTime.replace(":", "")}00`;
-  const endIso = `${dateStr.replace(/-/g, "")}T${safeEndTime.replace(":", "")}00`;
-
   const dest = selected;
-
-  // Google Calendar URL
-  const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(event.title)}&dates=${startIso}/${endIso}&details=${encodeURIComponent(event.description + "\n\n主催: " + event.sponsor + "\n単位: " + event.credits + "\n公式URL: " + event.officialUrl)}&location=${encodeURIComponent(getEventVenueName(event))}`;
-
-  // iCalendar (.ics) データ
-  const icsData = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//OphthalConf//OphthalmologyEvent//JA",
-    "CALSCALE:GREGORIAN",
-    "BEGIN:VEVENT",
-    `SUMMARY:${event.title}`,
-    `DESCRIPTION:${event.description.replace(/\n/g, " ")} (${event.credits})\\n公式: ${event.officialUrl}`,
-    `LOCATION:${getEventVenueName(event)}`,
-    `DTSTART:${startIso}`,
-    `DTEND:${endIso}`,
-    `STATUS:CONFIRMED`,
-    "END:VEVENT",
-    "END:VCALENDAR"
-  ].join("\r\n");
+  const gCalUrl = buildGoogleCalendarTemplateUrl(event);
+  const icsData = buildIcsData(event);
 
   const downloadIcs = () => {
     const blob = new Blob([icsData], { type: "text/calendar;charset=utf-8" });

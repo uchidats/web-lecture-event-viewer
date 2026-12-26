@@ -1387,6 +1387,10 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
   font-weight: 500;
 }
 
+.card-subtitle:empty {
+  display: none;
+}
+
 .card-desc {
   font-size: 0.82rem;
   color: var(--text-muted);

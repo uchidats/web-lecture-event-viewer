@@ -11,7 +11,7 @@ async function main() {
   const root = path.resolve(__dirname, '..');
   const original = fs.readFileSync(path.join(root, 'events.js'), 'utf8');
   const isolated = fs.mkdtempSync(path.join(os.tmpdir(), 'conference-updater-integration-'));
-  for (const file of ['events.js', 'script.js', 'analytics.js', 'venues.js', 'companies.js', 'index.html', 'style.css', 'conference-sources.js', 'conference-discovery-sources.js', 'review-model.js', 'firestore.rules', 'calendar-view.js', 'japan-holidays.js']) fs.copyFileSync(path.join(root, file), path.join(isolated, file));
+  for (const file of ['events.js', 'script.js', 'analytics.js', 'venues.js', 'companies.js', 'index.html', 'style.css', 'conference-sources.js', 'conference-discovery-sources.js', 'review-model.js', 'firestore.rules', 'calendar-view.js', 'japan-holidays.js', 'google-calendar.js']) fs.copyFileSync(path.join(root, file), path.join(isolated, file));
   for (const dir of ['scripts', 'scratch', 'docs', '.github']) fs.cpSync(path.join(root, dir), path.join(isolated, dir), { recursive: true });
   fs.mkdirSync(path.join(isolated, 'reports'), {recursive: true});
   for (const entry of fs.readdirSync(path.join(root, 'reports'), { withFileTypes: true })) {
@@ -39,7 +39,7 @@ async function main() {
   assert.equal(result.outcome, 'applied', JSON.stringify({ stopReason: result.stopReason, tests: result.tests }));
   assert.ok(result.tests.passed);
   assert.ok(result.tests.results.every(t => t.passed));
-  assert.equal(loadEvents(isolated).events.length, 90);
+  assert.equal(loadEvents(isolated).events.length, 91);
   for(const event of ringan)assert.equal(loadEvents(isolated).events.find(e=>e.id===event.id).title,event.title,'Apply does not restore the abbreviation');
   assert.equal(fs.readFileSync(path.join(isolated, result.backup, 'events.js'), 'utf8'), isolatedBaseline);
   assert.equal(fs.readFileSync(path.join(root, 'events.js'), 'utf8'), original);

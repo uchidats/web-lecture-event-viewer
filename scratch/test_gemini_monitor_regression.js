@@ -44,7 +44,7 @@ async function testAll() {
     assert.ok(!isFormatOnlyTitleChange(apaoTitle, proposal));
   }
   assert.ok(!isFormatOnlyTitleChange('The Congress 2027', 'Congress 2027'));
-  assert.equal(events.length, 90, 'Dataset must contain 90 events');
+  assert.equal(events.length, 91, 'Dataset must contain 91 events');
   const pharmacology=events.find(e=>e.id==='conf-jp-pharmacology-2026');
   assert.equal(pharmacology.title,'第46回 日本眼薬理学会');
   const official={same_event:true,source_quality:SOURCE_QUALITY.OFFICIAL_EVENT_PAGE,confidence:.98,official_title:'第46回日本眼薬理学会',venue:'じゅうろくプラザ',recommended_action:RECOMMENDED_ACTIONS.SAFE_AUTO_UPDATE};

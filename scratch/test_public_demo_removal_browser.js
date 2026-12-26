@@ -101,7 +101,7 @@ async function main() {
       await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
       for(const route of ['/', '/ophthalconf/']) {
         await navigate(route);
-        assert.equal(await evaluate('state.events.length'),90);
+        assert.equal(await evaluate('state.events.length'),91);
         assert.ok(await evaluate('!state.events.some(e=>["oph-002","oph-005","oph-006","oph-007","oph-009"].includes(e.id)||e.sponsor?.includes("首都圏神経眼科研究会"))'));
         for(const mode of ['list','calendar','compact']) {
           await evaluate('document.getElementById("view-'+mode+'").click()');

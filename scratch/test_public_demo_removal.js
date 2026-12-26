@@ -9,6 +9,6 @@ for(const sponsor of ['近畿角膜疾患研究グループ','日本弱視斜視
   assert.ok(!events.some(e=>e.sponsor?.includes(sponsor)));
   assert.ok(!JSON.stringify(require('../companies').COMPANY_MASTER).includes(sponsor));
 }
-assert.equal(events.length,90);
+assert.equal(events.length,91);
 assert.ok(!events.some(e=>/example\.(com|org|net)|(?:^|[-_])(demo|sample|test|dummy)(?:$|[-_])/i.test(e.id+' '+(e.officialUrl||''))));
-console.log('PASS: confirmed dummy removed, fictional organizer absent from public events/master, 90 events, uncertain events retained');
+console.log('PASS: confirmed dummy removed, fictional organizer absent from public events/master, 91 events, uncertain events retained');

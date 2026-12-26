@@ -139,8 +139,11 @@ for (const event of events) {
   } else {
     const html = run(`renderVenueHtml(${JSON.stringify(event)})`);
     const query = run(`getEventVenue(${JSON.stringify(event)}).googleMaps.searchQuery`);
-    assert.ok(html.includes(encodeURIComponent(query)), event.id);
-    assert.ok(html.includes(run(`escapeHtml(formatVenueDisplayName(${JSON.stringify(event)},${JSON.stringify(event.venue)}))`)), event.id);
+    // Events listing several venues carry a reviewed map link for each of them instead of the master query.
+    if (!event.venues) assert.ok(html.includes(encodeURIComponent(query)), event.id);
+    for (const name of event.venues?.map(v => v.name) || [event.venue]) {
+      assert.ok(html.includes(run(`escapeHtml(formatVenueDisplayName(${JSON.stringify(event)},${JSON.stringify(name)}))`)), event.id);
+    }
   }
 }
 for (const venue of ['', '未定', 'Web', 'オンライン', 'Zoom会議', '東京国際フォーラム / Web同時配信', '<会場>&"']) {
@@ -236,8 +239,10 @@ for (const event of [events.find(e => e.venueId), events.find(e => !e.venueId), 
   assert.ok(url.searchParams.get('details').includes(event.description));
   assert.equal(run('JSON.stringify(calendarEvent)'), serialized, 'Opening a Google template must not mark the event as registered');
   run(`state.calendarSettings.defaultCalendar = 'icloud'; addToCalendar(${serialized});`);
-  assert.ok(run('downloadedIcs').includes(`LOCATION:${location}\r\n`));
-  assert.ok(run('downloadedIcs').includes(`(${event.credits})\\n公式:`));
-  assert.ok(run('downloadedIcs').includes(`DESCRIPTION:${event.description.replace(/\n/g, ' ')}`));
+  // Unfold RFC 5545 lines and undo the escaping before comparing.
+  const ics = run('downloadedIcs').replace(/\r\n /g, '').replace(/\\([,;\\])/g, '$1');
+  assert.ok(ics.includes(`LOCATION:${location}\r\n`));
+  assert.ok(ics.includes(`単位: ${event.credits}\\n公式:`));
+  assert.ok(ics.includes(`DESCRIPTION:${event.description.replace(/\n/g, '\\n')}`));
 }
 console.log('PASS: venue master, Maps fallback, all event cards and filter regressions');

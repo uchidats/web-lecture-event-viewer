@@ -237,7 +237,7 @@
           return item.id && item.status !== "cancelled" && interval?.start === range.start && interval.end === range.end &&
             (item.extendedProperties?.private?.ophthalconfEventId === event.id || (item.description || "").split(/\r?\n/).includes(`OphthalConf-ID: ${event.id}`));
         }) : null;
-        const description = `${event.description || ""}\n主催: ${event.sponsor || ""}\n単位: ${event.credits || ""}\n公式URL: ${event.officialUrl || ""}\nOphthalConf-ID: ${event.id}`;
+        const description = `${event.description || ""}\n主催: ${event.sponsor || ""}\n単位: ${event.credits || ""}\n公式URL: ${event.eventOfficialUrl || event.officialUrl || ""}\nOphthalConf-ID: ${event.id}`;
         const body = {summary: event.title, description, location: root.getEventVenueName(event),
           start: range.allDay ? {date: range.startDate} : {dateTime: new Date(range.start).toISOString(), timeZone: range.zone},
           end: range.allDay ? {date: range.endDateExclusive} : {dateTime: new Date(range.end).toISOString(), timeZone: range.zone},

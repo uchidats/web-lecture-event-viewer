@@ -37,7 +37,7 @@ async function main() {
     } : event.id === 'conf-jp-lowvision-2027' ? {
       officialUrl: 'https://www.ganki.jp/lowvision2027/information.html',
       eventOfficialUrl: 'https://www.ganki.jp/lowvision2027/information.html'
-    } : event.id === 'oph-001' ? {title:'第80回 日本臨床眼科学会'} : event.id === 'conf-jp-presbyopia-2027' ? {title:'第5回 日本老視学会学術総会', date:'2027-01-16', eventOfficialUrl:'https://www.rousi.jp/jps5'} : event.id === 'conf-jp-presbyopia-2028' ? {title:'日本老視学会 学術総会 2028', date:'2028-01-15', eventOfficialUrl:undefined} : event.id === 'conf-int-ascrs-2027' ? {
+    } : event.id === 'oph-001' ? {title:'第80回 日本臨床眼科学会'} : event.id === 'conf-jp-presbyopia-2027' ? {title:'第5回 日本老視学会学術総会', date:'2027-01-16', eventOfficialUrl:'https://www.rousi.jp/jps5'} : event.id === 'conf-jp-presbyopia-2028' ? {title:'日本老視学会 学術総会 2028', date:'2028-01-15', eventOfficialUrl:undefined} : event.id === 'conf-jp-oncology-2028' ? {title:'第45回 日本眼腫瘍学会'} : event.id === 'conf-int-ascrs-2027' ? {
       officialUrl: 'https://annualmeeting.ascrs.org/', eventOfficialUrl: 'https://annualmeeting.ascrs.org/', societyUrl: 'https://ascrs.org/'
     } : {};
     const expected=(field,old)=>field in manual?manual[field]:correction?.changes.find(c=>c.field===field)?.after??old;
