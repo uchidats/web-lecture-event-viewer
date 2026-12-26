@@ -16,8 +16,12 @@ vm.runInContext(`
  assert.equal(getRegistrationState(event,'2027-06-30T16:59:00+09:00').next.label,'Regular');
  assert.equal(getRegistrationState(event,'2027-06-30T17:01:00+09:00').next,null);
  assert.equal(getRegistrationState(event,'2027-06-30T08:01:00Z').next,null,'Offset-independent expiry');
- assert.ok(renderRegistrationHtml(event,'2027-07-01').includes('事前登録終了'));
- assert.ok(renderRegistrationHtml(event,'2027-07-01').includes('事前参加登録'));assert.equal(getRegistrationState(event,'2027-07-01').display.label,'当日登録');
+ const text=date=>renderRegistrationHtml(event,date).replace(/<\\/div>/g,'|').replace(/<[^>]+>/g,'');
+ assert.equal(text('2027-07-01'),'事前参加登録：6月30日 締切済|当日登録：7月10日開始／7月12日締切|');
+ assert.equal(text('2027-07-11'),'事前参加登録：6月30日 締切済|当日登録：受付中／7月12日締切|');
+ assert.equal(text('2027-07-13'),'事前参加登録：6月30日 締切済|');
+ assert.equal(renderRegistrationHtml({registration:{type:'domestic',periods:[event.registration.periods[2]]}},'2027-07-01').replace(/<[^>]+>/g,''),'当日登録：7月10日開始／7月12日締切','Onsite only is not advance registration');
+ assert.equal(getRegistrationState(event,'2027-07-01').display.label,'当日登録');
  assert.equal((renderRegistrationHtml(event,'2027-03-01').match(/conf-registration-period/g)||[]).length,1);
  assert.ok(renderRegistrationHtml(event,'2027-07-13').includes('締切済'));
  const unknown={registration:{type:'domestic',periods:[{label:'第1次登録',category:null,deadline:'2027-05-01'}]}};

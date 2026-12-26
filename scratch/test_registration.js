@@ -23,14 +23,14 @@ vm.runInContext(`
   assert.ok(!html.includes('締切済'));
   assert.ok(!createEventCardHtml(event).includes('早期登録締切'));
   assert.ok(renderRegistrationHtml(event, '2026-10-16').includes('registration-deadline urgent">10月16日 締切'));
-  assert.ok(renderRegistrationHtml(event, '2026-10-17').includes('事前登録終了'));
   const pastDeadline = renderRegistrationHtml(event, '2026-10-17');
-  assert.ok(pastDeadline.includes('事前登録終了'));
-  assert.ok(pastDeadline.includes('11月12日 12:00開始'));
-  assert.equal((pastDeadline.match(/conf-registration-period/g) || []).length, 1);
+  assert.ok(pastDeadline.includes('事前参加登録：</span><span class="conf-val registration-deadline closed">10月16日 締切済'), 'The advance row keeps its own deadline');
+  assert.ok(pastDeadline.includes('直前・当日登録：</span><span class="conf-val registration-deadline">11月12日 12:00開始／12月6日締切'), 'A later phase is never shown as advance registration');
+  assert.equal((pastDeadline.match(/conf-registration-period/g) || []).length, 2);
   assert.ok(!renderRegistrationHtml(event, '2026-10-16').includes('registration-deadline closed'));
-  assert.ok(renderRegistrationHtml(event, '2026-11-12T12:00:00+09:00').includes('12月6日 締切'));
-  assert.ok(renderRegistrationHtml(event, '2026-12-07').includes('12月6日 締切済'));
+  assert.ok(renderRegistrationHtml(event, '2026-11-12T12:00:00+09:00').includes('受付中／12月6日締切'));
+  const over = renderRegistrationHtml(event, '2026-12-07');
+  assert.ok(over.includes('10月16日 締切済')); assert.equal((over.match(/conf-registration-period/g) || []).length, 1);
   const international = { ...event, conferenceRegion: 'international', registration: { type: 'international', periods: [
     { label: 'Early bird', deadline: '2027-03-31' }, { label: 'Regular', deadline: '2027-06-30' },
     { label: 'Late', start: '2027-07-01' }, { label: 'On-site', start: '2027-07-10' }
@@ -40,7 +40,7 @@ vm.runInContext(`
   assert.ok(overseas.includes('事前参加登録：</span><span class="conf-val registration-deadline">6月30日 締切'));
   assert.ok(!overseas.includes('Late') && !overseas.includes('On-site'));
   const closedOverseas = renderRegistrationHtml(international, '2027-07-01');
-  assert.ok(closedOverseas.includes('事前登録終了'));
+  assert.ok(closedOverseas.includes('6月30日 締切済') && closedOverseas.includes('Late：</span><span class="conf-val registration-deadline">7月1日開始'));
   const closedLate = renderRegistrationHtml({ ...international, registration: { type: 'international', periods: [{ label: 'Late', deadline: '2027-07-09' }] } }, '2027-07-10');
   assert.ok(closedLate.includes('registration-deadline closed">7月9日 締切済'));
   assert.ok(renderRegistrationHtml({ ...event, registration: undefined, earlyRegistrationDeadline: '2026-10-16' }).includes('10月16日'));

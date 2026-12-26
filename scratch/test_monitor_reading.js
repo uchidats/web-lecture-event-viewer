@@ -51,6 +51,15 @@ assert.equal(deadline(`${period}<p>※12月10日(木)以降の募集の延長は
 assert.equal(deadline('<p>2026年9月9日(水)～<span style="text-decoration: line-through;">2026年11月11日(水)</span> 2026年11月20日(金)</p>'), '2026-11-20');
 assert.equal(deadline('<p>2026年12月1日(火)～2026年12月25日(金)</p><p>1月8日(金)まで延長しました。</p>'), '2027-01-08', 'An extension into the next year');
 
+// A note beside the printed period tells when registration really opens.
+const onsite = note => require('../scripts/auto-updater/deadline-evidence').extractRegistration({ url: 'https://example.org/9/registration.html', html: `<title>第9回 試験学会総会</title><h2>参加登録期間</h2><table><tr><th>事前登録</th><td>2026年8月21日（金）〜 <span style="text-decoration:line-through;">11月12日（木）</span><br><strong>11月19日（木）まで延長いたしました</strong></td></tr><tr><th>当日登録</th><td>2027年6月1日（火）〜6月2日（水）${note}</td></tr></table>` }, event).value.periods.map(p => `${p.start}~${p.deadline}`);
+assert.deepEqual(onsite(''), ['2026-08-21~2026-11-19', '2027-06-01~2027-06-02']);
+assert.deepEqual(onsite('<span>※12月25日（金）から登録開始</span>'), ['2026-08-21~2026-11-19', '2026-12-25~2027-06-02']);
+assert.deepEqual(onsite('<span>※2027年4月1日より受付開始</span>'), ['2026-08-21~2026-11-19', '2027-04-01~2027-06-02']);
+assert.deepEqual(onsite('<span>※5月20日（木）から参加証を発送</span>'), ['2026-08-21~2026-11-19', '2027-06-01~2027-06-02'], 'Other notes do not move the start');
+const terms = require('../scripts/auto-updater/deadline-evidence').extractRegistration({ url: 'https://example.org/9/registration.html', html: '<title>第9回 試験学会総会</title><h2>参加登録期間</h2><h3>前期登録期間</h3><p>2026年12月23日（水）12:00～<br>2027年3月15日（月）12:00</p><h3>後期登録期間</h3><p>2027年3月15日（月）12:00～<br>2027年6月1日（火）17:00</p>' }, event).value.periods;
+assert.deepEqual(terms.map(p => [p.label, p.start, p.deadline, p.category, p.advanceEligible]), [['前期登録', '2026-12-23T12:00', '2027-03-15T12:00', 'early', true], ['後期登録', '2027-03-15T12:00', '2027-06-01T17:00', 'regular', null]]);
+
 // A later deadline that only the AI can read goes to a human while it can still be met, and is never applied.
 const stored = { ...event, abstractSubmission: { status: 'open', startDate: '2026-09-09', deadline: '2026-12-15', url: 'https://example.org/9/abstract.html' } };
 const read = abstract_deadline => ({ abstract_deadline });
