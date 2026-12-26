@@ -74,11 +74,11 @@
     return btoa(String.fromCharCode(...message)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  /** 条件が正しくなければ null。 */
-  function googleFlightsUrl({ departure, returnDate, to, origin = DEFAULTS.origin, adults = DEFAULTS.adults, cabin = DEFAULTS.cabin }) {
-    if (toTime(departure) === null || toTime(returnDate) === null || returnDate < departure || !to?.length
-      || !Object.hasOwn(ORIGINS, origin) || !Object.hasOwn(CABINS, cabin) || !validAdults(adults)) return null;
-    return `https://www.google.com/travel/flights/search?tfs=${searchParameter({ departure, returnDate, from: ORIGINS[origin].airports, to, adults, cabin })}&hl=ja&gl=jp&curr=JPY`;
+  /** 条件が正しくなければ null。from は出発空港。省略すると origin の空港。 */
+  function googleFlightsUrl({ departure, returnDate, to, origin = DEFAULTS.origin, from = Object.hasOwn(ORIGINS, origin) ? ORIGINS[origin].airports : null, adults = DEFAULTS.adults, cabin = DEFAULTS.cabin }) {
+    if (toTime(departure) === null || toTime(returnDate) === null || returnDate < departure || !to?.length || !from?.length
+      || !Object.hasOwn(CABINS, cabin) || !validAdults(adults)) return null;
+    return `https://www.google.com/travel/flights/search?tfs=${searchParameter({ departure, returnDate, from, to, adults, cabin })}&hl=ja&gl=jp&curr=JPY`;
   }
 
   const validAdults = value => Number.isInteger(value) && value >= 1 && value <= MAX_ADULTS;

@@ -3206,6 +3206,16 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
 .flight-search-notes {margin-top:14px;}
 @media (max-width: 340px) {.hotel-search-fields.flight-search-fields {grid-template-columns:minmax(0,1fr);}}
 
+/* 国内学会の交通 */
+.hotel-search-fields .transport-wide {grid-column:1 / -1;}
+#transport-times {margin:8px 0;}
+#transport-times summary {display:list-item; min-height:32px; padding:6px 0; color:#0369a1; font-size:.85rem; font-weight:600; cursor:pointer; box-sizing:border-box;}
+#transport-search-modal [hidden] {display:none;}
+.transport-section {margin-top:14px; padding-top:14px; border-top:1px solid var(--border-color);}
+.transport-section h4 {margin:0 0 8px; font-size:.95rem;}
+.transport-links {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-bottom:8px;}
+.transport-note {margin:0 0 8px; color:#475569; font-size:.8rem; line-height:1.7;}
+
 /* 締切カレンダー */
 .deadline-section[hidden] {display:none;}
 .deadline-calendar-open {margin-left:auto;}
