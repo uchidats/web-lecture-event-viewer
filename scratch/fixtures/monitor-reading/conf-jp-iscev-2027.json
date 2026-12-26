@@ -1,0 +1,51 @@
+{
+ "capturedAt": "2026-12-26",
+ "expected": {
+  "abstractStart": "2026-08-03",
+  "abstractDeadline": [
+   null,
+   "2026-10-28"
+  ],
+  "periods": [
+   {
+    "label": "早期参加登録",
+    "start": "2026-10-19T12:00",
+    "deadline": "2027-01-15T12:00"
+   },
+   {
+    "label": "後期参加登録",
+    "start": "2027-01-19T12:00",
+    "deadline": "2027-03-13T15:00"
+   }
+  ]
+ },
+ "event": {
+  "id": "conf-jp-iscev-2027",
+  "title": "第73回 日本臨床視覚電気生理学会",
+  "date": "2027-03-12",
+  "endDate": "2027-03-13",
+  "venue": "リンクステーションホール青森",
+  "cityCountry": "青森市（青森県） / 日本",
+  "conferenceRegion": "domestic",
+  "eventOfficialUrl": "https://www.congre.co.jp/73jscev/",
+  "isConference": true,
+  "abstractSubmission": {
+   "status": "unknown",
+   "startDate": null,
+   "deadline": null,
+   "url": null
+  }
+ },
+ "url": "https://www.congre.co.jp/73jscev/",
+ "main": "<!DOCTYPE HTML>\n<title>第73回日本臨床視覚電気生理学会</title>\n<div>\n<div>\n<address>\n<div>\n<h4>主催事務局</h4>\n<h5>弘前大学大学院医学研究科<br>\n眼科学講座</h5>\n<p>〒036-8216<br>\n青森県弘前市在府町5－5</p>\n</div>\n<div>\n<h4>運営事務局</h4>\n<h5>株式会社コングレ 東北支社</h5>\n<p>〒980-0811<br>\n仙台市青葉区一番町4－6－1<br>\n仙台第一生命タワービルディング<br>\nTEL：00-0000-0000<br>\nFAX：00-0000-0000<br>\nE-mail：office&#64;example.org</p>\n</div>\n</address>\n</div>\n<div>\n<div>\n<h1></h1>\n</div>\n<p>What's New</p>\n<dl>\n<dt>2026/12/03</dt>\n<dd>採択演題一覧を掲載しました。</dd>\n<dt>2026/10/28</dt>\n<dd>演題募集を締め切りました。</dd>\n<dt>2026/10/19</dt>\n<dd>参加登録を開始しました。</dd>\n<dt>2026/09/29</dt>\n<dd>演題募集期間を延長しました。</dd>\n<dt>2026/08/03</dt>\n<dd>演題募集を開始しました。</dd>\n<dt>2026/05/20</dt>\n<dd>WEBサイトを公開しました。</dd>\n</dl>\n</div>\n</div>\n<footer>\n<div>\n<p>Copyright &copy; 2026 The 73rd Annual Meeting of The Japanese Society of Clinical Electrophysiology of Vision. All Rights Reserved.</p>\n</div>\n</footer>",
+ "pages": [
+  {
+   "url": "https://www.congre.co.jp/73jscev/registration.html",
+   "html": "<!DOCTYPE HTML>\n<title>参加登録 | 第73回日本臨床視覚電気生理学会</title>\n<div>\n<div>\n<address>\n<div>\n<h4>主催事務局</h4>\n<h5>弘前大学大学院医学研究科<br>\n眼科学講座</h5>\n<p>〒036-8216<br>\n青森県弘前市在府町5－5</p>\n</div>\n<div>\n<h4>運営事務局</h4>\n<h5>株式会社コングレ 東北支社</h5>\n<p>〒980-0811<br>\n仙台市青葉区一番町4－6－1<br>\n仙台第一生命タワービルディング<br>\nTEL：00-0000-0000<br>\nFAX：00-0000-0000<br>\nE-mail：office&#64;example.org</p>\n</div>\n</address>\n</div>\n<div>\n<h1></h1>\n<h2><span>参加登録</span></h2>\n<div>\n<div>\n<h3><span>参加登録期間</span></h3>\n<p>早期参加登録期間：2026年10月19日（月）正午 ～ 2027年1月15日（金）正午</p>\n<p>後期参加登録期間：2027年1月19日（火）正午 ～ 2027年3月13日（土）15:00</p>\n</div>\n<div>\n<h3><span>参加費</span></h3>\n<table>\n<thead>\n<tr>\n<th>参加区分</th>\n<th>早期参加登録期間</th>\n<th>後期参加登録期間</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<th>会員 ※大学院生を除く</th>\n<td>15,000円（不課税）</td>\n<td>20,000円（不課税）</td>\n</tr>\n<tr>\n<th>非会員</th>\n<td>20,000円<br>\n（内消費税 10％ 1,819円）</td>\n<td>25,000円<br>\n（内消費税10％ 2,273円）</td>\n</tr>\n<tr>\n<th>メディカルスタッフ・大学院生<br>\n研修医・留学生*</th>\n<td>5,000円<br>\n（内消費税 10％ 455円）</td>\n<td>6,000円<br>\n（内消費税 10％ 546円）</td>\n</tr>\n</tbody>\n</table>\n<dl>\n<dt><span>*</span></dt>\n<dd>メディカルスタッフ、大学院生、研修医、留学生の参加区分の方は、所属長の証明が必要です。なお、「研修医」区分は、新臨床研修医制度4年目までの方が該当します。<br>\n<span>初期研修医・医学部⽣の方は、証明書（学生証等身分を証明できるもの）をご準備いただき、運営事務局宛（office&#64;example.org）にメールにてご提出いただきますようお願いいたします。</span></dd>\n</dl>\n</div>\n<div>\n<h3><span>参加登録方法</span></h3>\n<p>支払い方法はクレジット決済のみです。<br>\nクレジットカード（VISA、MasterCard、JCB、AMEX、Diners Club）がご利用可能です。</p>\n</div>\n<div>\n<h3><span>参加登録の流れ</span></h3>\n<ol>\n<li><span>参加登録</span><br>\nページ下部の【参加登録はこちら】ボタンより、参加登録のお手続きを行ってください。</li>\n<li><span>参加者情報登録</span><br>\n画面の指示に従って必要事項を入力し、ご登録および参加費お支払い手続きを行ってください。<br>\nお手続きが完了しますと、ご登録のメールアドレスに参加登録完了メールが配信されます。</li>\n<li><span>ネームカード（参加証）</span><br>\n会場でお渡しいたしますので参加受付にお立ち寄りください。<br>\n参加登録時の受付番号がわかるものをご持参のうえでご来場ください。</li>\n<li><span>領収書の発行</span><br>\n領収書は、参加費支払い完了後、自動返信メール内よりご自身にて発行をお願いいたします。</li>\n</ol>\n<ul>\n<li>参加登録はこちら</li>\n</ul>\n</div>\n<div>\n<h3><span>注意事項</span></h3>\n<p>参加費のお支払後は、いかなる理由においてもキャンセルや参加区分の変更、それに伴う返金はお受けできません。あらかじめご了承ください。<br>\nご登録の際は二重での登録や支払い、参加区分の誤りについて十分にご注意ください。</p>\n</div>\n<div>\n<h3><span>参加登録に関するお問い合わせ先</span></h3>\n<p><span>【第73回日本臨床視覚電気生理学会　運営事務局】</span><br>\n株式会社コングレ東北支社内<br>\office&#64;example.org</p>\n</div>\n</div>\n</div>\n</div>\n<footer>\n<div>\n<p>Copyright &copy; 2026 The 73rd Annual Meeting of The Japanese Society of Clinical Electrophysiology of Vision. All Rights Reserved.</p>\n</div>\n</footer>"
+  },
+  {
+   "url": "https://www.congre.co.jp/73jscev/cfa.html",
+   "html": "<!DOCTYPE HTML>\n<title>演題募集 | 第73回日本臨床視覚電気生理学会</title>\n<div>\n<div>\n<address>\n<div>\n<h4>主催事務局</h4>\n<h5>弘前大学大学院医学研究科<br>\n眼科学講座</h5>\n<p>〒036-8216<br>\n青森県弘前市在府町5－5</p>\n</div>\n<div>\n<h4>運営事務局</h4>\n<h5>株式会社コングレ 東北支社</h5>\n<p>〒980-0811<br>\n仙台市青葉区一番町4－6－1<br>\n仙台第一生命タワービルディング<br>\nTEL：00-0000-0000<br>\nFAX：00-0000-0000<br>\nE-mail：office&#64;example.org</p>\n</div>\n</address>\n</div>\n<div>\n<h1></h1>\n<h2><span>演題募集</span></h2>\n<div>\n<h3><span>1. 演題募集期間</span></h3>\n<p>演題登録期間：8月3日（月）～ <del><span>10月1日（木）</span></del>&nbsp;&nbsp;<span>演題募集期間を延⻑しました</span><br>\n<span><del><span>〜 10月28日（水）</span></del><span>演題募集を締め切りました</span></span></p>\n<h3><span>2. 応募資格</span></h3>\n<p>筆頭演者は必ず日本臨床視覚電気生理学会の会員に限りますが、共同演者は会員以外の方を含めても差し支えございません。<br>\n筆頭演者が現在会員ではない方は、日本臨床視覚電気生理学会事務局（株式会社エヌ・プラクティス内）へお問い合わせいただき、必ず入会手続きを行ってください。</p>\n<h4><span>日本臨床視覚電気生理学会　事務局</span></h4>\n<p>〒541-0046 大阪市中央区平野町1-8-13<br>\n平野町八千代ビル7F<br>\n株式会社エヌ・プラクティス内<br>\nTEL：00-0000-0000　FAX：00-0000-0000<br>\nhttps://www.medic.mie-u.ac.jp/jscev/</p>\n<h3><span>3. 発表形式</span></h3>\n<p>特別講演、シンポジウム、一般口演、一般ポスター、その他のいずれかの選択が可能です。</p>\n<h3><span>4. 演題登録方法</span></h3>\n<p>オンラインでの受付のみと致します。下の演題登録フォームのリンクボタンよりお進みください。</p>\n<ul>\n<li>演題登録フォーム</li>\n</ul>\n<h4><span>◎受領通知</span></h4>\n<p>登録完了後､登録したメールアドレスに受付完了の通知が送信されますので､必ず確認してください。通知メールには、確認・修正画面のログインに必要なID/パスワードは記載されておりませんので、必ずご自身で大切に保管してください。</p>\n<dl>\n<dt><span>※</span></dt>\n<dd>24時間以内に完了通知メールが届かない場合は､メールアドレスの登録が間違っているか､演題登録が完了していない可能性がありますので､必ず運営事務局 (office@example.org) へお問い合わせください。</dd>\n</dl>\n<h4><span>◎登録演題確認・修正</span></h4>\n<p>ご登録期間中であれば上記の｢確認・修正｣ボタンから登録済演題の確認・修正が可能です。確認・修正画面にアクセスするには､｢ログイン ID ｣と｢パスワード (演題登録時にご自身で設定いただきます)｣が必要です。</p>\n<p>注意事項</p>\n<ul>\n<li>演題登録時のパスワードとIDの記録および機密の保持は、登録者ご本人が管理してください。パスワードに関するお問い合わせには、セキュリティの関係からお答えできません。お忘れになった場合、登録内容の変更および確認ができなくなりますので、ご注意ください。</li>\n<li>登録締め切り日以降10月1日（木）は登録内容の変更、及び共同演者の追加・変更はできません。</li>\n<li>演題の採否、発表日時につきましては、主催者に一任願います。</li>\n</ul>\n<h3><span>5. 字数、その他の制限</span></h3>\n<table>\n<tr>\n<th>共同演者</th>\n<td>15名以内<br>\n※演者数が15名以上の場合は、運営事務局にご相談下さい。</td>\n</tr>\n<tr>\n<th>所属施設</th>\n<td>15名以内<br>\n※所属施設が15施設以上の場合は、運営事務局にご相談下さい。</td>\n</tr>\n<tr>\n<th>演題名</th>\n<td>60文字以内</td>\n</tr>\n<tr>\n<th>抄録本文</th>\n<td>800文字以内</td>\n</tr>\n<tr>\n<th>ローマ数字の入力方法</th>\n<td>I、V、X などの半角英字を組み合わせて入力してください。<br>\n【例】ローマ数字の 3 → III、ローマ数字の 6 → VI、ローマ数字の 9 → IX</td>\n</tr>\n<tr>\n<th>丸数字の入力方法</th>\n<td>文字化けが発生するため使用できません。<br>\n別の表記方法でご入力ください。</td>\n</tr>\n</table>\n<h4><span>出題にあたって</span></h4>\n<p>本学会で発表される場合は、公表基準に該当する利益相反の有無に関して、運営事務局をとおして日本臨床視覚電気生理学会に報告していただくことが必要です。演題が採用された場合は、利益相反の有無を抄録に公表するとともに、各演者に講演スライド上で公表していただきます。「利益相反に関する基準」および「公表の基準細則」は、日本眼科学会に準じます。</p>\n<table>\n<tr>\n<th>日本眼科学会</th>\n<td>利益相反について</td>\n<td>https://www.nichigan.or.jp/Portals/0/resources/about/conflict.pdf</td>\n</tr>\n<tr>\n<td>倫理指針について</td>\n<td>https://www.nichigan.or.jp/Portals/0/resources/about/model.pdf</td>\n</tr>\n</table>\n<p>【適用される発表】</p>\n<p>すべての発表に適用されます（共催セミナーは除く）。</p>\n<p>【各種申告について】</p>\n<p>１．利益相反<br>\n当該講演発表内容に関するか否かにかかわらず、過去3年間の利害関係の有無（公表基準に該当するもの）を演題登録ページ内で申告してください。</p>\n<p>２．倫理審査<br>\n今回の学会発表の内容に関する倫理委員会の承認について、演題登録ページ内で申告してください。申告にあたっては、<span>臨床研究に関する倫理指針（厚生労働省・PDF）</span>をご確認ください。抄録本文への記載は不要です。</p>\n<h4><span>抄録・当日発表データでの公表について</span></h4>\n<p>抄録：演題登録時に入力された利益相反について、抄録の末尾に「公表の基準細則」に従って演者（含む、共同演者）の利益相反の有無を表示します。</p>\n<table>\n<tr>\n<th>抄録集への表示例：</th>\n<td>【利益相反公表基準：該当】有　もしくは【利益相反公表基準：該当】無</td>\n</tr>\n<tr>\n<td>【倫理審査：承認】有　もしくは【倫理審査：該当】無</td>\n</tr>\n</table>\n<table>\n<tr>\n<th>スライド：</th>\n<td>公表の対象に該当する場合は、講演時の2枚目のスライドの末尾に、演者名に続き利益相反のカテゴリーおよび企業名を記載してください。</td>\n</tr>\n</table>\n<p>以上、ご協力をお願い申し上げます。ご不明な点は、運営事務局までE-mailもしくはFAXでお問い合わせください。お電話でのお問い合わせはご遠慮ください。</p>\n<h3><span>6.　採否通知</span></h3>\n<p>演題の採否は会長にご一任ください。採択結果は11月上旬頃、応募の際にご登録いただいた筆頭演者のE-mailアドレス宛にお知らせします。<br>\n上記内容に変更等が発生した場合は、ホームページでご案内しますので、定期的に更新内容のご確認をお願い致します。</p>\n<h3><span>個人情報の取扱について</span></h3>\n<p>本会の演題登録の際にお預かりいたしました「氏名」、「連絡先」、「E-mailアドレス」は、運営事務局からの問い合わせや採否通知に利用いたします。<br>\nまた、「演者名」、「所属」、「演題名」、「抄録本文」は、プログラム・抄録集及びホームページに掲載することを目的として利用いたします。他の目的には使用いたしません。<br>\n登録された一切の情報は必要なセキュリティ対策を講じ、厳重に管理致します。</p>\n<h3><span>演題応募についてのお問い合わせ先</span></h3>\n<p>第73回日本臨床視覚電気生理学会 運営事務局<br>\n〒980-0811<br>\n仙台市青葉区一番町4-6-1 仙台第一生命タワービルディング<br>\n株式会社コングレ東北支社 <br>\nTEL 00-0000-0000 FAX 00-0000-0000<br>\nE-mail：office&#64;example.org</p>\n<h3><span>オンラインシステムの動作環境</span></h3>\n<dl>\n<dt><span>※</span></dt>\n<dd>JavaScriptが有効な状態でご利用ください。</dd>\n<dt><span>※</span></dt>\n<dd>携帯電話、スマートフォン等の場合、画面が正しく表示されない、もしくは正しく機能しないことがあります。パソコンからの登録を推奨しています。</dd>\n</dl>\n<h4><span>【各種申告について】　２．倫理審査</span></h4>\n<ul>\n<li>臨床研究に関する倫理指針（厚生労働省・PDF）</li>\n</ul>\n</div>\n</div>\n</div>\n<footer>\n<div>\n<p>Copyright &copy; 2026 The 73rd Annual Meeting of The Japanese Society of Clinical Electrophysiology of Vision. All Rights Reserved.</p>\n</div>\n</footer>"
+  }
+ ]
+}

@@ -59,7 +59,7 @@ assert.equal(gigan38.subtitle, '独創と信頼発信');
 assert.equal(gigan38.conferenceChair, '渡辺 彰英（京都府立医科大学）');
 assert.equal(gigan38.eventOfficialUrl, 'https://convention.jtbcom.co.jp/gigan38/index.html');
 assert.equal(gigan38.officialUrl, gigan38.eventOfficialUrl);
-assert.equal(gigan38.abstractSubmission.deadline, '2026-11-05T12:00');
+assert.equal(gigan38.abstractSubmission.deadline, '2026-11-12T12:00'); // extended from 2026-11-05T12:00
 assert.equal(gigan38.registration.periods.length, 2);
 assert.equal(gigan38.credits, '');
 const giganCard = run('createEventCardHtml(sampleEvents.find(e => e.id === "conf-jp-eyelid-2027"))');

@@ -50,7 +50,29 @@ proposed deadlines at 98% were wrong: a start date, and a period that belonged t
    Days must match; times must match when both state one.
 
 Everything else is announced with the reason (`確認が必要な理由`): rewriting a registered date, deadline, venue, title, city or URL,
-two different readings, or a value that only one reader found. This includes deadline extensions.
+two different readings, or a value that only one reader found.
+
+## Deadline extensions
+
+A deadline later than the stored one is always a review item, never applied. The rule-based reader understands
+「…まで延長しました」, "Extended to …" and struck-through dates. When only the AI reads a later deadline that can still be met,
+the item says 「締切延長の可能性」. A page is read again only when its text changed or it is due, so an extension announced for
+a few days can still be missed.
+
+## What the AI is given
+
+`buildMonitoringContext` in `scripts/gemini-monitor/extractor.js` passes the lines with dates and their neighbours, with the
+spaces of English text, and leaves out one-hop pages titled for another year. The stored abstract deadline is not shown to the AI:
+its reading has to be independent, otherwise "both readers agree" means nothing.
+
+The report keeps both readings of every analysed page in `aiReadings`. Look there first when a correct value was held for review.
+
+## Measuring the AI
+
+`scripts/evaluate-monitor-reading.js` lets the AI read 18 saved official pages (`scratch/fixtures/monitor-reading`, December 2026)
+and compares the result with the known dates. The workflow "Monitor reading evaluation" runs it on pull requests that change the
+reader, before and after the change, and can be started by hand. It makes one AI call per page and version, changes nothing and
+sends no email. The regression suite covers the same pages without calling the AI.
 
 Updates that meet these conditions do not count towards `MAX_AUTO_APPLY_BATCH`. Discovered official URLs are exempt at 95% or more.
 

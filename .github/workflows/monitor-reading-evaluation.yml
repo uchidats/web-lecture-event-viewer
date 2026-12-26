@@ -1,0 +1,44 @@
+name: Monitor reading evaluation
+
+# Measures how well the monitor's AI reads 18 saved official pages with known answers.
+# Read-only: it changes no data, writes no report to the repository and sends no email.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/gemini-monitor/extractor.js
+      - scripts/gemini-monitor/gemini-analyzer.js
+      - scripts/gemini-monitor/constants.js
+      - scripts/evaluate-monitor-reading.js
+      - scratch/fixtures/monitor-reading/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor-reading-evaluation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check out the version before this change
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: before
+      - name: Read the saved pages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -d before ]; then node scripts/evaluate-monitor-reading.js --code before --label "変更前" & fi
+          node scripts/evaluate-monitor-reading.js --label "この版"
+          wait

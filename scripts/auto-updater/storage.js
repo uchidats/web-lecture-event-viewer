@@ -93,7 +93,7 @@ const checks = [
   ['scratch/test_google_url_discovery.js'],
   ['scratch/test_gigan_url_pattern.js'],
   ['scratch/test_gemini_discovery_grounding.js'],
-  ['scratch/test_gemini_year_evidence.js'],
+  ['scratch/test_gemini_year_evidence.js'], ['scratch/test_monitor_reading.js'],
   ['scratch/test_calendar_view.js'], ['scratch/test_calendar_wheel.js'], ['scratch/test_public_demo_removal.js'], ['scratch/test_joint_conference_titles.js'], ['scratch/test_gemini_registration_safety.js'],
   ['scratch/test_multiple_specialties.js'],
   ['scratch/test_pediatric_2026_identity.js'], ['scratch/test_ringan_titles.js'], ['scratch/test_international_venue_display.js'], ['scratch/test_registration_display.js'],

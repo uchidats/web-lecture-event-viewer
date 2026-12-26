@@ -105,4 +105,12 @@ function recheckDifferences(event, reading) {
   return differences;
 }
 
-module.exports = { splitVerifiedChanges, recheckDifferences, sameDate, readDate };
+/** A deadline the AI reads later than the stored one, while it can still be met. Only a human may accept it. */
+function extensionReadByAi(event, reading, today) {
+  const stored = readDate(event.abstractSubmission?.deadline), read = readDate(reading.abstract_deadline);
+  if (!stored || !read || sameDate(read, stored) || read <= stored || read.slice(0, 10) < today) return null;
+  return { field: 'abstractSubmission.deadline', before: event.abstractSubmission.deadline, after: read, severity: 'medium',
+    validationReason: 'AIが登録済みより遅い演題締切を読み取ったため（締切延長の可能性）' };
+}
+
+module.exports = { splitVerifiedChanges, recheckDifferences, extensionReadByAi, sameDate, readDate };

@@ -86,9 +86,12 @@ RULES:
    - 'needs_review': Mismatch in edition/year/city/dates, lower confidence, or evidence requires human review. Multiple auxiliary body years alone do not establish a mismatch.
    - 'insufficient_evidence': The page lacks clear information to confirm or update the conference.
 7. abstract_start_date, abstract_deadline and registration_periods are your own independent reading of the page. Another reader extracts them separately and the two results are compared, so report them whenever the page states them for the target conference, even when they equal the database values. Use YYYY-MM-DD, or YYYY-MM-DDTHH:MM when a time is stated.
-   - One page can list periods of several societies or meetings. Report only what the page assigns to the target conference. If its submissions are accepted elsewhere until another date, report that date.
+   - One page can list periods of several societies or meetings. Report only what the page assigns to the target conference, and omit the abstract fields when the target conference takes no abstracts of its own. If its submissions are accepted elsewhere until another date, report that date.
+   - Abstract dates come from the submission period of general abstracts (一般演題). Ignore invited or designated sessions (指定演題), payment, certificate, cancellation, poster upload and notification dates.
+   - When a deadline was extended (延長, extended to), report the newest deadline together with its time.
+   - A price list headed "BEFORE <date>" / "Until <date>" and "AFTER <date>" describes registration phases: the first ends on that date and the next starts the day after. Take the year from the same page when the heading omits it.
    - A date followed only by "〜" or "～" is a start date, never a deadline. Ignore dates that were struck through or replaced by an extension.
-   - registration_periods lists every participant registration phase of the target conference (e.g. early, regular), not abstract submission.
+   - registration_periods lists every participant registration phase of the target conference (e.g. early, regular, onsite) with the label printed on the page, not abstract submission. Give start and deadline whenever they are printed.
 8. Output strict JSON matching the schema.`;
 
 /**
@@ -104,7 +107,6 @@ function buildPrompt(currentEvent, sourceUrl, context) {
 - Dates: ${currentEvent.date || 'Unknown'} ~ ${currentEvent.endDate || currentEvent.date || 'Unknown'}
 - Venue: ${currentEvent.venue || 'None'}
 - City/Country: ${currentEvent.cityCountry || 'None'}
-- Abstract Deadline: ${currentEvent.abstractSubmission?.deadline || 'None'}
 - Official URL: ${currentEvent.eventOfficialUrl || currentEvent.officialUrl || 'None'}
 
 Target Source URL:

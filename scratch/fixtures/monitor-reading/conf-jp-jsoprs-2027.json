@@ -1,0 +1,44 @@
+{
+ "capturedAt": "2026-12-26",
+ "expected": {
+  "abstractStart": "2027-01-05",
+  "abstractDeadline": "2027-02-19",
+  "periods": [
+   {
+    "label": "参加登録",
+    "start": null,
+    "deadline": "2027-06-13"
+   }
+  ],
+  "note": "参加登録の開始は「2027年2月上旬」で日付がない"
+ },
+ "event": {
+  "id": "conf-jp-jsoprs-2027",
+  "title": "第14回 日本眼形成再建外科学会学術集会 (JSOPRS 2027)",
+  "date": "2027-06-12",
+  "endDate": "2027-06-13",
+  "venue": "九州大学医学部 百年講堂",
+  "cityCountry": "福岡市（福岡県） / 日本",
+  "conferenceRegion": "domestic",
+  "eventOfficialUrl": "https://orbit-cs.net/jsoprs2027/",
+  "isConference": true,
+  "abstractSubmission": {
+   "status": "unknown",
+   "startDate": null,
+   "deadline": null,
+   "url": null
+  }
+ },
+ "url": "https://orbit-cs.net/jsoprs2027/",
+ "main": "<!doctype html>\n<title>第14回日本眼形成再建外科学会学術集会（2027年6月12日・13日／九州大学医学部 百年講堂）</title>\n<div>\n<div>\n<h1>第14回日本眼形成再建外科学会学術集会</h1>\n<h2> お知らせ</h2>\n<div>\n<dl>\n<dt>2026.11.23</dt>\n<dd>「参加登録」ページに参加登録期間を公開しました。</dd>\n</dl>\n<dl>\n<dt>2026.08.19</dt>\n<dd>「取材申込」ページを公開いたしました。</dd>\n</dl>\n<dl>\n<dt>2026.08.19</dt>\n<dd>「演題募集」ページに演題登録期間を公開しました。</dd>\n</dl>\n<dl>\n<dt>2026.06.18</dt>\n<dd>ホームページを公開いたしました。</dd>\n</dl>\n</div>\n</div>\n</div>",
+ "pages": [
+  {
+   "url": "https://orbit-cs.net/jsoprs2027/registration.html",
+   "html": "<!doctype html>\n<title>参加登録｜第14回日本眼形成再建外科学会学術集会</title>\n<div>\n<div>\n<div>\n<h1>参加登録</h1>\n</div>\n<h2>参加登録期間</h2>\n<div>\n<p>\n<time>2027年2月上旬</time><span>〜</span><time>2027年6月13日</time>\n</p>\n</div>\n</div>\n</div>"
+  },
+  {
+   "url": "https://orbit-cs.net/jsoprs2027/abstracts.html",
+   "html": "<!doctype html>\n<title>演題募集｜第14回日本眼形成再建外科学会学術集会</title>\n<div>\n<div>\n<div>\n<h1>演題募集</h1>\n</div>\n<h2>演題登録期間</h2>\n<div>\n<p>\n<time>2027年1月5日（火）</time><span>〜</span><time>2027年2月19日（金）</time>\n</p>\n</div>\n</div>\n</div>"
+  }
+ ]
+}

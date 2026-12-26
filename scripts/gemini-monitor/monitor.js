@@ -3,7 +3,7 @@ const path = require('node:path');
 const { loadEvents, readJson, writeJson } = require('../auto-updater/storage');
 const { selectEventsForToday, calculateNextCheckDate, getEventMonitoringTier } = require('./scheduler');
 const { fetchAndCheckHash } = require('./fetcher');
-const { extractMonitoringContext } = require('./extractor');
+const { buildMonitoringContext } = require('./extractor');
 const { analyzeEventWithGemini } = require('./gemini-analyzer');
 const { classifyDecision, prioritizeAdminReviewItems } = require('./classifier');
 const { loadRollbackHistory, saveRollbackHistory, recordSnapshot, executeRollback } = require('./rollback-manager');
@@ -111,6 +111,7 @@ async function runGeminiMonitor(options = {}) {
   const autoApplyPool = [];
   const runSnapshots = [];
   const recheckItems = [];
+  const aiReadings = [];
 
   // 3. Process each selected event
   for (const item of selected) {
@@ -282,11 +283,7 @@ async function runGeminiMonitor(options = {}) {
     }
 
     // 6. Content changed -> extract compact structured facts (Requirement 8)
-    const context = extractMonitoringContext(fetchResult.rawHtml, event);
-    if(registrationFollowup?.pages.length) {
-      context.registrationPages=registrationFollowup.pages.map(p=>{const c=extractMonitoringContext(p.html,event);return {url:p.url,registrationText:c.registrationText,abstractText:c.abstractText};});
-      context.summaryPromptText+='\nOfficial one-hop registration/abstract pages:\n'+JSON.stringify(context.registrationPages);
-    }
+    const context = buildMonitoringContext(fetchResult.rawHtml, event, registrationFollowup?.pages);
     context.adoptedUrlVerification = adoptedUrlVerification;
 
     // 7. Call Gemini 3.8 Flash for semantic validation (Requirement 10)
@@ -295,6 +292,15 @@ async function runGeminiMonitor(options = {}) {
       apiKey: options.apiKey,
       offline: options.offline,
       mockAnalyzer: options.mockAnalyzer
+    });
+
+    // Both readings are kept in the report: without them a held item cannot be explained afterwards.
+    aiReadings.push({
+      eventId: event.id,
+      confidence: geminiOutput.confidence ?? null,
+      ai: { abstractStart: geminiOutput.abstract_start_date || null, abstractDeadline: geminiOutput.abstract_deadline || null, registrationPeriods: geminiOutput.registration_periods || [] },
+      program: { abstractStart: registrationFollowup?.abstractSubmission?.value?.startDate || null, abstractDeadline: registrationFollowup?.abstractSubmission?.value?.deadline || null,
+        registrationPeriods: (registrationFollowup?.registration?.value?.periods || []).map(({ label, start, deadline }) => ({ label, start, deadline })) }
     });
 
     // 8. Classify decision into safe_auto_update vs needs_review (Requirements 1, 2, 3, 17)
@@ -354,7 +360,7 @@ async function runGeminiMonitor(options = {}) {
       metrics.needsReview++;
       reviewPool.push({...evaluatedItem,action:RECOMMENDED_ACTIONS.NEEDS_REVIEW,
         fieldChanges:supplementalReview,
-        reason:supplementalReview.map(change=>change.validationReason).join('; '),
+        reason:[...new Set(supplementalReview.map(change=>change.validationReason))].join('; '),
         structuredReason:{code:classification.abstractReviewChanges?.length?'unconfirmed_abstract_change':classification.registrationReviewChanges?.length?'invalid_registration_change':'guarded_change',detail:'Unconfirmed field withheld; other safe fields may continue.'}});
     }
 
@@ -518,6 +524,7 @@ async function runGeminiMonitor(options = {}) {
     deferredReviewItems,
     unresolvedItems,
     recheckItems,
+    aiReadings,
     wouldAutoUpdateCount: autoApplyPool.length,
     wouldAutoUpdateSummary: autoApplyPool.map(item => ({
       eventId: item.eventId,
