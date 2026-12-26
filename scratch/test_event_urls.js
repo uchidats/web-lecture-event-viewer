@@ -64,7 +64,7 @@ async function main() {
   for (const id of ['conf-int-aao-2027', 'conf-int-aao-2028', 'conf-int-apvrs-2028']) { const e = events.find(e => e.id === id); assert.ok(!e.eventOfficialUrl || e.eventOfficialUrl !== e.societyUrl); }
   assert.equal(events.find(e=>e.id==='oph-010').eventOfficialUrl,'https://apacrs2026.org/');
 
-  const context = vm.createContext({ assert, console, setTimeout, clearTimeout,
+  const context = vm.createContext({ assert, console, URL, setTimeout, clearTimeout,
     document: { getElementById: () => null, addEventListener: () => {} } });
   for (const file of ['venues.js', 'companies.js', 'events.js', 'script.js']) vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context);
   vm.runInContext(`
@@ -72,10 +72,13 @@ async function main() {
       const html = createEventCardHtml(event);
       const title = html.match(/<h3 class="card-title">([\\s\\S]*?)<\\/h3>/)[1];
       const before = {...event}; delete before.eventOfficialUrl; delete before.societyUrl;
+      // An unconfirmed abstract status links to the event site, so give the copy the same link.
+      if (html.includes('abstract-link-unknown')) before.abstractSubmission = {...event.abstractSubmission, url: event.abstractSubmission?.url || event.eventOfficialUrl};
       const maskLinkedContent = value => value.replace(/<h3 class="card-title">[\\s\\S]*?<\\/h3>/, '<h3 class="card-title"></h3>')
         .replace(/<!-- 2. 公式申込ページ [\\s\\S]*?<\\/a>/, '').replace(/>\\s+</g, '><');
       assert.equal(maskLinkedContent(html), maskLinkedContent(createEventCardHtml(before)), event.id + ': other card content');
-      assert.equal(html.includes('class="btn btn-official"'), !(event.isConference && event.eventOfficialUrl));
+      assert.equal(html.includes('class="btn btn-official"'), !(event.isConference && event.eventOfficialUrl) && !!event.officialUrl, event.id + ': application button needs a URL');
+      assert.ok(!html.includes('href="#"'), event.id + ': no dead link');
       if (event.isConference && event.eventOfficialUrl) {
         assert.ok(title.includes('href="' + escapeHtml(event.eventOfficialUrl) + '"'));
         assert.ok(title.includes('target="_blank" rel="noopener noreferrer"'));
