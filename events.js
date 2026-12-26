@@ -1600,7 +1600,30 @@ const sampleEvents = [
     "description": "ERG・VEPによる網膜・視覚伝導路の客観的機能検査と遺伝性網膜ジストロフィ診断。",
     "isConference": true,
     "eventOfficialUrl": "https://www.congre.co.jp/73jscev/",
-    "conferenceChair": "上野 真治（弘前大学）"
+    "conferenceChair": "上野 真治（弘前大学）",
+    "registration": {
+      "version": 2,
+      "type": "domestic",
+      "timeZone": "Asia/Tokyo",
+      "periods": [
+        {
+          "label": "早期参加登録",
+          "start": "2026-10-19T12:00",
+          "deadline": "2027-01-15T12:00",
+          "category": "early",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.congre.co.jp/73jscev/registration.html"
+        },
+        {
+          "label": "後期参加登録",
+          "start": "2027-01-19T12:00",
+          "deadline": "2027-03-13T15:00",
+          "category": "regular",
+          "advanceEligible": null,
+          "sourceUrl": "https://www.congre.co.jp/73jscev/registration.html"
+        }
+      ]
+    }
   },
   {
     "id": "conf-int-apao-2027",
@@ -2321,10 +2344,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
     "note": "",
     "abstractSubmission": {
-      "status": "unknown",
-      "startDate": null,
-      "deadline": null,
-      "url": null
+      "status": "open",
+      "startDate": "2026-12-01",
+      "deadline": "2027-02-01T12:00",
+      "url": "https://jasa-japo2027.jp/endai.html",
+      "timeZone": "Asia/Tokyo"
     },
     "calendarStatus": {
       "google": {
