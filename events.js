@@ -1808,10 +1808,10 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
     "note": "",
     "abstractSubmission": {
-      "status": "unknown",
-      "startDate": null,
-      "deadline": null,
-      "url": null
+      "status": "closed",
+      "startDate": "2026-07-14",
+      "deadline": "2026-09-18",
+      "url": "https://ascrs.confex.com/ascrs/27am/cfp.cgi"
     },
     "calendarStatus": {
       "google": {
@@ -1832,7 +1832,27 @@ const sampleEvents = [
     "description": "米国最大の前眼部・白内障・屈折矯正手術学会。",
     "isConference": true,
     "societyUrl": "https://ascrs.org/",
-    "eventOfficialUrl": "https://annualmeeting.ascrs.org/"
+    "eventOfficialUrl": "https://annualmeeting.ascrs.org/",
+    "registration": {
+      "version": 2,
+      "type": "international",
+      "periods": [
+        {
+          "label": "Early-bird rates",
+          "deadline": "2027-01-22",
+          "category": "early",
+          "advanceEligible": true,
+          "sourceUrl": "https://annualmeeting.ascrs.org/"
+        },
+        {
+          "label": "After January 22",
+          "start": "2027-01-23",
+          "category": "regular",
+          "advanceEligible": true,
+          "sourceUrl": "https://annualmeeting.ascrs.org/"
+        }
+      ]
+    }
   },
   {
     "id": "oph-011",
@@ -2082,10 +2102,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji_international.html",
     "note": "",
     "abstractSubmission": {
-      "status": "unknown",
-      "startDate": null,
-      "deadline": null,
-      "url": null
+      "status": "closed",
+      "startDate": "2026-10-16T09:00",
+      "deadline": "2026-12-04T17:00",
+      "url": "https://www.arvo.org/annual-meeting/abstracts",
+      "timeZone": "America/New_York"
     },
     "calendarStatus": {
       "google": {
@@ -2105,7 +2126,37 @@ const sampleEvents = [
       "最大規模国際学会"
     ],
     "description": "世界最大の基礎・臨床視覚科学研究年次総会。",
-    "isConference": true
+    "isConference": true,
+    "registration": {
+      "version": 2,
+      "type": "international",
+      "timeZone": "America/New_York",
+      "periods": [
+        {
+          "label": "Early Bird",
+          "start": "2026-08-31",
+          "deadline": "2027-03-10",
+          "category": "early",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.arvo.org/annual-meeting/registration"
+        },
+        {
+          "label": "Standard",
+          "start": "2027-03-11",
+          "deadline": "2027-04-23",
+          "category": "regular",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.arvo.org/annual-meeting/registration"
+        },
+        {
+          "label": "Late",
+          "start": "2027-04-24",
+          "category": null,
+          "advanceEligible": null,
+          "sourceUrl": "https://www.arvo.org/annual-meeting/registration"
+        }
+      ]
+    }
   },
   {
     "id": "conf-jp-lowvision-2027",

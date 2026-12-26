@@ -5,7 +5,8 @@ const official='https://annualmeeting.ascrs.org/';
 assert.equal(event.eventOfficialUrl,official);assert.equal(event.officialUrl,official);assert.equal(event.societyUrl,'https://ascrs.org/');
 assert.equal(event.date,'2027-04-02');assert.equal(event.endDate,'2027-04-05');
 assert.equal(event.venue,'San Diego Convention Center, San Diego, CA');assert.equal(event.cityCountry,'サンディエゴ（カリフォルニア州） / 米国');
-assert.equal(event.abstractSubmission.status,'unknown','No unrequested inferred deadline changes');
+// 演題締切は推測で入れない。登録するときは公式ページを出典にする(docs/ascrs-arvo-2027-deadlines.md)。
+if(event.abstractSubmission.status!=='unknown')assert.match(event.abstractSubmission.url||'',/^https:\/\/(ascrs\.confex\.com|annualmeeting\.ascrs\.org)\//,'Deadline needs an official source');
 const context=vm.createContext({document:{getElementById:()=>null,addEventListener:()=>{}}});
 for(const file of ['venues.js','companies.js','events.js','script.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const html=vm.runInContext('createEventCardHtml(sampleEvents.find(e=>e.id==="conf-int-ascrs-2027"))',context);
