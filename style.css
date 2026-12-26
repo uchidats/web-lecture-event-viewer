@@ -3196,6 +3196,15 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
 .hotel-area-note {display:block; margin-top:4px; color:#475569; font-size:.85rem;}
 .hotel-search-error {margin:0 0 10px; color:#b45309; font-size:.85rem;}
 .hotel-search-notes {margin:0; padding-left:1.2em; color:#475569; font-size:.8rem; line-height:1.7;}
+.hotel-search-fields.flight-search-fields {grid-template-columns:repeat(2,minmax(0,1fr));}
+.flight-destination {display:flex; flex-direction:column; gap:4px; min-width:0; font-size:.8rem; font-weight:600; color:#334155;}
+.flight-destination span {display:flex; align-items:center; min-height:40px; font-size:1rem; font-weight:400; color:#0f172a;}
+.flight-return-choice {display:flex; flex-wrap:wrap; gap:0 18px; margin:12px 0 0; padding:0; border:0;}
+.flight-return-choice legend {padding:0; font-size:.8rem; font-weight:600; color:#334155;}
+.flight-return-choice label {display:flex; align-items:center; gap:6px; min-height:36px; font-size:.9rem; cursor:pointer;}
+#flight-search-link[hidden] {display:none;}
+.flight-search-notes {margin-top:14px;}
+@media (max-width: 340px) {.hotel-search-fields.flight-search-fields {grid-template-columns:minmax(0,1fr);}}
 
 /* 締切カレンダー */
 .deadline-section[hidden] {display:none;}

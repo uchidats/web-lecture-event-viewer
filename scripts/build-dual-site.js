@@ -4,7 +4,7 @@ const path = require('node:path');
 const { loadEvents } = require('./auto-updater/storage');
 const { buildFeeds } = require('../deadline-calendar');
 const PUBLIC_FILES = ['index.html', 'style.css', 'review.css', 'venues.js', 'companies.js', 'events.js',
-  'google-calendar-config.js', 'google-calendar.js', 'hotel-search.js', 'deadline-calendar.js', 'script.js', 'firebase-config.js', 'firebase-auth.js',
+  'google-calendar-config.js', 'google-calendar.js', 'hotel-search.js', 'flight-search.js', 'deadline-calendar.js', 'script.js', 'firebase-config.js', 'firebase-auth.js',
   'review-data.js', 'review-config.js', 'review-model.js', 'review-ui.js', 'gemini-review-ui.js',
   'calendar-view.js', 'japan-holidays.js', 'analytics.js', 'analytics.css', 'vendor/fullcalendar-6.1.21/index.global.min.js',
   'vendor/fullcalendar-6.1.21/ja.global.min.js', 'vendor/fullcalendar-6.1.21/LICENSE.md'];

@@ -21,13 +21,13 @@
   const intIn = (value, low, high, fallback) => Number.isInteger(value) && value >= low && value <= high ? value : fallback;
   const today = (now = new Date()) => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-  /** 前日から最終日まで。会期が始まっていれば今日から。泊まる日が残っていなければ null。 */
+  /** 前日から最終日まで。海外は翌日に帰るので最終日も泊まる。会期が始まっていれば今日から。泊まる日が残っていなければ null。 */
   function defaultStay(event, todayStr = today()) {
     if (toTime(event?.date) === null) return null;
     const last = toTime(event.endDate) !== null && event.endDate > event.date ? event.endDate : event.date;
     const dayBefore = addDays(event.date, -1);
     const checkIn = dayBefore < todayStr ? todayStr : dayBefore;
-    const nights = daysBetween(checkIn, last);
+    const nights = daysBetween(checkIn, isDomestic(event) ? last : addDays(last, 1));
     return nights < 1 ? null : { checkIn, nights: Math.min(nights, MAX_NIGHTS) };
   }
 
@@ -140,5 +140,6 @@
     }));
   }
 
-  root.HotelSearch = { KEY, defaultStay, googleHotelsUrl, searchAreas, placeName, isDomestic, loadPreference, savePreference, open };
+  root.HotelSearch = { KEY, defaultStay, googleHotelsUrl, searchAreas, placeName, isDomestic, loadPreference, savePreference, open,
+    toTime, addDays, daysBetween, today, varint }; // 2行目は flight-search.js でも使う
 })(typeof window !== 'undefined' ? window : globalThis);

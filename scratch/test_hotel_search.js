@@ -16,6 +16,11 @@ assert.deepEqual(call('defaultStay', event, '2026-12-26'), { checkIn: '2027-01-2
 assert.deepEqual(call('defaultStay', { date: '2027-03-01' }, '2026-12-26'), { checkIn: '2027-02-28', nights: 1 });
 assert.deepEqual(call('defaultStay', event, '2027-01-30'), { checkIn: '2027-01-30', nights: 1 });
 assert.equal(call('defaultStay', event, '2027-01-31'), null);
+// 海外の学会は翌日に帰るので、最終日も泊まる。日本で開かれる国際学会は国内と同じ。
+const abroad = { ...event, isConference: true, conferenceRegion: 'international', cityCountry: 'サンディエゴ / 米国' };
+assert.deepEqual(call('defaultStay', abroad, '2026-12-26'), { checkIn: '2027-01-28', nights: 4 });
+assert.deepEqual(call('defaultStay', abroad, '2027-01-31'), { checkIn: '2027-01-31', nights: 1 });
+assert.deepEqual(call('defaultStay', { ...abroad, cityCountry: '京都市 / 日本' }, '2026-12-26'), { checkIn: '2027-01-28', nights: 3 });
 assert.equal(call('defaultStay', { date: '未定' }, '2026-12-26'), null);
 
 // 2026-12-26 に Google ホテルで、1名・日付・4.0以上・ビジネスホテル・安い順の表示を確認したリンク。

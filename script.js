@@ -2570,7 +2570,7 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
         ${event.tags.map(t => `<span class="tag-item">#${escapeHtml(t)}</span>`).join("")}
       </div>` : ''}
 
-      <!-- 下段: 操作ボタン (カレンダーに追加 / 近くのホテル / 公式申込ページ) -->
+      <!-- 下段: 操作ボタン (カレンダーに追加 / 近くのホテル / 航空券 / 公式申込ページ) -->
       <div class="card-actions-row">
         <span class="schedule-badge ${effective.badgeClass}">${escapeHtml(effective.badgeText).replace(/^Google Calendar (?=未)/, 'Google <span class="card-action-full">Calendar </span>')}</span>
         <!-- 1. カレンダーに追加 -->
@@ -2602,6 +2602,14 @@ function createEventCardHtml(event, { showConferenceTags = false } = {}) {
           <span class="card-action-full">近くのホテル</span><span class="card-action-mobile">ホテル</span>
         </button>` : ''}
 
+        ${canSearchFlights(event) ? `
+        <button type="button" class="btn btn-outline" data-action="find-flight" title="学会の日程に合わせた航空券をGoogleフライトで探す">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path>
+          </svg>
+          航空券
+        </button>` : ''}
+
         ${hasConferenceTitleLink || !safeAbstractUrl(event.officialUrl) ? '' : `
         <!-- 2. 公式申込ページ (別タブで開く)。URLが分からないときは出さない -->
         <a href="${escapeHtml(event.officialUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-official" title="公式サイト・事前参加登録ページへ">
@@ -2624,6 +2632,11 @@ function getHotelSearchAreas(event) {
   if (!event.isConference || isConferenceEnded(event) || typeof HotelSearch === "undefined" || !HotelSearch.defaultStay(event)) return [];
   const names = Array.isArray(event.venues) && event.venues.length ? event.venues.map(venue => venue.name) : [getEventVenueName(event)];
   return HotelSearch.searchAreas(event, names.filter(isPhysicalVenue), venueMaster);
+}
+
+/** 航空券を探せるのは、開催地の空港が分かっている、これから始まる海外学会。 */
+function canSearchFlights(event) {
+  return typeof FlightSearch !== "undefined" && !!FlightSearch.destination(event) && !!FlightSearch.defaultTrip(event);
 }
 
 /**
@@ -2649,6 +2662,9 @@ function attachCardActionListeners(container = elements.eventList) {
     if (hotelBtn) {
       hotelBtn.addEventListener("click", () => HotelSearch.open(event, getHotelSearchAreas(event)));
     }
+
+    // 航空券
+    card.querySelector('[data-action="find-flight"]')?.addEventListener("click", () => FlightSearch.open(event));
 
     // 学会カードの参加予定3状態（yesは旧参加あり互換）
     const choiceButtons = card.querySelectorAll('[data-action="attend-choice"]');
