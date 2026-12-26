@@ -1,0 +1,40 @@
+/* 学会ごとのページと、学会の一覧(conferences/) */
+.conference-page { min-height: 100vh; background: var(--bg-app); color: var(--text-main); }
+.conference-page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; background: #fff; border-bottom: 1px solid var(--border-color); }
+.conference-page-header a, .conference-page main > p > a, .reception a { color: var(--primary-hover); }
+.conference-page-header .conference-page-brand { font-size: 1.15rem; font-weight: 700; color: var(--text-main); text-decoration: none; }
+.conference-page main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; box-sizing: border-box; }
+.conference-page h1 { margin: 6px 0; font-size: 1.5rem; line-height: 1.45; overflow-wrap: anywhere; }
+.conference-page h2 { margin: 18px 0 6px; font-size: 1rem; }
+.conference-page [hidden] { display: none; }
+.conference-page-kind { margin: 0; font-size: .85rem; font-weight: 600; color: var(--primary-hover); }
+.conference-page-subtitle { margin: 0 0 8px; color: var(--secondary); overflow-wrap: anywhere; }
+.conference-page-ended { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--radius-sm); background: #e2e8f0; font-size: .9rem; }
+.conference-page-card { margin: 14px 0; padding: 14px 16px; background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md); }
+dl.conference-page-card > div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 8px; padding: 6px 0; line-height: 1.6; }
+.conference-page-card dt { font-size: .85rem; font-weight: 600; color: var(--text-muted); line-height: inherit; }
+.conference-page-card dd { margin: 0; overflow-wrap: anywhere; }
+.conference-page-official { display: flex; min-height: 44px; box-sizing: border-box; }
+.reception { padding: 4px 0; font-size: .95rem; line-height: 1.7; }
+.reception + .reception { margin-top: 6px; border-top: 1px solid var(--border-color-subtle); padding-top: 10px; }
+.reception p { margin: 0; overflow-wrap: anywhere; }
+.reception .reception-head { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 600; }
+.reception-status { padding: 1px 10px; border-radius: var(--radius-full); font-size: .8rem; font-weight: 600; background: #e2e8f0; color: #334155; }
+.reception-status.open { background: var(--status-free-bg); color: #166534; }
+.reception-status.upcoming { background: var(--primary-light); color: #075985; }
+.conference-page-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.conference-page-actions .btn { min-height: 44px; box-sizing: border-box; white-space: normal; text-align: center; }
+.conference-page-note { margin: 12px 0; font-size: .85rem; line-height: 1.7; color: #475569; }
+.conference-page-list main { max-width: 1080px; }
+.conference-page-table { width: 100%; margin-top: 12px; table-layout: fixed; border-collapse: collapse; background: #fff; font-size: .9rem; line-height: 1.6; }
+.conference-page-table th, .conference-page-table td { padding: 10px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+@media (min-width: 641px) { .conference-page-table th:nth-child(1) { width: 19%; } .conference-page-table th:nth-child(3) { width: 17%; } .conference-page-table th:nth-child(4) { width: 34%; } }
+.conference-page-table thead th { background: var(--border-color-subtle); white-space: nowrap; }
+.conference-page-table a { color: var(--primary-hover); }
+@media (max-width: 640px) {
+  .conference-page h1 { font-size: 1.25rem; }
+  .conference-page-table, .conference-page-table tbody, .conference-page-table tr, .conference-page-table td, .conference-page-table tbody th { display: block; }
+  .conference-page-table thead { display: none; }
+  .conference-page-table tr { padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+  .conference-page-table th, .conference-page-table td { padding: 2px 14px; border: 0; }
+}

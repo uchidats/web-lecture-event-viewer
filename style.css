@@ -1341,6 +1341,8 @@ body:has(#calendar-panel:is([data-view="calendar"], [data-view="compact"]):not([
   letter-spacing: -0.015em;
 }
 .card-title-row { display: flex; align-items: center; gap: 8px; }
+.card-share { flex: none; align-self: flex-start; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--radius-sm); color: var(--text-muted); }
+.card-share:hover, .card-share:focus-visible { color: var(--primary-hover); background: var(--primary-light); }
 .joint-conference-title-break { display: none; }
 @media (max-width: 480px) {
   .joint-conference-title-break { display: initial; }
