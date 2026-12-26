@@ -1,8 +1,10 @@
 // Build a static artifact with identical root and /ophthalconf/ applications.
 const fs = require('node:fs');
 const path = require('node:path');
+const { loadEvents } = require('./auto-updater/storage');
+const { buildFeeds } = require('../deadline-calendar');
 const PUBLIC_FILES = ['index.html', 'style.css', 'review.css', 'venues.js', 'companies.js', 'events.js',
-  'google-calendar-config.js', 'google-calendar.js', 'hotel-search.js', 'script.js', 'firebase-config.js', 'firebase-auth.js',
+  'google-calendar-config.js', 'google-calendar.js', 'hotel-search.js', 'deadline-calendar.js', 'script.js', 'firebase-config.js', 'firebase-auth.js',
   'review-data.js', 'review-config.js', 'review-model.js', 'review-ui.js', 'gemini-review-ui.js',
   'calendar-view.js', 'japan-holidays.js', 'analytics.js', 'analytics.css', 'vendor/fullcalendar-6.1.21/index.global.min.js',
   'vendor/fullcalendar-6.1.21/ja.global.min.js', 'vendor/fullcalendar-6.1.21/LICENSE.md'];
@@ -52,7 +54,14 @@ function buildDualSite(root = path.resolve(__dirname, '..')) {
   }
   if (fs.existsSync(path.join(root, 'docs'))) copyDocs('docs');
   fs.copyFileSync(path.join(root, 'CNAME'), path.join(output, 'CNAME'));
-  return { output, files: copied, rootUrl: 'https://medconf.jp/', applicationUrl: 'https://medconf.jp/ophthalconf/' };
+  // カレンダーアプリが定期的に読みに来る締切の配信ファイル。元のファイルはなく、公開のたびに events.js から作る。
+  const generated = buildFeeds(loadEvents(root).events).map(({ file, content }) => {
+    for (const base of [output, path.join(output, 'ophthalconf')]) {
+      const target = path.join(base, file); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, content);
+    }
+    return file;
+  });
+  return { output, files: copied, generated, rootUrl: 'https://medconf.jp/', applicationUrl: 'https://medconf.jp/ophthalconf/' };
 }
 if (require.main === module) console.log(JSON.stringify(buildDualSite(), null, 2));
 module.exports = { buildDualSite, PUBLIC_FILES, PUBLIC_REPORTS };

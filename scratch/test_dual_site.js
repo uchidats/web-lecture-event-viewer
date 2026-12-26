@@ -14,6 +14,12 @@ async function main() {
     assert.deepEqual(fs.readFileSync(path.join(first.output, file)), original, file + ': root unchanged');
     assert.deepEqual(fs.readFileSync(path.join(first.output, 'ophthalconf', file)), original, file + ': identical subpath');
   }
+  assert.deepEqual(first.generated, ['calendar/deadlines.ics', 'calendar/deadlines-domestic.ics', 'calendar/deadlines-international.ics']);
+  for (const file of first.generated) {
+    const feed = fs.readFileSync(path.join(second.output, file), 'utf8');
+    assert.match(feed, /^BEGIN:VCALENDAR\r\n[\s\S]*BEGIN:VEVENT[\s\S]*END:VCALENDAR\r\n$/, file);
+    assert.equal(fs.readFileSync(path.join(second.output, 'ophthalconf', file), 'utf8'), feed, file + ': same feed at both paths');
+  }
   for (const [file, bytes] of before) assert.deepEqual(fs.readFileSync(path.join(root, file)), bytes);
   for (const excluded of ['backend', '.git', '.github', 'node_modules', 'scripts', 'scratch', 'reports/auto-update-backups'])
     assert.equal(fs.existsSync(path.join(first.output, excluded)), false, excluded);
@@ -30,6 +36,8 @@ async function main() {
         assert.ok(resource.pathname.startsWith(prefix));
         const response = await fetch(resource); assert.equal(response.status, 200, resource.href); await response.body.cancel();
       }
+      const feed = await fetch(base + prefix + 'calendar/deadlines.ics');
+      assert.equal(feed.status, 200); assert.match(feed.headers.get('content-type'), /^text\/calendar/); await feed.body.cancel();
       assert.equal((await (await fetch(base + prefix + 'reports/auto-update-review.json')).json()).version, 1);
     }
     const redirect = await fetch(base + '/ophthalconf?adminReview=1', { redirect: 'manual' });

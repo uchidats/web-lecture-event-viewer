@@ -275,6 +275,12 @@
           </div>
         </div>
 
+        <button type="button" id="open-deadline-calendar" class="btn btn-outline deadline-calendar-open" title="演題締切と参加登録締切をカレンダーに自動で表示">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path>
+          </svg>
+          締切カレンダー
+        </button>
         <div class="sort-selector-wrapper">
           <label for="sort-select" class="sort-label">並び順:</label>
           <select id="sort-select" class="sort-select">
@@ -513,6 +519,51 @@
     </div>
   </dialog>
 
+  <!-- 演題締切・参加登録締切をカレンダーに入れる -->
+  <dialog id="deadline-calendar-modal" class="custom-dialog" aria-labelledby="deadline-calendar-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div class="dialog-title-wrapper" style="color: #0284c7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path>
+          </svg>
+          <h3 id="deadline-calendar-title">締切をカレンダーに入れる</h3>
+        </div>
+        <button type="button" id="close-deadline-calendar" class="close-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <section id="deadline-one" class="deadline-section" aria-labelledby="deadline-one-title">
+          <h4 id="deadline-one-title">この学会の締切だけを追加</h4>
+          <p id="deadline-one-event" class="deadline-event"></p>
+          <ul id="deadline-one-list" class="deadline-list"></ul>
+          <p class="deadline-note">追加した予定は、締切が延長されても自動では変わりません。</p>
+        </section>
+        <section class="deadline-section" aria-labelledby="deadline-feed-title">
+          <h4 id="deadline-feed-title">学会の締切をまとめて自動で表示</h4>
+          <p class="deadline-note">一度登録すると、演題締切と参加登録締切がカレンダーに並びます。新しく分かった締切や延長も反映されます。</p>
+          <label class="deadline-feed-label">対象<select id="deadline-feed"></select></label>
+          <div class="deadline-subscribe">
+            <a id="deadline-subscribe-google" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Googleカレンダーに登録</a>
+            <a id="deadline-subscribe-apple" class="btn btn-primary">iPhone・iPad・Macに登録</a>
+          </div>
+          <div class="deadline-url-row">
+            <input type="text" id="deadline-feed-url" readonly aria-label="締切カレンダーのURL">
+            <button type="button" id="deadline-copy" class="btn btn-outline" aria-live="polite">コピー</button>
+          </div>
+          <ul class="deadline-notes">
+            <li>Googleカレンダーへの登録は、パソコンで行ってください。登録後は、スマートフォンのアプリでも見られます。</li>
+            <li>変更がカレンダーに反映されるまで、1日ほどかかることがあります。</li>
+            <li>iPhoneなどでは、1週間前と前日の午前9時に通知されます。Googleカレンダーでは、登録した「眼科学会の締切」の設定で通知を追加してください。</li>
+            <li>Outlookなど、ほかのカレンダーには上のURLを登録してください。</li>
+          </ul>
+        </section>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="dismiss-deadline-calendar" class="btn btn-secondary">閉じる</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- 会場周辺のホテル検索（Googleホテルを開く） -->
   <dialog id="hotel-search-modal" class="custom-dialog" aria-labelledby="hotel-search-title">
     <div class="dialog-content">
@@ -669,6 +720,7 @@
   <script src="japan-holidays.js"></script>
   <script src="calendar-view.js"></script>
   <script src="hotel-search.js"></script>
+  <script src="deadline-calendar.js"></script>
   <script src="script.js"></script>
   <script src="firebase-config.js"></script>
   <script src="firebase-auth.js"></script>
