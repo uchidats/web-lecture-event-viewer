@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "failing": false,
+  "failing": true,
   "items": {
     "conf-jp-iscev-2027|abstractSubmission.status|closed": "2026-12-25",
     "conf-jp-iscev-2027|abstractSubmission.deadline|2026-08-03": "2026-12-25",
