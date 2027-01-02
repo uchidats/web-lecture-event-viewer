@@ -2073,7 +2073,36 @@ const sampleEvents = [
       "京都国際会館"
     ],
     "description": "世界の緑内障専門医が一堂に会する最高峰の国際コングレス。",
-    "isConference": true
+    "isConference": true,
+    "registration": {
+      "version": 2,
+      "type": "international",
+      "timeZone": "Etc/GMT-2",
+      "periods": [
+        {
+          "label": "Early bird fee",
+          "deadline": "2027-01-18",
+          "category": "early",
+          "advanceEligible": true,
+          "sourceUrl": "https://worldglaucomacongress.org/registration/"
+        },
+        {
+          "label": "Regular fee",
+          "start": "2027-01-19",
+          "deadline": "2027-03-15",
+          "category": "regular",
+          "advanceEligible": true,
+          "sourceUrl": "https://worldglaucomacongress.org/registration/"
+        },
+        {
+          "label": "Late fee",
+          "start": "2027-03-16",
+          "category": "regular",
+          "advanceEligible": null,
+          "sourceUrl": "https://worldglaucomacongress.org/registration/"
+        }
+      ]
+    }
   },
   {
     "id": "oph-012",
@@ -2617,10 +2646,11 @@ const sampleEvents = [
     "sourceUrl": "https://www.nichigan.or.jp/member/syukai/hyoji.html",
     "note": "",
     "abstractSubmission": {
-      "status": "unknown",
-      "startDate": null,
-      "deadline": null,
-      "url": null
+      "status": "upcoming",
+      "startDate": "2027-01-07",
+      "deadline": "2027-03-04",
+      "url": "https://www.ganki.jp/myopia2027/call_for_abstracts.html",
+      "timeZone": "Asia/Tokyo"
     },
     "calendarStatus": {
       "google": {
@@ -2642,7 +2672,22 @@ const sampleEvents = [
     "description": "小児近視進行予防、病的近視合併症対策、光環境と屈折発達。",
     "isConference": true,
     "eventOfficialUrl": "https://www.ganki.jp/myopia2027/",
-    "conferenceChair": "松村 沙衣子（東邦大学）"
+    "conferenceChair": "松村 沙衣子（東邦大学）",
+    "registration": {
+      "version": 2,
+      "type": "domestic",
+      "timeZone": "Asia/Tokyo",
+      "periods": [
+        {
+          "label": "事前参加登録",
+          "start": "2027-01-07T12:00",
+          "deadline": "2027-04-28",
+          "category": "regular",
+          "advanceEligible": true,
+          "sourceUrl": "https://www.ganki.jp/myopia2027/registration.html"
+        }
+      ]
+    }
   },
   {
     "id": "conf-int-iois-2027",
@@ -3240,7 +3285,8 @@ const sampleEvents = [
         "name": "JPタワー",
         "mapUrl": "https://www.google.com/maps/search/?api=1&query=JP%E3%82%BF%E3%83%AF%E3%83%BC%20%E6%9D%B1%E4%BA%AC"
       }
-    ]
+    ],
+    "eventOfficialUrl": "https://www.congre.co.jp/81ringan/"
   },
   {
     "id": "conf-int-aao-2027",

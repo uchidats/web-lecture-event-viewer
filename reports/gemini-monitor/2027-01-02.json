@@ -1,0 +1,811 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T01:58:30.833Z",
+  "mode": "production_apply",
+  "isApplyMode": true,
+  "description": "Gemini 3.8 Flash Daily Conference Monitor Report (Production Auto-Apply Enabled)",
+  "metrics": {
+    "totalEvents": 91,
+    "monitoredToday": 68,
+    "skippedNotDue": 1,
+    "skippedEnded": 18,
+    "urlDiscoveryChecks": 3,
+    "urlDiscovered": 1,
+    "httpFetched": 68,
+    "hashUnchangedSkipped": 48,
+    "geminiCalls": 13,
+    "noChange": 52,
+    "wouldAutoUpdate": 3,
+    "autoAppliedCount": 3,
+    "adminAppliedCount": 0,
+    "rollbackCount": 0,
+    "needsReview": 7,
+    "insufficientEvidence": 0,
+    "adminVisibleCount": 3,
+    "massChangeSafeguardTriggered": false,
+    "deadlineStatuses": {
+      "unavailable": 10,
+      "unpublished": 1,
+      "link-not-found": 79,
+      "extraction-failed": 6,
+      "not-applicable": 2
+    },
+    "fetchErrors": 7,
+    "unresolvedCount": 5,
+    "recheckedCount": 0
+  },
+  "adminVisibleItems": [
+    {
+      "verified": false,
+      "eventId": "conf-int-apacrs-2027",
+      "eventName": "APACRS 2027 Annual Meeting",
+      "action": "needs_review",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://apacrs2027.org/",
+      "reason": "Official website confirms the 39th APACRS Annual Meeting dates (3-5 June 2027) in Bali, Indonesia. The venue is updated from Bali Nusa Dua Convention Center to Bali Beach Convention Centre (BBCC). Abstract and registration timelines are fully detailed.",
+      "structuredReason": {
+        "code": "mismatch_detected",
+        "detail": "Mismatches detected: venue"
+      },
+      "fieldChanges": [
+        {
+          "field": "venue",
+          "before": "Bali Nusa Dua Convention Center, Bali",
+          "after": "Bali Beach Convention Centre (BBCC)",
+          "severity": "medium"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 152,
+      "timestamp": "2027-01-02T01:58:30.833Z",
+      "rollbackKey": "rb-conf-int-apacrs-2027"
+    },
+    {
+      "verified": false,
+      "eventId": "conf-int-apao-2027",
+      "eventName": "APAO 2027 (42nd Asia-Pacific Academy of Ophthalmology Congress)",
+      "action": "needs_review",
+      "severity": "low",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://2027.apaophth.org/",
+      "reason": "登録済みの内容を書き換える変更のため",
+      "structuredReason": {
+        "code": "guarded_change",
+        "detail": "登録済みの内容を書き換える変更のため"
+      },
+      "fieldChanges": [
+        {
+          "field": "title",
+          "before": "APAO 2027 (42nd Asia-Pacific Academy of Ophthalmology Congress)",
+          "after": "APAO 2027 – The 42nd Asia-Pacific Academy of Ophthamology Congress",
+          "severity": "low",
+          "validationReason": "登録済みの内容を書き換える変更のため"
+        }
+      ],
+      "priorityScore": 127,
+      "daysUntil": 75,
+      "timestamp": "2027-01-02T01:58:30.833Z",
+      "rollbackKey": "rb-conf-int-apao-2027"
+    },
+    {
+      "verified": false,
+      "eventId": "conf-int-iois-2027",
+      "eventName": "IOIS 2027 (International Ocular Inflammation Society Congress)",
+      "action": "needs_review",
+      "severity": "low",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.iois.info/page.php?edi_id=1697",
+      "reason": "registration-conference-identity-unconfirmed; 日本語表記を英語表記に置き換える案のため、自動では反映しません; 登録済みの内容を書き換える変更のため",
+      "structuredReason": {
+        "code": "invalid_registration_change",
+        "detail": "registration-conference-identity-unconfirmed; 日本語表記を英語表記に置き換える案のため、自動では反映しません; 登録済みの内容を書き換える変更のため"
+      },
+      "fieldChanges": [
+        {
+          "field": "venue",
+          "before": "福岡国際会議場",
+          "after": "Fukuoka International Congress Center",
+          "severity": "medium",
+          "validationReason": "日本語表記を英語表記に置き換える案のため、自動では反映しません"
+        },
+        {
+          "field": "title",
+          "before": "IOIS 2027 (International Ocular Inflammation Society Congress)",
+          "after": "IOIS/JOIS 2027",
+          "severity": "low",
+          "validationReason": "登録済みの内容を書き換える変更のため"
+        }
+      ],
+      "priorityScore": 102,
+      "daysUntil": 186,
+      "timestamp": "2027-01-02T01:58:30.833Z",
+      "rollbackKey": "rb-conf-int-iois-2027"
+    }
+  ],
+  "deferredReviewCount": 0,
+  "deferredReviewItems": [],
+  "unresolvedItems": [
+    {
+      "verified": false,
+      "eventId": "conf-jp-presbyopia-2027",
+      "eventName": "第5回 日本老視学会学術総会",
+      "action": "needs_review",
+      "severity": "none",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.rousi.jp/jps5",
+      "reason": "abstract-invalid-date",
+      "structuredReason": {
+        "code": "unconfirmed_abstract_change",
+        "detail": "abstract-invalid-date"
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission",
+          "before": {
+            "status": "unknown",
+            "startDate": null,
+            "deadline": "2026-10-20T12:00",
+            "url": "https://www.rousi.jp/jps5-abstract",
+            "timeZone": "Asia/Tokyo"
+          },
+          "after": null,
+          "sourceUrl": "https://www.rousi.jp/jps5-abstract",
+          "validationReason": "abstract-invalid-date"
+        }
+      ],
+      "priorityScore": 188,
+      "daysUntil": 14,
+      "timestamp": "2027-01-02T01:58:30.833Z"
+    },
+    {
+      "verified": true,
+      "eventId": "conf-int-wgc-2027",
+      "eventName": "World Glaucoma Congress 2027 (WGC 2027)",
+      "action": "needs_review",
+      "severity": "medium",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://worldglaucomacongress.org/",
+      "reason": "abstract-conflicting-deadlines",
+      "structuredReason": {
+        "code": "unconfirmed_abstract_change",
+        "detail": "Unconfirmed field withheld; other safe fields may continue."
+      },
+      "fieldChanges": [
+        {
+          "field": "abstractSubmission",
+          "before": {
+            "status": "unknown",
+            "startDate": null,
+            "deadline": null,
+            "url": null
+          },
+          "after": null,
+          "sourceUrl": "https://worldglaucomacongress.org/abstracts/",
+          "validationReason": "abstract-conflicting-deadlines"
+        }
+      ],
+      "priorityScore": 202,
+      "daysUntil": 108,
+      "timestamp": "2027-01-02T01:58:30.833Z"
+    },
+    {
+      "verified": false,
+      "eventId": "conf-int-iois-2027",
+      "eventName": "IOIS 2027 (International Ocular Inflammation Society Congress)",
+      "action": "needs_review",
+      "severity": "low",
+      "confidence": 0.98,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.iois.info/page.php?edi_id=1697",
+      "reason": "registration-conference-identity-unconfirmed; 日本語表記を英語表記に置き換える案のため、自動では反映しません; 登録済みの内容を書き換える変更のため",
+      "structuredReason": {
+        "code": "invalid_registration_change",
+        "detail": "registration-conference-identity-unconfirmed; 日本語表記を英語表記に置き換える案のため、自動では反映しません; 登録済みの内容を書き換える変更のため"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": {
+            "version": 2,
+            "type": "international",
+            "timeZone": "Asia/Tokyo",
+            "periods": [
+              {
+                "label": "Before March 31",
+                "deadline": "2027-03-31",
+                "category": "early",
+                "advanceEligible": true,
+                "sourceUrl": "https://www.iois.info/page.php?edi_id=1699"
+              },
+              {
+                "label": "After March 31",
+                "start": "2027-04-01",
+                "category": "regular",
+                "advanceEligible": true,
+                "sourceUrl": "https://www.iois.info/page.php?edi_id=1699"
+              }
+            ]
+          },
+          "after": null,
+          "sourceUrl": "https://www.iois.info/page.php?edi_id=1634",
+          "validationReason": "registration-conference-identity-unconfirmed"
+        }
+      ],
+      "priorityScore": 102,
+      "daysUntil": 186,
+      "timestamp": "2027-01-02T01:58:30.833Z"
+    },
+    {
+      "verified": false,
+      "eventId": "conf-int-aao-2027",
+      "eventName": "AAO 2027 Annual Meeting",
+      "action": "needs_review",
+      "severity": "none",
+      "confidence": 0.9,
+      "sourceQuality": "society_next_announcement",
+      "sourceUrl": "https://www.aao.org/annual-meeting",
+      "reason": "registration-invalid-order",
+      "structuredReason": {
+        "code": "invalid_registration_change",
+        "detail": "registration-invalid-order"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": null,
+          "sourceUrl": "https://www.aao.org/annual-meeting/registration",
+          "validationReason": "registration-invalid-order"
+        }
+      ],
+      "priorityScore": 110,
+      "daysUntil": 315,
+      "timestamp": "2027-01-02T01:58:30.833Z"
+    },
+    {
+      "verified": false,
+      "eventId": "conf-int-aao-2028",
+      "eventName": "AAO 2028 Annual Meeting",
+      "action": "needs_review",
+      "severity": "high",
+      "confidence": 0.95,
+      "sourceQuality": "official_event_page",
+      "sourceUrl": "https://www.aao.org/annual-meeting",
+      "reason": "registration-conference-identity-unconfirmed",
+      "structuredReason": {
+        "code": "invalid_registration_change",
+        "detail": "registration-conference-identity-unconfirmed"
+      },
+      "fieldChanges": [
+        {
+          "field": "registration",
+          "before": null,
+          "after": null,
+          "sourceUrl": "https://www.aao.org/annual-meeting/registration",
+          "validationReason": "registration-conference-identity-unconfirmed"
+        },
+        {
+          "field": "registration",
+          "before": null,
+          "after": null,
+          "sourceUrl": "https://www.aao.org/annual-meeting/exhibitor/registration",
+          "validationReason": "registration-conference-identity-unconfirmed"
+        }
+      ],
+      "priorityScore": 305,
+      "daysUntil": 651,
+      "timestamp": "2027-01-02T01:58:30.833Z"
+    }
+  ],
+  "recheckItems": [],
+  "aiReadings": [
+    {
+      "eventId": "conf-jp-presbyopia-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2026-11-04T12:00",
+        "registrationPeriods": [
+          {
+            "label": "後期参加登録",
+            "start": null,
+            "deadline": "2027-01-07T23:59"
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-jp-surgery-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": "2026-06-01",
+        "abstractDeadline": "2026-08-31",
+        "registrationPeriods": [
+          {
+            "label": "事前早期登録",
+            "start": "2026-06-01",
+            "deadline": "2026-08-20"
+          },
+          {
+            "label": "事前通常登録",
+            "start": "2026-08-21",
+            "deadline": "2026-11-19"
+          },
+          {
+            "label": "当日登録",
+            "start": "2026-12-25",
+            "deadline": "2027-01-31"
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": "2026-06-01",
+        "abstractDeadline": "2026-08-31",
+        "registrationPeriods": [
+          {
+            "label": "事前早期登録",
+            "start": "2026-06-01",
+            "deadline": "2026-08-20"
+          },
+          {
+            "label": "事前通常登録",
+            "start": "2026-08-21",
+            "deadline": "2026-11-19"
+          },
+          {
+            "label": "当日登録",
+            "start": "2026-12-25",
+            "deadline": "2027-01-31"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "conf-int-apao-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2026-09-23T23:59",
+        "registrationPeriods": [
+          {
+            "label": "Early Bird Rate",
+            "start": null,
+            "deadline": "2026-10-12"
+          },
+          {
+            "label": "Advance Rate",
+            "start": "2026-10-13",
+            "deadline": null
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": "2026-09-23T23:59",
+        "registrationPeriods": [
+          {
+            "label": "Early Bird Rate",
+            "deadline": "2026-10-12"
+          },
+          {
+            "label": "Advance Rate",
+            "start": "2026-10-13",
+            "deadline": "2027-02-25"
+          },
+          {
+            "label": "Standard Rate",
+            "start": "2027-02-26",
+            "deadline": "2027-03-21"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "oph-014",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2026-10-19T23:59",
+        "registrationPeriods": [
+          {
+            "label": "前期登録期間",
+            "start": "2026-12-23T12:00",
+            "deadline": "2027-03-15T12:00"
+          },
+          {
+            "label": "後期登録期間",
+            "start": "2027-03-15T12:00",
+            "deadline": "2027-04-23T17:00"
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": [
+          {
+            "label": "前期登録",
+            "start": "2026-12-23T12:00",
+            "deadline": "2027-03-15T12:00"
+          },
+          {
+            "label": "後期登録",
+            "start": "2027-03-15T12:00",
+            "deadline": "2027-04-23T17:00"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "conf-int-wgc-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2026-10-19T23:59",
+        "registrationPeriods": [
+          {
+            "label": "Early bird fee",
+            "start": null,
+            "deadline": "2027-01-18"
+          },
+          {
+            "label": "Regular fee",
+            "start": "2027-01-19",
+            "deadline": "2027-03-15"
+          },
+          {
+            "label": "Late fee",
+            "start": "2027-03-16",
+            "deadline": null
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": [
+          {
+            "label": "Early bird fee",
+            "deadline": "2027-01-18"
+          },
+          {
+            "label": "Regular fee",
+            "start": "2027-01-19",
+            "deadline": "2027-03-15"
+          },
+          {
+            "label": "Late fee",
+            "start": "2027-03-16"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "conf-int-apacrs-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": "2026-08-05T00:00",
+        "abstractDeadline": "2027-01-05T23:59",
+        "registrationPeriods": [
+          {
+            "label": "1st TIER RATE",
+            "start": "2026-08-05",
+            "deadline": "2027-03-05"
+          },
+          {
+            "label": "2nd TIER RATE",
+            "start": "2027-03-06",
+            "deadline": "2027-04-05"
+          },
+          {
+            "label": "6 APR 2027 ONWARDS",
+            "start": "2027-04-06",
+            "deadline": null
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": "2026-08-05T00:00",
+        "abstractDeadline": "2027-01-05T23:59",
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-int-soe-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2027-01-19T23:59",
+        "registrationPeriods": []
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": "2027-01-19T23:59",
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-jp-myopia-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": "2027-01-07",
+        "abstractDeadline": "2027-03-04",
+        "registrationPeriods": [
+          {
+            "label": "事前参加登録",
+            "start": "2027-01-07T12:00",
+            "deadline": "2027-04-28"
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": "2027-01-07",
+        "abstractDeadline": "2027-03-04",
+        "registrationPeriods": [
+          {
+            "label": "事前参加登録",
+            "start": "2027-01-07T12:00",
+            "deadline": "2027-04-28"
+          }
+        ]
+      }
+    },
+    {
+      "eventId": "conf-int-iois-2027",
+      "confidence": 0.98,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2027-01-15",
+        "registrationPeriods": [
+          {
+            "label": "BEFOREMarch 31",
+            "start": null,
+            "deadline": "2027-03-31"
+          },
+          {
+            "label": "AFTER March 31",
+            "start": "2027-04-01",
+            "deadline": null
+          }
+        ]
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": "2027-01-15",
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-jp-inflammation-2027",
+      "confidence": 0.95,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": "2027-01-15",
+        "registrationPeriods": []
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-int-aao-2027",
+      "confidence": 0.9,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-int-wcc-2028",
+      "confidence": 0,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      }
+    },
+    {
+      "eventId": "conf-int-aao-2028",
+      "confidence": 0.95,
+      "ai": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      },
+      "program": {
+        "abstractStart": null,
+        "abstractDeadline": null,
+        "registrationPeriods": []
+      }
+    }
+  ],
+  "wouldAutoUpdateCount": 3,
+  "wouldAutoUpdateSummary": [
+    {
+      "eventId": "conf-int-wgc-2027",
+      "eventName": "World Glaucoma Congress 2027 (WGC 2027)",
+      "changes": [
+        "registration: null -> [object Object]"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-myopia-2027",
+      "eventName": "第9回 日本近視学会総会",
+      "changes": [
+        "abstractSubmission.startDate: null -> 2027-01-07",
+        "abstractSubmission.deadline: null -> 2027-03-04",
+        "abstractSubmission.url: null -> https://www.ganki.jp/myopia2027/call_for_abstracts.html",
+        "abstractSubmission.timeZone: null -> Asia/Tokyo",
+        "abstractSubmission.status: unknown -> upcoming",
+        "registration: null -> [object Object]"
+      ],
+      "confidence": 0.98
+    },
+    {
+      "eventId": "conf-jp-ringan-2027",
+      "eventName": "第81回 日本臨床眼科学会",
+      "changes": [
+        "eventOfficialUrl:  -> https://www.congre.co.jp/81ringan/"
+      ],
+      "confidence": 0.98
+    }
+  ],
+  "batchApplyResult": {
+    "success": true,
+    "appliedCount": 3,
+    "appliedEvents": [
+      {
+        "eventId": "conf-int-wgc-2027",
+        "eventName": "World Glaucoma Congress 2027 (WGC 2027)",
+        "appliedFields": [
+          "registration"
+        ],
+        "fieldChanges": [
+          {
+            "field": "registration",
+            "before": null,
+            "after": {
+              "version": 2,
+              "type": "international",
+              "timeZone": "Etc/GMT-2",
+              "periods": [
+                {
+                  "label": "Early bird fee",
+                  "deadline": "2027-01-18",
+                  "category": "early",
+                  "advanceEligible": true,
+                  "sourceUrl": "https://worldglaucomacongress.org/registration/"
+                },
+                {
+                  "label": "Regular fee",
+                  "start": "2027-01-19",
+                  "deadline": "2027-03-15",
+                  "category": "regular",
+                  "advanceEligible": true,
+                  "sourceUrl": "https://worldglaucomacongress.org/registration/"
+                },
+                {
+                  "label": "Late fee",
+                  "start": "2027-03-16",
+                  "category": "regular",
+                  "advanceEligible": null,
+                  "sourceUrl": "https://worldglaucomacongress.org/registration/"
+                }
+              ]
+            },
+            "severity": "medium"
+          }
+        ],
+        "source": "gemini_high_confidence"
+      },
+      {
+        "eventId": "conf-jp-myopia-2027",
+        "eventName": "第9回 日本近視学会総会",
+        "appliedFields": [
+          "abstractSubmission.startDate",
+          "abstractSubmission.deadline",
+          "abstractSubmission.url",
+          "abstractSubmission.timeZone",
+          "abstractSubmission.status",
+          "registration"
+        ],
+        "fieldChanges": [
+          {
+            "field": "abstractSubmission.startDate",
+            "before": null,
+            "after": "2027-01-07",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.deadline",
+            "before": null,
+            "after": "2027-03-04",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.url",
+            "before": null,
+            "after": "https://www.ganki.jp/myopia2027/call_for_abstracts.html",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.timeZone",
+            "before": null,
+            "after": "Asia/Tokyo",
+            "severity": "medium"
+          },
+          {
+            "field": "abstractSubmission.status",
+            "before": "unknown",
+            "after": "upcoming",
+            "severity": "medium"
+          },
+          {
+            "field": "registration",
+            "before": null,
+            "after": {
+              "version": 2,
+              "type": "domestic",
+              "timeZone": "Asia/Tokyo",
+              "periods": [
+                {
+                  "label": "事前参加登録",
+                  "start": "2027-01-07T12:00",
+                  "deadline": "2027-04-28",
+                  "category": "regular",
+                  "advanceEligible": true,
+                  "sourceUrl": "https://www.ganki.jp/myopia2027/registration.html"
+                }
+              ]
+            },
+            "severity": "medium"
+          }
+        ],
+        "source": "gemini_high_confidence"
+      },
+      {
+        "eventId": "conf-jp-ringan-2027",
+        "eventName": "第81回 日本臨床眼科学会",
+        "appliedFields": [
+          "eventOfficialUrl"
+        ],
+        "fieldChanges": [
+          {
+            "field": "eventOfficialUrl",
+            "before": "",
+            "after": "https://www.congre.co.jp/81ringan/"
+          }
+        ],
+        "source": "gemini_high_confidence"
+      }
+    ],
+    "reviewItems": [],
+    "mode": "production",
+    "heldEvents": []
+  }
+}
