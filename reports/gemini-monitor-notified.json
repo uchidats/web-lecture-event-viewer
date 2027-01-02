@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "failing": true,
+  "failing": false,
   "items": {
     "conf-jp-iscev-2027|abstractSubmission.status|closed": "2026-12-25",
     "conf-jp-iscev-2027|abstractSubmission.deadline|2026-08-03": "2026-12-25",
@@ -20,6 +20,10 @@
     "conf-jp-myopia-2027|abstractSubmission.url|httpswwwgankijpmyopia2027callforabstractshtml": "2026-12-25",
     "conf-jp-myopia-2027|abstractSubmission.timeZone|asiatokyo": "2026-12-25",
     "conf-jp-myopia-2027|abstractSubmission.status|upcoming": "2026-12-25",
-    "conf-jp-myopia-2027|registration|{\"periods\":[\"{\\\"advanceEligible\\\":true,\\\"category\\\":\\\"regular\\\",\\\"deadline\\\":\\\"2027-04-28\\\",\\\"label\\\":\\\"事前参加登録\\\",\\\"sourceUrl\\\":\\\"https://www.ganki.jp/myopia2027/registration.html\\\",\\\"start\\\":\\\"2027-01-07 12:00\\\"}\"],\"timeZone\":\"Asia/Tokyo\",\"type\":\"domestic\",\"version\":2}": "2026-12-25"
+    "conf-jp-myopia-2027|registration|{\"periods\":[\"{\\\"advanceEligible\\\":true,\\\"category\\\":\\\"regular\\\",\\\"deadline\\\":\\\"2027-04-28\\\",\\\"label\\\":\\\"事前参加登録\\\",\\\"sourceUrl\\\":\\\"https://www.ganki.jp/myopia2027/registration.html\\\",\\\"start\\\":\\\"2027-01-07 12:00\\\"}\"],\"timeZone\":\"Asia/Tokyo\",\"type\":\"domestic\",\"version\":2}": "2026-12-25",
+    "conf-int-apacrs-2027|venue|balibeachconventioncentrebbcc": "2027-01-02",
+    "conf-int-apao-2027|title|apao2027the42ndasiapacificacademyofophthamologycongress": "2027-01-02",
+    "conf-int-iois-2027|venue|fukuokainternationalcongresscenter": "2027-01-02",
+    "conf-int-iois-2027|title|ioisjois2027": "2027-01-02"
   }
 }
